@@ -68,5 +68,5 @@ Se o pedido não diz o público, pergunte ao usuário ou produza uma variação 
 - [ ] O lote cobre os níveis pedidos; diga ao usuário quais níveis ficaram sem vídeo.
 
 ## Fonte
-- @adrianowhoscale (Adriano), post no X de 2026-12-10 (20:27, horário de Brasília): "Hormozi doesn't send everyone to the same page. He runs 4 funnels at the same time, one for each level of awareness". https://x.com/i/status/2131169055247659344
+- Adriano (perfil `adrianowhoscale` no X), post no X de 2026-12-10 (20:27, horário de Brasília): "Hormozi doesn't send everyone to the same page. He runs 4 funnels at the same time, one for each level of awareness". https://x.com/i/status/2131169055247659344
 - Os detalhes de cada funil (ângulo do anúncio, páginas, formulário, contagens) vêm das 4 imagens do post, uma por nível. Os níveis de consciência seguem a escala clássica de Eugene Schwartz (unaware, problem aware, solution aware, product/most aware).
