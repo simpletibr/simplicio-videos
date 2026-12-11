@@ -44,6 +44,7 @@ clients/*/coleta/
 .claude/skills/deep-news/
 .claude/skills/deep-service/
 .claude/skills/deep-product/
+.claude/skills/awareness-level-funnels/
 # END GENERATED skills
 
 # dados de cliente nunca vão para o git (AGENTS.md; backup fora do repo)

@@ -48,7 +48,7 @@ Counts generated from the code (`scripts/gen_reference.py`); where hand-written 
 | HyperFrames | `hyperframes@0.8.97` |
 | Agent hosts (`install`) | 12: `aider`, `antigravity`, `claude`, `codex`, `cursor`, `gemini`, `grok`, `kiro`, `openclaw`, `opencode`, `simplicio_agent`, `vscode` |
 | Hosts with a global skills folder (`install --global`) | 11: `agents`, `amp`, `claude`, `codex`, `copilot`, `cursor`, `grok`, `kiro`, `opencode`, `simplicio_agent`, `vscode` |
-| Skills for agents | 10 |
+| Skills for agents | 11 |
 
 | Track | Kind | Pin |
 |---|---|---|

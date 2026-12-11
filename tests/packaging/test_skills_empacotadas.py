@@ -32,7 +32,7 @@ from helpers import ROOT
 
 PACOTE = ROOT / "src" / "simplicio_video" / "data" / "skills"
 ESPELHO = ROOT / "skills"
-NOMES = ("deep-news", "deep-product", "deep-service", "simplicio-video", "simplicio-video-edit", "simplicio-video-media", "simplicio-video-shorts",
+NOMES = ("awareness-level-funnels", "deep-news", "deep-product", "deep-service", "simplicio-video", "simplicio-video-edit", "simplicio-video-media", "simplicio-video-shorts",
          "simplicio-video-social", "simplicio-video-trilhas", "simplicio-video-voicestudio")
 
 
@@ -40,7 +40,7 @@ def _arquivos(raiz):
     return {p.relative_to(raiz).as_posix(): p.read_bytes() for p in sorted(raiz.rglob("*")) if p.is_file()}
 
 
-def test_o_pacote_traz_as_dez_skills_do_simplicio_video():
+def test_o_pacote_traz_as_onze_skills_do_simplicio_video():
     assert tuple(sorted(p.name for p in PACOTE.iterdir() if p.is_dir())) == NOMES
     assert tuple(sorted(skill_sync.SKILLS)) == NOMES
     for nome in NOMES:
@@ -282,8 +282,8 @@ def test_o_bloco_do_gitignore_sai_de_skill_sync_skills(checkout):
     """The names come from `skill_sync.SKILLS`, not from a list in the script."""
     modulo = checkout / "src" / "simplicio_video" / "skill_sync.py"
     texto = modulo.read_text(encoding="utf-8")
-    assert '"deep-product")' in texto
-    modulo.write_text(texto.replace('"deep-service", "deep-product")', '"deep-service", "deep-product", "nova-skill")'), encoding="utf-8")
+    assert '"awareness-level-funnels")' in texto
+    modulo.write_text(texto.replace('"awareness-level-funnels")', '"awareness-level-funnels", "nova-skill")'), encoding="utf-8")
     nova = checkout / "src" / "simplicio_video" / "data" / "skills" / "nova-skill"
     nova.mkdir()
     (nova / "SKILL.md").write_text("---\nname: nova-skill\n---\n", encoding="utf-8")
