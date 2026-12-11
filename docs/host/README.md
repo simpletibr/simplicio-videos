@@ -18,5 +18,5 @@ Contagens geradas do código (`scripts/gen_reference.py`); onde um texto à mão
 |---|---|
 | Hosts de agente (`install`) | 12: `aider`, `antigravity`, `claude`, `codex`, `cursor`, `gemini`, `grok`, `kiro`, `openclaw`, `opencode`, `simplicio_agent`, `vscode` |
 | Hosts com pasta global de skills (`install --global`) | 11: `agents`, `amp`, `claude`, `codex`, `copilot`, `cursor`, `grok`, `kiro`, `opencode`, `simplicio_agent`, `vscode` |
-| Skills para agentes | 10 |
+| Skills para agentes | 11 |
 <!-- END GENERATED -->
