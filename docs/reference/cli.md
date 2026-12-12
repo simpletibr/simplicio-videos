@@ -43,7 +43,7 @@ Fluxo completo:
   social       redes sociais sem postar: provedores (Real Oficial padrão, Zernio), plano de postagem com limites por rede, receita de chamadas MCP
   openverse    biblioteca de imagens e áudio do Openverse revisada por pedido: search, get, library (list, show, review, export, credits); licença das fontes, não é parecer jurídico
   busca        pesquisa e leitura de páginas na internet pelo CLI tinyfish (TinyFish), com fonte e data por resultado e teto de chamadas por dia: consulta, pagina, status, log; a consulta é enviada a um terceiro
-  mcp          servidor MCP (stdio) com as tools video.init/validate/voice/render/run/list/clone/montage/edit/opencut/formats/swap/jobs/social/openverse/voicestudio/busca/toonflow/moneyprinter/matchcut/instagram/social-research/last30days/rea-video/video-to-skill/shorts/media/tools/qc/status/doctor/setup/install/update
+  mcp          servidor MCP (stdio) com as tools video.init/validate/voice/render/run/list/clone/montage/edit/opencut/formats/swap/jobs/social/openverse/voicestudio/busca/teardown/toonflow/moneyprinter/matchcut/instagram/social-research/last30days/rea-video/video-to-skill/shorts/media/tools/qc/status/doctor/setup/install/update
   status       ferramentas (instaladas, versão, versão fixada) e, com CONTRATO, o estado do render (--json para o looping)
   install      copia as skills do simplicio-video para o host do agente (11 hosts; projeto, ou o home com --global; sem hooks); ambiente do checkout: scripts/dev_install.sh
   update       pacote pip: PyPI e reinstala as skills; checkout git: recusa (git pull e scripts/dev_install.sh); --check sai 0, 10 ou 2
@@ -93,6 +93,8 @@ comandos (na ordem do fluxo):
     social           redes sociais sem postar: provedores, plano de postagem e receita de chamadas MCP
     openverse        biblioteca de imagens e áudio do Openverse, revisada por pedido
     busca            pesquisa e leitura de páginas na internet (TinyFish), com procedência e teto diário
+    teardown         marketing teardown de uma marca, camada por camada (Firecrawl Alexandria), com teto de
+                     créditos
     mcp              servidor MCP (stdio) para o simplicio-runtime
     tools            lista as trilhas externas fixadas (versão, comando, instalada)
     status           ferramentas instaladas, versões fixadas e estado do render
@@ -988,6 +990,27 @@ exemplos:
   simplicio-video swap run --provider gemini --video in.mp4 --ref avatar.png --out out/swap.mp4 --autorizo
   simplicio-video swap run --provider gemini --video in.mp4 --ref avatar.png --out out/swap.mp4 --autorizo --yes --max-usd 2
   simplicio-video swap status out/swap.manifest.json --json
+```
+
+## simplicio-video teardown
+
+```text
+usage: simplicio-video teardown [-h] ...
+
+Porta a skill Marketing Teardown do Firecrawl (https://alexandria.firecrawl.dev/go/marketing-teardown) para um comando determinístico: oferta (home e preços), anúncios (Meta e Google), busca (palavras e concorrentes), links (Moz), respostas de IA (ChatGPT, AI Mode e Gemini) e interesse de busca, uma chamada de cada, e grava teardown.md e teardown.json com cada achado marcado como visto ou inferido, 5 jogadas para copiar e ângulos de vídeo. Nenhum LLM é chamado. Usa FIRECRAWL_API_KEY (nunca impressa) ou o CLI firecrawl. Gasta ~130 créditos só com --yes; --dry-run e --offline não usam a rede.
+
+positional arguments:
+  args        status | plan <domínio> | run <domínio> [--dry-run|--offline] [--yes]
+
+options:
+  -h, --help  show this help message and exit
+
+exemplos:
+  simplicio-video teardown status
+  simplicio-video teardown plan lovable.dev --question "best AI app builder"
+  simplicio-video teardown run lovable.dev --dry-run
+  simplicio-video teardown run notion.com --competitor coda.io --question "best all-in-one workspace" --yes
+  simplicio-video teardown run notion.com --offline --format md
 ```
 
 ## simplicio-video tools
