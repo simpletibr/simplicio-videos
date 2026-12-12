@@ -30,7 +30,7 @@ Who it is for: people who make ads and short videos with voice, subtitles, and c
 | Last 30 days research agent skill | `last30days` | Ready on the pinned commit; installs on demand. The skill was not run with an agent here | The skill (run from the agent) needs Python 3.12+, may read browser cookies for X and calls paid third parties with your keys; the engine only downloads and reads the SKILL.md. It never posts |
 | Video to agent skill | `video-to-skill` | New. Ready on the pinned release (tag v0.3.0); `clone` and `setup` install on demand. The extractor ran for real on a synthetic 4 s clip; no real tutorial was processed | Local. The extractor is a downloaded binary checked by sha256. Transcription needs voice models that only you download. Verifying a generated skill is not covered by the engine's guarantees |
 | Reverse-engineer a reference video | `rea-video` | Ready on the pinned commit; installs on demand. A synthetic clip was tested end to end, real footage was not | Local by default. With `--vlm`, frames go to a vision model you configure |
-| MCP server | `simplicio-video-mcp` | 34 `video.*` tools | No `swap run` spending, no software removal |
+| MCP server | `simplicio-video-mcp` | 35 `video.*` tools | No `swap run` spending, no software removal |
 | Audio cleanup | not available yet | In a PR, not on main yet | not applicable |
 | Dubbing with preserved background | `voicestudio dub create` and `dub-export` | Uploads the video to the app and exports the finished job, with music and effects, provided background separation was on in the app | The dub itself runs in the app |
 
@@ -41,7 +41,7 @@ Counts generated from the code (`scripts/gen_reference.py`); where hand-written 
 
 | Fact | Value |
 |---|---|
-| MCP tools (`video.*`) | 34 |
+| MCP tools (`video.*`) | 35 |
 | External tracks | 15 |
 | Templates | 15: 8 `pronto`, 7 `skeleton`; 6 without `composicao` (do not render) |
 | Motion patterns | 56: 33 `pronto`, 20 `proposto`, 2 `inline`, 1 `lib` |
@@ -150,7 +150,7 @@ Not on main yet. This section gets the commands when the audio cleanup PR is mer
 
 ## MCP
 
-- Server: `simplicio-video-mcp` (stdio). Tested: it answers `initialize` and lists 34 `video.*` tools over the stdio protocol, `video.rea-video`, `video.video-to-skill` and `video.instagram` among them.
+- Server: `simplicio-video-mcp` (stdio). Tested: it answers `initialize` and lists 35 `video.*` tools over the stdio protocol, `video.rea-video`, `video.video-to-skill` and `video.instagram` among them.
 - Tool list: [docs/reference/mcp-tools.md](docs/reference/mcp-tools.md).
 - **Excluded on purpose, for safety:**
   - `swap run`: spends credits;

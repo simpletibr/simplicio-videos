@@ -107,7 +107,7 @@ Contagens geradas do código (`scripts/gen_reference.py`); onde um texto à mão
 
 | Fato | Valor |
 |---|---|
-| Tools MCP (`video.*`) | 34 |
+| Tools MCP (`video.*`) | 35 |
 | Trilhas externas | 15 |
 | Templates | 15: 8 `pronto`, 7 `skeleton`; 6 sem `composicao` (não renderizam) |
 | Padrões de motion | 56: 33 `pronto`, 20 `proposto`, 2 `inline`, 1 `lib` |
@@ -220,6 +220,7 @@ Complementa a linha `src/simplicio_video/` da tabela acima (essa é à mão). Ge
 - `swap_providers/http.py`: HTTP for the swap adapters and the openverse client: standard library only (urllib).
 - `swap_providers/kie.py`: Adapter `kie` (UNVERIFIED): Kie.ai, model wan/2-2-animate-replace.
 - `swap_providers/wavespeed.py`: Adapter `wavespeed` (UNVERIFIED): WaveSpeedAI, model wavespeed-ai/wan-2.2/animate with mode=replace.
+- `teardown.py`: Marketing teardown of a brand, layer by layer (`simplicio-video teardown status|plan|run`).
 - `terceiros.py`: What a third-party program receives, and the helpers the sandbox tracks share.
 - `tools.py`: Pinned versions and install location for the external tracks: `montage` (OpenMontage), `opencut` (OpenCut), `clone` (Hypit), `toonflow` (Toonflow), `moneyprinter` (MoneyPrinterTurbo), `matchcut` (match-cut), `instagram` (instagram-agent-skill), `busca` (TinyFish CLI) and `voicestudio` (VoiceStudio), `rea-video` (rea-video), `video-to-skill` (video-to-skill) and `media fetch` (yt-dlp).
 - `tools_lock.py`: The lock file of the external tracks (issue #150): what `simplicio-video update` resolved for each one, in the data folder.
