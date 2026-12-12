@@ -488,6 +488,26 @@ def video_busca(acao: str = "status", consulta: str | None = None, pagina: str |
 
 
 _CMD_TOONFLOW = mcp_policy.verbos_mcp("video.toonflow")
+DESC_video_teardown = ("Marketing teardown of a brand, layer by layer (port of Firecrawl's Marketing Teardown skill): status (is FIRECRAWL_API_KEY "
+                       "or the firecrawl CLI set up; never prints the key) and plan (the fixed list of data calls for a domain: offer, ads, "
+                       "search, links, AI answers, search interest; no network, no credits). run spends Firecrawl credits and is terminal-only.")
+def video_teardown(acao: str = "status", target: str | None = None, brand: str | None = None, competitor: list[str] | None = None,
+                   question: str | None = None) -> dict:
+    """Teardown de marketing: status (Firecrawl configurado?) e plan (as chamadas do teardown de um domínio); run só no terminal."""
+    from . import teardown
+    try:
+        if acao == "status":
+            return {"ok": True, "status": teardown.status()}
+        if acao == "plan":
+            return {"ok": True, "plano": teardown.plano_json(target or "", brand, competitor, question)}
+        if acao == "run":
+            return {"ok": False, "error": "run gasta créditos do Firecrawl: rode `simplicio-video teardown run <domínio> --yes` no terminal; "
+                                          "o MCP não faz isso"}
+        return {"ok": False, "error": f"acao desconhecida: {acao} (status|plan)"}
+    except teardown.TeardownError as e:
+        return {"ok": False, "error": str(e)}
+
+
 DESC_video_toonflow = "Toonflow open-source AI studio for short dramas and videos: status (checkout, pin, bun, build, MCP runtime file mode; read-only), mcp (stdio MCP config block for a host agent; never prints the token), where, clone into the default folder; serve (--lan or --docker) runs in the terminal (https://github.com/HBAI-Ltd/Toonflow-app)." + _linha_cmd(_CMD_TOONFLOW)
 @_erro_de_argumentos
 def video_toonflow(args: str = "", argv: list[str] | None = None, cmd: Literal[_CMD_TOONFLOW] | None = None) -> dict:
@@ -966,6 +986,7 @@ TOOLS = [
     ("video.openverse", video_openverse, DESC_video_openverse),
     ("video.voicestudio", video_voicestudio, DESC_video_voicestudio),
     ("video.busca", video_busca, DESC_video_busca),
+    ("video.teardown", video_teardown, DESC_video_teardown),
     ("video.toonflow", video_toonflow, DESC_video_toonflow),
     ("video.moneyprinter", video_moneyprinter, DESC_video_moneyprinter),
     ("video.matchcut", video_matchcut, DESC_video_matchcut),

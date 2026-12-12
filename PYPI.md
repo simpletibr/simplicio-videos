@@ -35,7 +35,7 @@ Extras opcionais: `[local-tts]` (as bibliotecas da voz local Kokoro; a voz ainda
 
 | Fato | Valor |
 |---|---|
-| Tools MCP (`video.*`) | 34 |
+| Tools MCP (`video.*`) | 35 |
 | Trilhas externas | 15 |
 | HyperFrames | `hyperframes@0.8.97` |
 | Hosts de agente (`install`) | 12: `aider`, `antigravity`, `claude`, `codex`, `cursor`, `gemini`, `grok`, `kiro`, `openclaw`, `opencode`, `simplicio_agent`, `vscode` |

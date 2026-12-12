@@ -30,7 +30,7 @@ Para quem é: quem produz anúncios e vídeos curtos com voz, legenda e cortes, 
 | Skill de agente para pesquisa dos últimos 30 dias | `last30days` | Pronto no commit fixado; instala sob demanda. A skill não foi rodada com um agente aqui | A skill (rodada pelo agente) pede Python 3.12+, pode ler cookies do navegador para o X e chama terceiros pagos com as suas chaves; o motor só baixa e lê o SKILL.md. Não posta |
 | Vídeo em skill de agente | `video-to-skill` | Novo. Pronto na release fixada (tag v0.3.0); `clone` e `setup` instalam sob demanda. O extrator rodou de verdade num clipe sintético de 4 s; nenhum tutorial real foi processado | Local. O extrator é um binário baixado e conferido por sha256. A transcrição pede modelos de voz que só você baixa. Verificar uma skill gerada não está nas garantias do motor |
 | Engenharia reversa de vídeo de referência | `rea-video` | Pronto no commit fixado; instala sob demanda. Clipe sintético testado de ponta a ponta; vídeo real, não | Local por padrão. Com `--vlm`, os quadros vão a um modelo de visão que você configura |
-| Servidor MCP | `simplicio-video-mcp` | 34 tools `video.*` | Sem gasto em `swap run` nem remoção de software |
+| Servidor MCP | `simplicio-video-mcp` | 35 tools `video.*` | Sem gasto em `swap run` nem remoção de software |
 | Limpeza de áudio | não há ainda | Em PR, não está no main | não se aplica |
 | Dublagem com fundo preservado | `voicestudio dub create` e `dub-export` | Sobe o vídeo ao app e exporta o job pronto, com música e efeitos, desde que a separação de fundo tenha estado ligada no app | A dublagem em si roda no app |
 
@@ -41,7 +41,7 @@ Contagens geradas do código (`scripts/gen_reference.py`); onde um texto à mão
 
 | Fato | Valor |
 |---|---|
-| Tools MCP (`video.*`) | 34 |
+| Tools MCP (`video.*`) | 35 |
 | Trilhas externas | 15 |
 | Templates | 15: 8 `pronto`, 7 `skeleton`; 6 sem `composicao` (não renderizam) |
 | Padrões de motion | 56: 33 `pronto`, 20 `proposto`, 2 `inline`, 1 `lib` |
@@ -205,7 +205,7 @@ Ainda não existe no main. Esta seção ganha os comandos quando a PR de limpeza
 
 ## MCP
 
-- Servidor: `simplicio-video-mcp` (stdio). Testado: responde `initialize` e lista 34 tools `video.*` pelo protocolo stdio, entre elas `video.rea-video`, `video.video-to-skill` e `video.instagram`.
+- Servidor: `simplicio-video-mcp` (stdio). Testado: responde `initialize` e lista 35 tools `video.*` pelo protocolo stdio, entre elas `video.rea-video`, `video.video-to-skill` e `video.instagram`.
 - Lista das tools: [docs/reference/mcp-tools.md](docs/reference/mcp-tools.md).
 - **Ficam de fora por segurança:**
   - `swap run`: gasta créditos;

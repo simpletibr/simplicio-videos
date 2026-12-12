@@ -487,6 +487,19 @@ def build_parser(only: str | None = None) -> argparse.ArgumentParser:
         **_ajuda_longa(only, "busca", _carrega_busca_ajuda))  # the help text only: `busca` itself is imported when the command runs
     p.add_argument("args", nargs=argparse.REMAINDER, help="consulta \"<texto>\" | pagina <url> | status | log")
 
+    p = sub.add_parser("teardown", formatter_class=Fmt, help="marketing teardown de uma marca, camada por camada (Firecrawl Alexandria), com teto de créditos",
+        description="Porta a skill Marketing Teardown do Firecrawl (https://alexandria.firecrawl.dev/go/marketing-teardown) para um comando "
+                    "determinístico: oferta (home e preços), anúncios (Meta e Google), busca (palavras e concorrentes), links (Moz), "
+                    "respostas de IA (ChatGPT, AI Mode e Gemini) e interesse de busca, uma chamada de cada, e grava teardown.md e "
+                    "teardown.json com cada achado marcado como visto ou inferido, 5 jogadas para copiar e ângulos de vídeo. Nenhum LLM "
+                    "é chamado. Usa FIRECRAWL_API_KEY (nunca impressa) ou o CLI firecrawl. Gasta ~130 créditos só com --yes; --dry-run "
+                    "e --offline não usam a rede.",
+        epilog="exemplos:\n  simplicio-video teardown status\n  simplicio-video teardown plan lovable.dev --question \"best AI app builder\"\n"
+               "  simplicio-video teardown run lovable.dev --dry-run\n"
+               "  simplicio-video teardown run notion.com --competitor coda.io --question \"best all-in-one workspace\" --yes\n"
+               "  simplicio-video teardown run notion.com --offline --format md")
+    p.add_argument("args", nargs=argparse.REMAINDER, help="status | plan <domínio> | run <domínio> [--dry-run|--offline] [--yes]")
+
     p = sub.add_parser("mcp", formatter_class=Fmt, help="servidor MCP (stdio) para o simplicio-runtime",
         description="Expõe o CLI como servidor MCP (stdio): tools video.init, video.validate, video.voice, video.render,\n"
                     "video.run, video.list. Requer `pip install -e .[mcp]` (SDK Python `mcp`).\n"
@@ -813,6 +826,11 @@ def _carrega_swap() -> ModuleType:
     return swap
 
 
+def _carrega_teardown() -> ModuleType:
+    from . import teardown
+    return teardown
+
+
 def _carrega_toonflow() -> ModuleType:
     from . import toonflow
     return toonflow
@@ -885,6 +903,7 @@ COMANDOS: dict[str, Comando] = {c.nome: c for c in (
     Comando("social", _carrega_social, "run_social", json_em=("*",)),
     Comando("openverse", _carrega_openverse, "run_openverse", json_em=("*",)),
     Comando("busca", _carrega_busca, "run_busca", json_em=("*",)),
+    Comando("teardown", _carrega_teardown, "run_teardown", "TeardownError", json_em=("status", "plan", "run")),
 )}
 
 # The global --json goes to the subcommand that has its own. The hand-parsed ones accept it only on some sub-subcommands, so the
