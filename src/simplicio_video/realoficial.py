@@ -80,7 +80,7 @@ class MCP:
         self.tool("ro_complete_upload",{"upload_id":uid}); return uid
 
 def saldo(mcp: MCP|None=None) -> dict:
-    m=mcp or MCP(); m.initialize(); return {"conta": m.tool("ro_get_account"), "quem": m.tool("ro_whoami")}
+    m=mcp or MCP(); m.initialize(); return {"assinatura": m.tool("ro_get_account",{"section":"subscription"}), "workspace": m.tool("ro_get_account",{"section":"workspace"}), "quem": m.tool("ro_whoami")}
 
 def swap(video: Path, foto: Path, target="main character", height=720, yes=False, mcp: MCP|None=None) -> dict:
     from .finalize import _probe
@@ -91,14 +91,15 @@ def swap(video: Path, foto: Path, target="main character", height=720, yes=False
     vid=m.upload(Path(video),"video/mp4"); pid=m.upload(Path(foto),"image/jpeg")
     args={"mode":"swap","video_upload_id":vid,"characters":[{"photo_upload_id":pid,"target":target}],"height":height}
     est=m.tool("ro_estimate_xablau",args)
-    est_id=est.get("estimate_id") or est.get("id")
-    confirm=m.tool("ro_confirm_spend",{"estimate_id":est_id} if est_id else args)
+    quote_id=est.get("quote_id") or est.get("estimate_id") or est.get("id")
+    if not quote_id: raise RealOficialError(f"ro_estimate_xablau sem quote_id: {json.dumps(est)[:400]}")
+    confirm=m.tool("ro_confirm_spend",{"quote_id":quote_id,"confirm":True,"accept_terms":["ai_video_terms","person_photo","xablau_terms"]})
     return {"dry_run":False,"cotacao":quote,"estimate":est,"confirm":confirm}
 
 def poll(media_id: str, mcp: MCP|None=None, timeout_s=0, interval_s=20) -> dict:
     m=mcp or MCP(); m.initialize(); deadline=time.time()+timeout_s
     while True:
-        res=m.tool("ro_list_media",{"id":media_id})
+        res=m.tool("ro_list_media",{"ids":[media_id]})
         txt=json.dumps(res).lower()
         if timeout_s==0 or "completed" in txt or "failed" in txt or time.time()>=deadline: return res
         time.sleep(interval_s)
