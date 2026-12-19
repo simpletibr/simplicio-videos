@@ -66,6 +66,9 @@ Fluxo completo:
   montage      trilha Montage (OpenMontage): produção de vídeo com agentes de IA (https://github.com/calesthio/OpenMontage)
   edit         video-use: edita qualquer MP4 (HyperFrames, OpenMontage, OpenCut) por EDL (https://github.com/browser-use/video-use)
   shorts       cortes verticais 9:16 de um vídeo longo (inspect/plan/cut/run): transcrição -> janelas pontuadas -> MP4 com legenda; determinístico, só ffmpeg
+  finalize     MP4 -> HD 1080x1920 (denoise/lanczos/sharpen, CRF16, loudnorm, manifest; nunca sobrescreve)
+  stitch       emenda segmentos de 10s num roteiro 30-44s (crossfade, legenda SRT opcional)
+  realoficial  Real Oficial: saldo/cotação/swap Xablau/poll/download (swap só gasta com --yes)
   media        áudio e vídeo sobre qualquer MP4 (fetch, probe, audio, sheet, subs, burn, mask, replace-audio, voice-track); ffmpeg, e yt-dlp no fetch
   opencut      editor open-source OpenCut para acabamento manual (https://github.com/OpenCut-app/OpenCut)
   formats      biblioteca de 50 formatos de anúncio (Drive) e pedido para adaptar uma copy a um formato
@@ -225,6 +228,7 @@ def build_parser(only: str | None = None) -> argparse.ArgumentParser:
                     "  gemini      API Gemini TTS (GEMINI_API_KEY de aistudio.google.com/apikey; cota grátis serve; Google AI Pro NÃO\n"
                     "              inclui API). Modelo voz.providers.gemini.model (padrão gemini-3.8-flash-tts), voz, estilo em\n"
                     "              speech_metadata; api interactions (padrão) ou generate_content. WAV 24 kHz guardado em file.dir\n"
+                    "  fish        Fish Audio (FISH_API_KEY no ambiente; reference_id da voz clonada em voz.providers.fish)\n"
                     "  elevenlabs  stub (gere fora e use file)\n"
                     "  xai         stub (gere fora e use file)",
         epilog="exemplos:\n  simplicio-video voice contract.yaml                    # provider do contrato (voz.provider)\n"
@@ -333,10 +337,25 @@ def build_parser(only: str | None = None) -> argparse.ArgumentParser:
         epilog="exemplos:\n  simplicio-video media fetch https://www.instagram.com/veramundopet/reel/DfDdh8ugFWN/ -o reel.mp4 --autorizo\n  simplicio-video media probe reel.mp4\n  simplicio-video media mask reel.mp4 --box 150,622,430,104 -o clean.mp4\n  simplicio-video media subs cues.json -o subs.ass --style band\n  simplicio-video media burn clean.mp4 subs.ass -o final.mp4")
     p.add_argument("args", nargs=argparse.REMAINDER, help="subcomando e argumentos (--help mostra tudo)")
 
-    p = sub.add_parser("qc", formatter_class=Fmt, help="controle de qualidade de um MP4: quadro congelado (congelado), ffmpeg freezedetect",
+    p = sub.add_parser("qc", formatter_class=Fmt, help="controle de qualidade de um MP4: congelado (freezedetect) e final (preço OCR/rosto/black/freeze/silêncio/loudness)",
         description="Controle de qualidade de um MP4 com ffmpeg e ffprobe, sem modelo e sem rede. `congelado` lista os trechos em que o vídeo fica num mesmo quadro por pelo menos --min-s segundos.",
         epilog=qc.EXEMPLOS)
     qc.adiciona_acoes(p)
+
+    p = sub.add_parser("finalize", formatter_class=Fmt, help="finaliza MP4 em HD 1080x1920 com manifest (nunca sobrescreve)",
+        description="Perfil HD vertical: denoise leve, scale lanczos + crop 1080x1920, sharpen, H.264 CRF16, loudnorm -14 LUFS, faststart e manifest JSON ao lado da saída.",
+        epilog="exemplos:\n  simplicio-video finalize entrada.mp4 --json\n  simplicio-video finalize entrada.mp4 -o saida-1080x1920.mp4")
+    p.add_argument("args", nargs=argparse.REMAINDER, help="MP4 [-o SAIDA] [--json] (--help mostra tudo)")
+
+    p = sub.add_parser("stitch", formatter_class=Fmt, help="emenda segmentos num vídeo de roteiro (crossfade, legenda opcional)",
+        description="Junta segmentos (ex.: clipes gerativos de 10s) com xfade/acrossfade, normaliza 1080x1920/30fps e queima legenda SRT opcional; grava manifest.",
+        epilog="exemplos:\n  simplicio-video stitch seg1.mp4 seg2.mp4 seg3.mp4 -o roteiro.mp4 --json")
+    p.add_argument("args", nargs=argparse.REMAINDER, help="SEG... -o SAIDA [--subs legenda.srt] [--json]")
+
+    p = sub.add_parser("realoficial", formatter_class=Fmt, help="Real Oficial: saldo, cotação, swap Xablau, poll e download",
+        description="Cliente do MCP remoto do Real Oficial. saldo/cotacao/poll/download não gastam; swap só envia e gasta com --yes (sem --yes é só cotação). Token só do ambiente/OAuth, nunca impresso.",
+        epilog="exemplos:\n  simplicio-video realoficial saldo --json\n  simplicio-video realoficial cotacao video.mp4 --height 480 --json\n  simplicio-video realoficial swap video.mp4 foto.jpg --height 720 --yes --json")
+    p.add_argument("args", nargs=argparse.REMAINDER, help="config|check|saldo|cotacao|swap|poll|download (--help mostra tudo)")
 
     p = sub.add_parser("opencut", formatter_class=Fmt, help="editor OpenCut (open-source) para acabamento manual",
         description="Clona e sobe o OpenCut (MIT), fixado no opencut-classic (https://github.com/OpenCut-app/opencut-classic, arquivado no upstream; o rewrite ainda não tem API). dev escuta só em 127.0.0.1; --lan abre em 0.0.0.0. status mostra checkout, pin, bun, node_modules, .env.local e porta.",
@@ -789,6 +808,21 @@ def _carrega_openverse() -> ModuleType:
     return openverse
 
 
+def _carrega_finalize() -> ModuleType:
+    from . import finalize
+    return finalize
+
+
+def _carrega_realoficial() -> ModuleType:
+    from . import realoficial
+    return realoficial
+
+
+def _carrega_stitch() -> ModuleType:
+    from . import stitch
+    return stitch
+
+
 def _carrega_qc() -> ModuleType:
     return qc
 
@@ -868,6 +902,9 @@ COMANDOS: dict[str, Comando] = {c.nome: c for c in (
     Comando("shorts", _carrega_shorts, "run_shorts", "ShortsError"),
     Comando("media", _carrega_media, "run_media", "MediaError", ajuda="propria", ajuda_em="SUBCOMMANDS"),
     Comando("qc", _carrega_qc, "run_qc", "QcError", json_em=("*",), prefixa_erro=False),
+    Comando("finalize", _carrega_finalize, "run_finalize", "FinalizeError", json_em=("*",)),
+    Comando("stitch", _carrega_stitch, "run_stitch", "StitchError", json_em=("*",)),
+    Comando("realoficial", _carrega_realoficial, "run_realoficial", "RealOficialError", json_em=("*",)),
     Comando("toonflow", _carrega_toonflow, "run_toonflow", "ToonflowError"),
     Comando("moneyprinter", _carrega_moneyprinter, "run_moneyprinter", "MoneyPrinterError", json_em=("generate",)),
     Comando("matchcut", _carrega_matchcut, "run_matchcut", "MatchcutError"),

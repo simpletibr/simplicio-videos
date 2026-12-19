@@ -36,6 +36,8 @@ FICHAS: tuple[Ficha, ...] = (
           rede=False, guarda_bruto=True),
     Ficha("audio8", "Audio8 TTS (Apache-2.0 code and 0.6B weights): zero-shot cloning from reference_audio via the `audio8-tts` CLI in its own env (AUDIO8_TTS_BIN)",
           rede=False, guarda_bruto=True),
+    Ficha("fish", "Fish Audio TTS (FISH_API_KEY no ambiente, nunca no contrato): voz clonada por reference_id em voz.providers.fish, modelo s2.1-pro-free por padrão; WAV bruto guardado por provider",
+          rede=True, guarda_bruto=True),
     Ficha("elevenlabs", "stub in v0.2 (generate elsewhere, then use provider=file)", rede=False, guarda_bruto=False),
     Ficha("xai", "stub in v0.2 (generate elsewhere, then use provider=file)", rede=False, guarda_bruto=False),
 )

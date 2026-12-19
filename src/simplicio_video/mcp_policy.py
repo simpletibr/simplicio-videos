@@ -135,7 +135,11 @@ POLITICA: dict[str, dict[str, Verbo]] = {
     "video.video-to-skill": _mcp("status", "where", "check", "skill", "extract", "frame-at", "clip", "compile", "merge"),
     "video.shorts": _mcp("inspect", "plan", "cut", "run"),
     "video.media": _mcp("fetch", "probe", "audio", "sheet", "subs", "burn", "mask", "replace-audio", "voice-track"),
-    "video.qc": _mcp("congelado"),
+    "video.qc": _mcp("congelado", "final"),
+    "video.realoficial": {
+        **_mcp("saldo", "cotacao", "poll", "download", "swap"),
+        "swap --yes": Verbo("swap --yes", False, "swap com --yes gasta créditos do Real Oficial e só roda com você no terminal", "realoficial swap VIDEO FOTO --yes"),
+    },
     "video.install": {
         "--uninstall": Verbo("--uninstall", False, "remover as skills dos hosts", "install --uninstall"),
     },

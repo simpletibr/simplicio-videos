@@ -1,7 +1,7 @@
 """U11 (caracterização, VERDE antes da refatoração): a política de argv do MCP, tool por tool, gravada do comportamento de HOJE.
 
 O MCP é um portão de segurança: decide o que só vale no terminal (`clone <dir>`, `setup`, `install`, `--yes`, URL, `--fix`, saída em
-caminho absoluto e novo, `..` recusado, `-o`/`--o`/`--ou`/`-oX`/`-o=X`/`--`). A tabela `CASOS` tem, para cada uma das 34 tools de
+caminho absoluto e novo, `..` recusado, `-o`/`--o`/`--ou`/`-oX`/`-o=X`/`--`). A tabela `CASOS` tem, para cada uma das 37 tools de
 `mcp_server.TOOLS`, chamadas (`kwargs`) e a resposta EXATA (ok/erro e texto, byte a byte) que a tool dá hoje, com as bordas do dono:
 `--o`, `--ou`, `-oX`, `-o=X`, `--`, `clone <dir>`, caminho relativo, `..`, pasta de sistema, pasta oculta do home, `--out` que já existe,
 link simbólico, argumento vazio, opção que começa com `-`, valor com NUL e caractere invisível. Ela é o contrato escrito: a
@@ -3126,6 +3126,9 @@ CASOS = [
     ('update', {'argv': ['--online']}, ERRO(T159)),
     ('update', {'argv': ['--', '--check']}, CLI('update', '--', '--check', ok=(0, 10))),
     ('update', {'args': '--check'}, CLI('update', '--check', ok=(0, 10))),
+    ('finalize', {'mp4': '{tmp}/nada.mp4'}, {'error': 'FinalizeError: arquivo não encontrado: {tmp}/nada.mp4', 'log': '', 'ok': False}),
+    ('stitch', {'segmentos': ['{tmp}/a.mp4'], 'out': '{tmp}/saida/novo.mp4'}, {'error': 'StitchError: stitch precisa de pelo menos 2 segmentos', 'log': '', 'ok': False}),
+    ('realoficial', {'cmd': 'swap', 'argv': ['a.mp4', 'f.jpg', '--yes']}, ERRO('realoficial swap --yes gasta créditos: rode `simplicio-video realoficial swap VIDEO FOTO --yes` no terminal; pelo MCP é só cotação')),
 ]
 
 
@@ -3151,9 +3154,9 @@ def test_every_mcp_tool_answers_each_call_of_the_table_exactly_as_before_the_pol
     assert chamar("video." + tool, kwargs, mundo) == _esperado(tool, kwargs, esperado), kwargs
 
 
-def test_the_table_has_a_case_for_each_of_the_34_tools():
+def test_the_table_has_a_case_for_each_of_the_37_tools():
     nomes = [nome.removeprefix("video.") for nome, _, _ in mcp_server.TOOLS]
-    assert len(nomes) == 34
+    assert len(nomes) == 37
     assert {t for t, _, _ in CASOS} == set(nomes)
     assert all(sum(1 for t, _, _ in CASOS if t == nome) >= 1 for nome in nomes)
 
@@ -3227,7 +3230,8 @@ CMD_POR_TOOL = {
     "video-to-skill": ("status", "where", "check", "skill", "extract", "frame-at", "clip", "compile", "merge"),
     "shorts": ("inspect", "plan", "cut", "run"),
     "media": ("fetch", "probe", "audio", "sheet", "subs", "burn", "mask", "replace-audio", "voice-track"),
-    "qc": ("congelado",),
+    "qc": ("congelado", "final"),
+    "realoficial": ("saldo", "cotacao", "poll", "download", "swap"),
 }
 SO_TERMINAL = {
     "clone": ("build", "studio", "auth", "runtime", "packages", "capture", "transcribe", "measure", "media fetch", "media prepare-fetch", "--watch"),
