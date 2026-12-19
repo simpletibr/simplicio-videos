@@ -63,7 +63,7 @@ def test_the_help_of_voice_and_run_lists_the_providers_of_the_registry_in_its_or
 
     r = run_cli(sub, "--help")
     assert r.returncode == 0, r.stderr
-    achou = re.search(r"--provider, -p \{([^}]*)\}", r.stdout)
+    achou = re.search(r"--provider(?:, -p)? \{([^}]*)\}", r.stdout) or re.search(r"-p \{([^}]*)\}", r.stdout)
     assert achou, r.stdout
     assert achou.group(1).split(",") == list(voice.PROVIDERS)
 

@@ -30,7 +30,7 @@ Who it is for: people who make ads and short videos with voice, subtitles, and c
 | Last 30 days research agent skill | `last30days` | Ready on the pinned commit; installs on demand. The skill was not run with an agent here | The skill (run from the agent) needs Python 3.12+, may read browser cookies for X and calls paid third parties with your keys; the engine only downloads and reads the SKILL.md. It never posts |
 | Video to agent skill | `video-to-skill` | New. Ready on the pinned release (tag v0.3.0); `clone` and `setup` install on demand. The extractor ran for real on a synthetic 4 s clip; no real tutorial was processed | Local. The extractor is a downloaded binary checked by sha256. Transcription needs voice models that only you download. Verifying a generated skill is not covered by the engine's guarantees |
 | Reverse-engineer a reference video | `rea-video` | Ready on the pinned commit; installs on demand. A synthetic clip was tested end to end, real footage was not | Local by default. With `--vlm`, frames go to a vision model you configure |
-| MCP server | `simplicio-video-mcp` | 34 `video.*` tools | No `swap run` spending, no software removal |
+| MCP server | `simplicio-video-mcp` | 37 `video.*` tools (incl. finalize/stitch/realoficial) | No `swap run` spending, no software removal |
 | Audio cleanup | not available yet | In a PR, not on main yet | not applicable |
 | Dubbing with preserved background | `voicestudio dub create` and `dub-export` | Uploads the video to the app and exports the finished job, with music and effects, provided background separation was on in the app | The dub itself runs in the app |
 
@@ -536,3 +536,10 @@ Tested here on Linux: `clone` of the pinned commit; the eight sha256 of the tabl
 - [AGENTS.md](AGENTS.md): operating rules for agents.
 - [Decisions (ADRs)](docs/decisoes/): plugin vision, CLI and contract, 100% script flow.
 
+
+
+## Finalize, stitch, QA final, Real Oficial e Fish (integração Muse)
+
+`simplicio-video finalize|stitch|qc final|realoficial saldo|cotacao|swap|poll|download --json`
+e as tools MCP `video.finalize`, `video.stitch`, `video.qc` (final), `video.realoficial`;
+voz clonada com `--provider fish`. Guia completo: [docs/muse-connector.md](docs/muse-connector.md).

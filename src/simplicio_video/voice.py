@@ -106,6 +106,35 @@ def _settings_voicestudio(v: dict) -> dict:
     return {"model": P.get("model", "omnivoice"), "voice": P.get("voice") or (v.get("voice") if v["provider"] == "voicestudio" else None) or "default"}
 
 
+def _settings_fish(v: dict) -> dict:
+    P = _bloco(v, "fish")
+    return {"model": P.get("model", "s2.1-pro-free"), "reference_id": P.get("reference_id") or (v.get("voice") if v["provider"] == "fish" else "") or "",
+            "format": P.get("format", "wav"), "latency": P.get("latency", "normal")}
+
+
+def _fish(S: dict, text: str, dst: Path) -> dict:
+    """Fish Audio TTS: POST /v1/tts, chave só de FISH_API_KEY (nunca log/manifest)."""
+    key = os.environ.get("FISH_API_KEY")
+    if not key:
+        raise VoiceError("provider=fish: FISH_API_KEY não definida no ambiente (a chave nunca vai no contrato)")
+    if not S.get("reference_id"):
+        raise VoiceError("provider=fish: voz.providers.fish.reference_id (id da voz clonada) é obrigatório")
+    base = os.environ.get("SIMPLICIO_FISH_BASE", "https://api.fish.audio").rstrip("/")
+    body = {"text": text, "reference_id": S["reference_id"], "format": S.get("format", "wav"), "latency": S.get("latency", "normal")}
+    req = urllib.request.Request(base + "/v1/tts", data=json.dumps(body).encode(), method="POST",
+                                 headers={"Authorization": "Bearer " + key, "Content-Type": "application/json", "model": S.get("model", "s2.1-pro-free")})
+    import urllib.error
+    try:
+        with rede.urlopen_seguro(req, timeout=180) as r:
+            audio = r.read()
+    except urllib.error.HTTPError as e:
+        raise VoiceError(f"provider=fish: HTTP {e.code} de {base}/v1/tts") from None
+    if len(audio) < 100:
+        raise VoiceError("provider=fish: resposta sem áudio")
+    dst.parent.mkdir(parents=True, exist_ok=True); dst.write_bytes(audio)
+    return {"model": S["model"], "reference_id": S["reference_id"], "chars": len(text)}
+
+
 def _settings_bloco(prov: str) -> Callable[[dict], dict]:
     """The settings of a provider with no fields of its own (the stubs): its block of the contract, as it is."""
     return lambda v: dict(_bloco(v, prov))
@@ -297,6 +326,10 @@ def _gerar_voicestudio(c: Contract, S: dict, text: str, dst: Path, ref: Path | N
     voice_clone.voicestudio(S, text, dst)
 
 
+def _gerar_fish(c: Contract, S: dict, text: str, dst: Path, ref: Path | None) -> dict:
+    return _fish(S, text, dst)
+
+
 def _gerar_file(c: Contract, S: dict, text: str, dst: Path, ref: Path | None) -> None:
     raise VoiceError(f"provider=file: nothing to generate, the takes are the files in {S['dir']}")
 
@@ -315,6 +348,7 @@ _COMPORTAMENTO: dict[str, tuple[Callable[[dict], dict], Callable[..., dict | Non
     "openvoice": (_settings_openvoice, _gerar_openvoice),
     "voicestudio": (_settings_voicestudio, _gerar_voicestudio),
     "audio8": (_settings_audio8, _gerar_audio8),
+    "fish": (_settings_fish, _gerar_fish),
     "elevenlabs": (_settings_bloco("elevenlabs"), _gerar_stub("elevenlabs")),
     "xai": (_settings_bloco("xai"), _gerar_stub("xai")),
 }
@@ -494,7 +528,7 @@ def run(c: Contract, provider: str | None = None, force: bool = False, only: lis
         raise first_error
     lock = {"schema": "simplicio.timing-lock/v1", "provider": prov, "settings": S, "processing": chain,
             "cache_dir": v.get("cache_dir", "assets/audio/voz"), "lines": lock_lines}
-    if prov in ("gemini", "elevenlabs", "xai"):  # metering for credits (ADR-0002): only lines synthesized in this run
+    if prov in ("gemini", "fish", "elevenlabs", "xai"):  # metering for credits (ADR-0002): only lines synthesized in this run
         lock["usage"] = {"tts_chars_this_run": tts_chars}
     (c.dir / "timing.lock.json").write_text(json.dumps(lock, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
     log(f"voice: {prov} -> {os.path.relpath(c.dir / 'timing.lock.json')}")

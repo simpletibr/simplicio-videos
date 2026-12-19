@@ -860,7 +860,7 @@ def _erro_media(argv: list[str]) -> str | None:
 
 
 _CMD_QC = mcp_policy.verbos_mcp("video.qc")
-DESC_video_qc = "Quality control of an MP4 with ffmpeg, no model: `congelado MP4 [--min-s 0.5]` lists the intervals where the picture is frozen on one frame (start, end, duration). Read-only; pass an absolute path." + _linha_cmd(_CMD_QC)
+DESC_video_qc = "Quality control of an MP4: `congelado MP4` lists frozen intervals; `final MP4` is the output gate (price OCR, face, black/freeze/silence, resolution, loudness; missing OCR/OpenCV is warn, never silent pass). Read-only; absolute path." + _linha_cmd(_CMD_QC)
 @_erro_de_argumentos
 def video_qc(args: list[str] | str = "", argv: list[str] | None = None,
              cmd: Annotated[Literal[_CMD_QC], _EnumDeUm(*_CMD_QC)] | None = None) -> dict:
@@ -871,6 +871,28 @@ def video_qc(args: list[str] | str = "", argv: list[str] | None = None,
         argv = [*argv, "--json"]
     return _cli(["qc", *argv])
 
+
+DESC_video_finalize = "Finalize an MP4 to HD 1080x1920 (denoise, lanczos, sharpen, CRF16, loudnorm -14 LUFS, faststart, manifest). Never overwrites the input; absolute paths. Returns JSON."
+def video_finalize(mp4: str, out: str | None = None, width: int = 1080, height: int = 1920, crf: int = 16, force: bool = False) -> dict:
+    from . import finalize as fin
+    return _capture(lambda log: fin.finalize(Path(mp4), Path(out) if out else None, width, height, crf, force=force))
+
+DESC_video_stitch = "Stitch segments (e.g. 10s generative clips) into one 30-44s script video: xfade/acrossfade, 1080x1920 normalization, optional SRT burn, manifest. Absolute paths; never overwrites a segment."
+def video_stitch(segmentos: list[str], out: str, crossfade: float = 0.3, subs: str | None = None, force: bool = False) -> dict:
+    from . import stitch as st
+    return _capture(lambda log: st.stitch([Path(p) for p in segmentos], Path(out), crossfade, subs=Path(subs) if subs else None, force=force))
+
+_CMD_REALOFICIAL = mcp_policy.verbos_mcp("video.realoficial")
+DESC_video_realoficial = "Real Oficial swap client: saldo (account/credits, spends nothing), cotacao VIDEO --height 480|720, swap VIDEO FOTO (dry-run quote only over MCP; spending --yes is terminal-only), poll MEDIA_ID, download MEDIA_ID -o OUT. Token from environment/OAuth, never returned." + _linha_cmd(_CMD_REALOFICIAL)
+@_erro_de_argumentos
+def video_realoficial(args: list[str] | str = "", argv: list[str] | None = None,
+                      cmd: Literal[_CMD_REALOFICIAL] | None = None) -> dict:
+    argv = _argv(args, argv, cmd, _CMD_REALOFICIAL)
+    if "--yes" in argv:
+        return {"ok": False, "error": "realoficial swap --yes gasta créditos: rode `simplicio-video realoficial swap VIDEO FOTO --yes` no terminal; pelo MCP é só cotação"}
+    if "--json" not in argv:
+        argv = [*argv, "--json"]
+    return _cli(["realoficial", *argv])
 
 DESC_video_tools = "The pinned external tracks: command, repository, pinned version, license and whether each is installed. Read-only."
 def video_tools() -> dict:
@@ -978,6 +1000,9 @@ TOOLS = [
     ("video.media", video_media, DESC_video_media),
     ("video.tools", video_tools, DESC_video_tools),
     ("video.qc", video_qc, DESC_video_qc),
+    ("video.finalize", video_finalize, DESC_video_finalize),
+    ("video.stitch", video_stitch, DESC_video_stitch),
+    ("video.realoficial", video_realoficial, DESC_video_realoficial),
     ("video.status", video_status, DESC_video_status),
     ("video.doctor", video_doctor, DESC_video_doctor),
     ("video.setup", video_setup, DESC_video_setup),
