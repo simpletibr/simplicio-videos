@@ -293,6 +293,12 @@ def run_drama(args: list[str]) -> int:
     pb = sub.add_parser("playbook", help="regra de orçamento e quatro testes de iteração")
     pb.add_argument("--json", action="store_true")
 
+    ft = sub.add_parser("from-teardown", help="roteiro e plano a partir de teardown.json salvo")
+    ft.add_argument("relatorio", help="teardown.json")
+    ft.add_argument("--formato", default="movie-ad", dest="formato")
+    ft.add_argument("--blueprint", default=None, dest="blueprint_id")
+    ft.add_argument("--json", action="store_true")
+
     a = ap.parse_args(args)
 
     def _print_json(obj):
@@ -404,6 +410,17 @@ def run_drama(args: list[str]) -> int:
             print(f"Orçamento: ${o['diario_usd']}/dia, corte em ${o['corte_em_gasto_usd']} sem {o['meta_roas']}")
             for t in doc["testes"]:
                 print(f"  {t['id']}: {t['nome']} — {t['acao']}")
+        return 0
+
+    if a.grupo == "from-teardown":
+        from . import teardown_bridge as br
+        rel = br.load_report(a.relatorio)
+        script = br.drama_script_from_teardown(rel, formato=a.formato, blueprint_id=a.blueprint_id)
+        doc = br.drama_bridge_document(rel, script, formato=a.formato, blueprint_id=a.blueprint_id)
+        if a.json:
+            _print_json(doc)
+        else:
+            print(script)
         return 0
 
     raise DramaError(f"grupo drama desconhecido: {a.grupo}")

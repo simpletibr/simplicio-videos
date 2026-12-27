@@ -108,6 +108,8 @@ simplicio-video qc congelado out/longo/c01-cor.mp4 --min-s 0.5
 
 Pelo MCP: `video.shorts` (`inspect`, `plan`, `cut`) e `video.edit` (`transcribe`, `grade`, com `-o` absoluto), com os mesmos caminhos absolutos.
 
+**Atalho de documentação (não executa ffmpeg):** `simplicio-video recipe shorts-social FONTE -o out/longo --caption "..." --target tiktok=@conta [--json]` imprime os passos encadeados (shorts → `media` burn → `qc run` → `social plan`/`check`/`recipe`). O motor não posta.
+
 ### Receita (d): dublagem ou tradução
 
 Roda aqui: a transcrição, a montagem da trilha de voz e a troca do som. A voz vem do VoiceStudio, que precisa estar aberto: o motor fala com o app por HTTP local (127.0.0.1:3900 por padrão). **Consentimento:** clonar a voz de uma pessoa real só com a autorização dela registrada no projeto; o `voicestudio clone` não verifica isso. A tradução é sua, e a revisão de um falante nativo vem antes da entrega.

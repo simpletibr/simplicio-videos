@@ -44,7 +44,8 @@ Fluxo completo:
   video-to-skill video-to-skill (MIT, Breno Epics): transforma um vídeo numa skill de agente instalável; extrator local fixado (vts-extract 0.3.0, sha256 por plataforma): clone, setup, check, extract, frame-at, clip, compile, merge, install; o `check --fix --yes` do upstream é seu (https://github.com/brenoepics/video-to-skill)
   voicestudio  VoiceStudio (AGPL-3.0): app local de voz em :3900 (TTS, clonagem e transcrição) por API OpenAI-compatible e MCP; fora do render determinístico (https://github.com/debpalash/VoiceStudio)
   tools        lista as trilhas externas fixadas (versão, comando, se estão no cache de tools e o que produzem)
-  social       redes sociais sem postar: provedores (Real Oficial padrão, Zernio), plano de postagem com limites por rede, receita de chamadas MCP
+  social       redes sociais sem postar: provedores, social.plan v2 (cronograma, UTM, A/B), métricas read-only, receita MCP (nunca posta)
+  recipe       receitas documentadas: shorts-social e creator-idioma (passos do CLI em ordem; não executa)
   openverse    biblioteca de imagens e áudio do Openverse revisada por pedido: search, get, library (list, show, review, export, credits); licença das fontes, não é parecer jurídico
   busca        pesquisa e leitura de páginas na internet pelo CLI tinyfish (TinyFish), com fonte e data por resultado e teto de chamadas por dia: consulta, pagina, status, log; a consulta é enviada a um terceiro
   mcp          servidor MCP (stdio) com as tools video.init/validate/voice/render/run/list/clone/montage/edit/opencut/formats/drama/swap/jobs/social/openverse/voicestudio/busca/teardown/toonflow/moneyprinter/matchcut/instagram/social-research/last30days/rea-video/video-to-skill/shorts/media/tools/qc/finalize/stitch/realoficial/status/doctor/setup/install/update
@@ -104,6 +105,7 @@ comandos (na ordem do fluxo):
     busca            pesquisa e leitura de páginas na internet (TinyFish), com procedência e teto diário
     teardown         marketing teardown de uma marca, camada por camada (Firecrawl Alexandria), com teto de
                      créditos
+    recipe           receitas documentadas: shorts-social e creator-idioma (passos do CLI; não executa)
     mcp              servidor MCP (stdio) para o simplicio-runtime
     tools            lista as trilhas externas fixadas (versão, comando, instalada)
     status           ferramentas instaladas, versões fixadas e estado do render
@@ -755,10 +757,12 @@ ações:
   AÇÃO
     congelado  intervalos de quadro congelado (ffmpeg freezedetect)
     final      QA final: preço na tela (OCR), rosto, black/freeze/silêncio, resolução, loudness
+    run        QC unificado pré-entrega (congelado + final + loudness opcional)
 
 exemplos:
   simplicio-video qc congelado out/video.mp4
   simplicio-video qc congelado out/video.mp4 --min-s 0.3 --json
+  simplicio-video qc run out/video.mp4 --json
 ```
 
 ## simplicio-video rea-video
@@ -799,6 +803,24 @@ exemplos:
   simplicio-video realoficial saldo --json
   simplicio-video realoficial cotacao video.mp4 --height 480 --json
   simplicio-video realoficial swap video.mp4 foto.jpg --height 720 --yes --json
+```
+
+## simplicio-video recipe
+
+```text
+usage: simplicio-video recipe [-h] ...
+
+Receitas determinísticas que encadeiam subcomandos do motor: só documenta os passos em ordem (não executa ffmpeg, não posta, não gasta crédito). Use com `--json` para integrar um agente.
+
+positional arguments:
+  args        shorts-social | creator-idioma (--help no subcomando)
+
+options:
+  -h, --help  show this help message and exit
+
+exemplos:
+  simplicio-video recipe shorts-social FONTEM.mp4 -o work/ --caption "Gancho #tag" --target tiktok=@conta --json
+  simplicio-video recipe creator-idioma video.mp4 -o work/dub --idioma en --box 100,200,400,80
 ```
 
 ## simplicio-video render
@@ -962,10 +984,10 @@ exemplos:
 ```text
 usage: simplicio-video social [-h] ...
 
-Redes sociais sem postar: o motor só planeja e documenta. `providers` lista o Real Oficial (`realoficial`, padrão) e o Zernio (`zernio`) com as ferramentas MCP de cada um; `plan` confere um MP4 final contra os limites de cada rede e grava social.plan.json (determinístico, sem chave); `check` reconfere o plano contra o arquivo; `recipe` imprime a sequência de chamadas MCP (cotar ou prever, mostrar ao usuário, pedir o consentimento, publicar). Este comando não posta, não chama o provedor e não guarda credencial: quem publica é o agente, com as ferramentas do próprio provedor e o sim explícito do usuário em cada postagem. Limites e ferramentas não conferidos na fonte oficial ficam marcados UNVERIFIED; uma violação de limite UNVERIFIED só passa com --aceito-unverified (assinado com chave local). `check` e `recipe` revalidam o plano contra o vídeo e a tabela. `recipe` do Real Oficial sem --clip-id sai BLOQUEADA (saída 1): o MCP dele não recebe MP4 local. Reddit e Snapchat entram no plano (limites não confirmados), mas nenhum provedor confirmado os publica ainda: a receita sai BLOQUEADA com o motivo e a fonte.
+Redes sociais sem postar: o motor só planeja e documenta. `providers` lista o Real Oficial (`realoficial`, padrão) e o Zernio (`zernio`) com as ferramentas MCP de cada um; `plan` confere um MP4 final contra os limites de cada rede e grava social.plan.json (schema v2: cronograma, UTM, A/B e checklist pré-pós); `check` reconfere o plano contra o arquivo; `recipe` imprime a sequência de chamadas MCP (cotar ou prever, mostrar ao usuário, pedir o consentimento, publicar); `metrics` lê sinais pós-publicação de artefato local ou plano (sem rede, sem postar). Este comando não posta, não chama o provedor e não guarda credencial: quem publica é o agente, com as ferramentas do próprio provedor e o sim explícito do usuário em cada postagem. Limites e ferramentas não conferidos na fonte oficial ficam marcados UNVERIFIED; uma violação de limite UNVERIFIED só passa com --aceito-unverified (assinado com chave local). `check` e `recipe` revalidam o plano contra o vídeo e a tabela. `recipe` do Real Oficial sem --clip-id sai BLOQUEADA (saída 1): o MCP dele não recebe MP4 local. Reddit e Snapchat entram no plano (limites não confirmados), mas nenhum provedor confirmado os publica ainda: a receita sai BLOQUEADA com o motivo e a fonte.
 
 positional arguments:
-  args        providers | plan | check <plano> | recipe <plano>
+  args        providers | plan | check <plano> | recipe <plano> | metrics
 
 options:
   -h, --help  show this help message and exit
@@ -974,7 +996,9 @@ exemplos:
   simplicio-video social providers
   simplicio-video social plan --video out/final.mp4 --caption-file legenda.txt --target tiktok=@conta --target youtube
   simplicio-video social plan --video out/final.mp4 --caption "Texto #tag" --target instagram --at 2026-10-20T09:30 --timezone America/Sao_Paulo
+  simplicio-video social plan --video out/final.mp4 --caption "A" --target instagram --utm-source ig --variacao B:"Legenda B"
   simplicio-video social check out/social.plan.json
+  simplicio-video social metrics --plan out/social.plan.json --json
   simplicio-video social recipe out/social.plan.json --clip-id <id do clip no Real Oficial>
   simplicio-video social recipe out/social.plan.json --provider zernio --json
 ```
@@ -1086,7 +1110,7 @@ usage: simplicio-video teardown [-h] ...
 Porta a skill Marketing Teardown do Firecrawl (https://alexandria.firecrawl.dev/go/marketing-teardown) para um comando determinístico: oferta (home e preços), anúncios (Meta e Google), busca (palavras e concorrentes), links (Moz), respostas de IA (ChatGPT, AI Mode e Gemini) e interesse de busca, uma chamada de cada, e grava teardown.md e teardown.json com cada achado marcado como visto ou inferido, 5 jogadas para copiar e ângulos de vídeo. Nenhum LLM é chamado. Usa FIRECRAWL_API_KEY (nunca impressa) ou o CLI firecrawl. Gasta ~130 créditos só com --yes; --dry-run e --offline não usam a rede.
 
 positional arguments:
-  args        status | plan <domínio> | run <domínio> [--dry-run|--offline] [--yes]
+  args        status | plan <domínio> | run <domínio> | script <teardown.json> | contract <teardown.json>
 
 options:
   -h, --help  show this help message and exit
@@ -1097,6 +1121,8 @@ exemplos:
   simplicio-video teardown run lovable.dev --dry-run
   simplicio-video teardown run notion.com --competitor coda.io --question "best all-in-one workspace" --yes
   simplicio-video teardown run notion.com --offline --format md
+  simplicio-video teardown script teardown/lovable.dev/teardown.json --formato movie-ad
+  simplicio-video teardown contract teardown/lovable.dev/teardown.json --slug acme --campanha Teardown -o clients/acme/teardown/contract.yaml
 ```
 
 ## simplicio-video tools

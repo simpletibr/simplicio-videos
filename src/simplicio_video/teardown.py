@@ -807,6 +807,8 @@ EXEMPLOS = ("exemplos:\n"
             "  simplicio-video teardown status\n"
             "  simplicio-video teardown plan lovable.dev --question \"best AI app builder for non-coders\"\n"
             "  simplicio-video teardown run lovable.dev --dry-run\n"
+            "  simplicio-video teardown script teardown/lovable.dev/teardown.json --formato movie-ad\n"
+            "  simplicio-video teardown contract teardown/lovable.dev/teardown.json --slug acme --campanha Teardown --template institucional-estetica\n"
             "  simplicio-video teardown run notion.com --competitor coda.io --question \"best all-in-one workspace\" --yes\n"
             "  simplicio-video teardown run notion.com --offline --format md")
 
@@ -836,6 +838,22 @@ def _parser() -> argparse.ArgumentParser:
             p.add_argument("--yes", action="store_true", help=f"autoriza gastar créditos do Firecrawl (~{CREDITOS_ESTIMADOS} por teardown)")
             p.add_argument("--max-credits", type=float, default=MAX_CREDITOS_PADRAO, help="para antes da próxima chamada ao passar disso")
             p.add_argument("--timeout", type=float, default=TIMEOUT_PADRAO_S, help="segundos por chamada (padrão: 180)")
+    sc = sub.add_parser("script", help="roteiro drama 9:16 a partir de teardown.json (sem rede)")
+    sc.add_argument("relatorio", help="caminho do teardown.json")
+    sc.add_argument("--formato", default="movie-ad", dest="formato")
+    sc.add_argument("--blueprint", default=None, dest="blueprint_id")
+    sc.add_argument("-o", "--out", help="arquivo de saída (padrão: stdout)")
+    sc.add_argument("--json", action="store_true", help="documento JSON com roteiro e plano de variantes")
+    ct = sub.add_parser("contract", help="contract.yaml inicial a partir de teardown.json (TODOs de coleta)")
+    ct.add_argument("relatorio")
+    ct.add_argument("--slug", required=True)
+    ct.add_argument("--campanha", required=True)
+    ct.add_argument("--template", required=True)
+    ct.add_argument("--nome", default=None)
+    ct.add_argument("--drive-nome", default=None, dest="drive_nome")
+    ct.add_argument("--ano", type=int, default=None)
+    ct.add_argument("-o", "--out", required=True, help="contract.yaml de saída")
+    ct.add_argument("--force", action="store_true")
     return ap
 
 
@@ -853,6 +871,27 @@ def _imprime_status(st: dict, como_json: bool) -> None:
 def _run(a: argparse.Namespace) -> int:
     if a.cmd == "status":
         _imprime_status(status(), a.json)
+        return 0
+    if a.cmd == "script":
+        from . import teardown_bridge as br
+        rel = br.load_report(a.relatorio)
+        script = br.drama_script_from_teardown(rel, formato=a.formato, blueprint_id=a.blueprint_id)
+        if a.json:
+            doc = br.drama_bridge_document(rel, script, formato=a.formato, blueprint_id=a.blueprint_id)
+            texto = _json(doc)
+        else:
+            texto = script
+        if a.out:
+            _grava(Path(a.out), texto if a.json else script)
+        else:
+            print(texto, end="" if a.json else "")
+        return 0
+    if a.cmd == "contract":
+        from . import teardown_bridge as br
+        rel = br.load_report(a.relatorio)
+        data = br.contract_from_teardown(rel, a.slug, a.campanha, a.template, nome=a.nome, drive_nome=a.drive_nome, ano=a.ano)
+        br.write_contract(Path(a.out), data, a.force)
+        print(a.out)
         return 0
     if a.cmd == "plan":
         pl = plano_json(a.target, a.brand, a.competitor, a.question)

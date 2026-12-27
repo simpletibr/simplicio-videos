@@ -4,7 +4,14 @@ O que mudou em cada issue. `simplicio-video update --check` mostra o diff deste 
 
 ## Unreleased
 
-(nada)
+### Preparação 0.10.0 (seis frentes)
+
+- **Teardown → drama / formats / contract**: `teardown script` e `teardown contract` leem `teardown.json` offline e geram roteiro drama 9:16 (`drama from-teardown`, `formats from-teardown`) e esqueleto de `contract.yaml` com hints; MCP `video.teardown` (`script`, `hints`), `video.drama` (`from-teardown`) e `video.formats` (`from-teardown`). Módulo `teardown_bridge.py`.
+- **Social.plan v2**: `social plan` aceita UTM (`--utm-*`), variações A/B (`--variacao`), cronograma (`--slot`) e grava `checklist_pre_postagem` (schema `simplicio.social-plan/v2` quando há campos extras). `social metrics` (read-only) lê plano/artefato local e devolve sinais para retroalimentar teardown; MCP `video.social` `metrics`.
+- **Receita shorts + legenda + social**: `simplicio-video recipe shorts-social` e `recipe creator-idioma` (`video_recipes.py`); skill de trilhas atualizada.
+- **QC unificado**: `simplicio-video qc run` (`simplicio.qc-run/v1`) agrupa congelado, QA final e opcional `cues.json`; MCP `video.qc` `run`.
+- **U22j (#249)**: `rede.urlopen_seguro` desativa proxy HTTP em hosts loopback (VoiceStudio local atrás de proxy corporativo).
+- **HyperFrames**: avaliado bump `0.8.97` → `0.10.79` (npm); **pin mantido** neste corte — sem re-render de regressão nesta PR; determinismo dos fixtures exige rodada dedicada antes de subir o pin.
 
 ## 0.9.0 — 2026-12-27
 

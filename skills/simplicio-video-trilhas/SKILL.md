@@ -108,6 +108,8 @@ simplicio-video qc congelado out/longo/c01-cor.mp4 --min-s 0.5
 
 Pelo MCP: `video.shorts` (`inspect`, `plan`, `cut`) e `video.edit` (`transcribe`, `grade`, com `-o` absoluto), com os mesmos caminhos absolutos.
 
+**Atalho de documentação (não executa ffmpeg):** `simplicio-video recipe shorts-social FONTE -o out/longo --caption "..." --target tiktok=@conta [--json]` imprime os passos encadeados (shorts → `media` burn → `qc run` → `social plan`/`check`/`recipe`). O motor não posta.
+
 ### Receita (d): dublagem ou tradução
 
 Roda aqui: a transcrição, a montagem da trilha de voz e a troca do som. A voz vem do VoiceStudio, que precisa estar aberto: o motor fala com o app por HTTP local (127.0.0.1:3900 por padrão). **Consentimento:** clonar a voz de uma pessoa real só com a autorização dela registrada no projeto; o `voicestudio clone` não verifica isso. A tradução é sua, e a revisão de um falante nativo vem antes da entrega.
@@ -123,6 +125,10 @@ simplicio-video voicestudio tts "primeira frase traduzida" -o out/dub/clips/0.wa
 simplicio-video media voice-track out/dub/cues.json -o out/dub/voz.wav --duration 58.2
 simplicio-video media replace-audio assets/video.mp4 out/dub/voz.wav -o out/dub/dublado.mp4
 ```
+
+**Receita documentada:** `simplicio-video recipe creator-idioma FONTE -o out/dub [--idioma en] [--json]` lista mask + voicestudio + voice-track na ordem (creator em outro idioma).
+
+`media mask` apaga texto na caixa antes de queimar legenda nova: `simplicio-video media mask FONTE --box x,y,w,h -o out/dub/sem-texto.mp4` e revise com `media sheet`.
 
 `media voice-track` encaixa cada clipe no seu cue e acelera um clipe até `--max-stretch` (1,25 por padrão); o que passar disso é relatado, não esticado: encurte o texto ou os tempos. `replace-audio` troca a trilha inteira e perde música e efeitos. Se o vídeo tem fundo sonoro, use o job de dublagem do app: `simplicio-video voicestudio dub create assets/video.mp4 --source-lang en --json` cria o job no app (transcrever, traduzir e gerar a voz acontecem na tela do app), e `simplicio-video voicestudio dub-export --job ID --lang pt --bed-level 1.0 -o out/dub/dublado-fundo.mp4` exporta com o fundo original. Pelo MCP, `video.voicestudio(args="tts ... --out <pasta-absoluta>/out/dub/clips/0.wav ...")`.
 
