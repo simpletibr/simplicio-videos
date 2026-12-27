@@ -36,7 +36,7 @@ from helpers import ROOT
 CLI_PY = ROOT / "src" / "simplicio_video" / "cli.py"
 
 # (command, module of the package, function that runs it, error class that the CLI turns into `<cmd>: message`, "" = none).
-# Frozen from cli.py of origin/main (a7ac9e3): the 22 commands that the CLI handles before argparse.
+# Frozen from cli.py of origin/main (a7ac9e3): the 22 commands that the CLI handles before argparse, plus `teardown` (Marketing Teardown).
 TRILHAS = [
     ("clone", "clone", "run_hypit", "CloneError"),
     ("montage", "montage", "run_montage", "MontageError"),
@@ -61,12 +61,16 @@ TRILHAS = [
     ("social", "social", "run_social", ""),
     ("openverse", "openverse", "run_openverse", ""),
     ("busca", "busca", "run_busca", ""),
+    ("teardown", "teardown", "run_teardown", "TeardownError"),
+    ("finalize", "finalize", "run_finalize", "FinalizeError"),
+    ("stitch", "stitch", "run_stitch", "StitchError"),
+    ("realoficial", "realoficial", "run_realoficial", "RealOficialError"),
 ]
 NOMES = [t[0] for t in TRILHAS]
 
 # `--json` before the command moves to it (where the command takes it): everywhere, or only after one of these verbs.
-JSON_EM_QUALQUER_LUGAR = ("busca", "qc", "voicestudio", "swap", "jobs", "social", "openverse", "formats", "drama")
-JSON_SO_EM = {"instagram": ("where", "status", "skills"), "social-research": ("where", "status", "skills", "skill"), "last30days": ("where", "status", "skill"), "moneyprinter": ("generate",), "video-to-skill": ("where", "status")}
+JSON_EM_QUALQUER_LUGAR = ("busca", "qc", "voicestudio", "swap", "jobs", "social", "openverse", "formats", "drama", "finalize", "stitch", "realoficial")
+JSON_SO_EM = {"instagram": ("where", "status", "skills"), "social-research": ("where", "status", "skills", "skill"), "last30days": ("where", "status", "skill"), "moneyprinter": ("generate",), "video-to-skill": ("where", "status"), "teardown": ("status", "plan", "run")}
 
 
 # ------------------------------------------------------------------------------------------------ the sealed box
@@ -213,6 +217,21 @@ GOLDEN: dict[str, tuple[int | str, str, str]] = {
     'busca --help': (0, '~usage: simplicio-video busca [-h] ...', ''),
     'busca sub-invalido': (2, '', '~usage: simplicio-video busca [-h] {consulta,pagina,status,log} ...'),
     '--json busca': (2, '', '~usage: simplicio-video busca [-h] {consulta,pagina,status,log} ...'),
+    'drama --help': (0, '~usage: simplicio-video drama [-h] ...', ''),
+    'drama sub-invalido': (2, '', '~usage: simplicio-video drama [-h]'),
+    '--json drama': (2, '', '~usage: simplicio-video drama [-h]'),
+    'finalize --help': (0, '~usage: simplicio-video finalize [-h] ...', ''),
+    'finalize sub-invalido': (1, '', 'finalize: arquivo não encontrado: nao-existe-xyz\n'),
+    '--json finalize': (2, '', '~usage: simplicio-video finalize [-h] [-o OUT] [--width WIDTH] [--height HEIGHT] [--crf CRF]'),
+    'stitch --help': (0, '~usage: simplicio-video stitch [-h] ...', ''),
+    'stitch sub-invalido': (2, '', '~usage: simplicio-video stitch [-h] -o OUT [--crossfade CROSSFADE] [--subs SUBS] [--force] [--json]'),
+    '--json stitch': (2, '', '~usage: simplicio-video stitch [-h] -o OUT [--crossfade CROSSFADE] [--subs SUBS] [--force] [--json]'),
+    'realoficial --help': (0, '~usage: simplicio-video realoficial [-h] ...', ''),
+    'realoficial sub-invalido': (1, '', 'realoficial: subcomando desconhecido: nao-existe-xyz (config|check|saldo|cotacao|swap|poll|download)\n'),
+    '--json realoficial': (1, '', 'realoficial: subcomando desconhecido: --json (config|check|saldo|cotacao|swap|poll|download)\n'),
+    'teardown --help': (0, '~usage: simplicio-video teardown [-h] ...', ''),
+    'teardown sub-invalido': (2, '', '~usage: simplicio-video teardown [-h] SUBCOMANDO ...'),
+    '--json teardown': (2, '', '~usage: simplicio-video [-h] [--version] [--json] COMANDO ...'),
     'clone --engine-help': (0, '~usage: simplicio-video clone [-h] ...', ''),
     'clone --help --engine-help': (0, '~usage: simplicio-video clone [-h] ...', ''),
     'clone -- --engine-help': (1, '', 'clone: Nem `hypit` nem `npx` foram encontrados no PATH. Instale o Hypit AI (https://github.com/hypit-ai/hypit).\n'),
@@ -387,7 +406,7 @@ def test_the_two_json_tables_are_the_ones_of_before():
 
 # ------------------------------------------------------------------------------------------------ the table
 
-def test_the_table_has_the_22_track_commands_and_where_to_find_each():
+def test_the_table_has_the_27_track_commands_and_where_to_find_each():
     assert set(cli.COMANDOS) == set(NOMES)
     for cmd, modulo, run, erro in TRILHAS:
         c = cli.COMANDOS[cmd]
@@ -439,7 +458,7 @@ def test_the_main_help_the_cli_prints_is_the_generated_one(caixa):
     rc, out, _ = roda(["--help"], caixa)
     assert rc == 0
     assert _tools_do_help(out) == [nome.removeprefix("video.") for nome, _fn, _desc in mcp_server.TOOLS]
-    assert len(_tools_do_help(out)) == len(mcp_server.TOOLS) == 34
+    assert len(_tools_do_help(out)) == len(mcp_server.TOOLS) == 39
 
 
 def test_the_main_help_points_to_the_versioned_url_of_the_docs_not_to_a_checkout_path(caixa):

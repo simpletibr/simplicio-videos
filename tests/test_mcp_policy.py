@@ -1,7 +1,7 @@
 """U11 (caracterização, VERDE antes da refatoração): a política de argv do MCP, tool por tool, gravada do comportamento de HOJE.
 
 O MCP é um portão de segurança: decide o que só vale no terminal (`clone <dir>`, `setup`, `install`, `--yes`, URL, `--fix`, saída em
-caminho absoluto e novo, `..` recusado, `-o`/`--o`/`--ou`/`-oX`/`-o=X`/`--`). A tabela `CASOS` tem, para cada uma das 37 tools de
+caminho absoluto e novo, `..` recusado, `-o`/`--o`/`--ou`/`-oX`/`-o=X`/`--`). A tabela `CASOS` tem, para cada uma das 39 tools de
 `mcp_server.TOOLS`, chamadas (`kwargs`) e a resposta EXATA (ok/erro e texto, byte a byte) que a tool dá hoje, com as bordas do dono:
 `--o`, `--ou`, `-oX`, `-o=X`, `--`, `clone <dir>`, caminho relativo, `..`, pasta de sistema, pasta oculta do home, `--out` que já existe,
 link simbólico, argumento vazio, opção que começa com `-`, valor com NUL e caractere invisível. Ela é o contrato escrito: a
@@ -34,8 +34,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from simplicio_video import (busca, catalog, formats, instagram, jobs, social_research, last30days, matchcut, mcp_server, moneyprinter, openverse, paths, rea_video, scaffold,
-                             social, swap, toonflow, video_to_skill, voicestudio)
+from simplicio_video import (busca, catalog, drama, formats, instagram, jobs, social_research, last30days, matchcut, mcp_server, moneyprinter, openverse, paths, rea_video, scaffold,
+                             social, swap, teardown, toonflow, video_to_skill, voicestudio)
 
 LINUX = pytest.mark.skipif(sys.platform != "linux", reason="congelado no Linux (/tmp fora de /var, link simbólico, NUL e invisíveis)")
 
@@ -124,8 +124,11 @@ def armar(base: Path):
         mp.setattr(scaffold, "sem_checkout", lambda: True)
         mp.setattr(scaffold, "write", _gravador("scaffold.write"))
         mp.setattr(jobs, "list_jobs", lambda state=None: [{"_chamou": "jobs.list_jobs", "state": state}])
-        for modulo, nomes in ((formats, ("formatos", "formato", "pedido")), (swap, ("providers_report", "estimate_report")),
-                              (social, ("providers_report", "make_plan", "check_plan")), (busca, ("consulta", "pagina", "status", "log")),
+        for modulo, nomes in ((formats, ("formatos", "formato", "pedido")),
+                              (drama, ("anatomy_parts", "part", "formats_list", "format_by_id", "blueprints_list", "blueprint",
+                                       "script_template", "validate_script", "checklist", "validate_revision_notes", "plan_variants", "playbook_doc")),
+                              (swap, ("providers_report", "estimate_report")),
+                              (social, ("providers_report", "make_plan", "check_plan")), (busca, ("consulta", "pagina", "status", "log")), (teardown, ("status", "plano_json")),
                               (instagram, ("skills_info", "skill_info", "where_info", "status_info", "run_tool")),
                               (social_research, ("skills_info", "skill_info", "where_info", "status_info")),
                               (last30days, ("skill_info", "where_info", "status_info")),
@@ -1498,6 +1501,21 @@ CASOS = [
     ('busca', {'acao': 'consulta', 'consulta': ''}, ERRO(T69)),
     ('busca', {'acao': 'pagina', 'pagina': ''}, ERRO(T70)),
     ('busca', {}, {'_chamou': 'busca.status', 'args': [], 'kw': {}, 'ok': True}),
+    # ----------------------------------------------------------------------------------------------------
+    # video.drama
+    ('drama', {}, {'ok': True, 'items': {'_chamou': 'drama.anatomy_parts', 'args': [], 'kw': {}}}),
+    ('drama', {'grupo': 'formats', 'acao': 'list'}, {'ok': True, 'items': {'_chamou': 'drama.formats_list', 'args': [], 'kw': {}}}),
+    ('drama', {'grupo': 'template'}, {'ok': True, 'template': {'_chamou': 'drama.script_template', 'args': [], 'kw': {}}}),
+    ('drama', {'grupo': 'nope', 'acao': 'list'}, {'ok': False, 'error': 'grupo ou acao desconhecidos: nope/list'}),
+    # video.teardown
+    ('teardown', {}, {'ok': True, 'status': {'_chamou': 'teardown.status', 'args': [], 'kw': {}}}),
+    ('teardown', {'acao': 'status'}, {'ok': True, 'status': {'_chamou': 'teardown.status', 'args': [], 'kw': {}}}),
+    ('teardown', {'acao': 'plan', 'target': 'lovable.dev'}, {'ok': True, 'plano': {'_chamou': 'teardown.plano_json', 'args': ['lovable.dev', None, None, None], 'kw': {}}}),
+    ('teardown', {'acao': 'plan', 'target': 'notion.com', 'brand': 'Notion', 'competitor': ['coda.io'], 'question': 'best workspace'},
+     {'ok': True, 'plano': {'_chamou': 'teardown.plano_json', 'args': ['notion.com', 'Notion', ['coda.io'], 'best workspace'], 'kw': {}}}),
+    ('teardown', {'acao': 'plan'}, {'ok': True, 'plano': {'_chamou': 'teardown.plano_json', 'args': ['', None, None, None], 'kw': {}}}),
+    ('teardown', {'acao': 'run', 'target': 'lovable.dev'}, ERRO('run gasta créditos do Firecrawl: rode `simplicio-video teardown run <domínio> --yes` no terminal; o MCP não faz isso')),
+    ('teardown', {'acao': 'nada'}, ERRO('acao desconhecida: nada (status|plan)')),
     # ----------------------------------------------------------------------------------------------------
     # video.toonflow
     ('toonflow', {'cmd': 'nao-e-subcomando', 'argv': ['x']}, ERRO("argumentos: cmd 'nao-e-subcomando' não é subcomando desta tool pelo MCP (use: clone, mcp, status, where)")),
@@ -3154,9 +3172,9 @@ def test_every_mcp_tool_answers_each_call_of_the_table_exactly_as_before_the_pol
     assert chamar("video." + tool, kwargs, mundo) == _esperado(tool, kwargs, esperado), kwargs
 
 
-def test_the_table_has_a_case_for_each_of_the_37_tools():
+def test_the_table_has_a_case_for_each_of_the_39_tools():
     nomes = [nome.removeprefix("video.") for nome, _, _ in mcp_server.TOOLS]
-    assert len(nomes) == 37
+    assert len(nomes) == 39
     assert {t for t, _, _ in CASOS} == set(nomes)
     assert all(sum(1 for t, _, _ in CASOS if t == nome) >= 1 for nome in nomes)
 
