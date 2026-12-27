@@ -45,7 +45,7 @@ def test_voicestudio_is_pinned_to_the_release_commit(capsys):
     voicestudio = next(r for r in json.loads(out) if r["name"] == "voicestudio")
     assert voicestudio["repo"] == "https://github.com/debpalash/VoiceStudio"
     assert voicestudio["command"] == "simplicio-video voicestudio"
-    assert voicestudio["version"] == "beeaae08204f0de5f49d4a087ef2b0ea8fecfcb9"
+    assert voicestudio["version"] == "500933abefe07782ac0cfedf74820246fd64969f"
     assert voicestudio["license"] == "AGPL-3.0"
     assert "v0.5.7" in tools.get("voicestudio").note
     assert "voicestudio.sh/install" in tools.get("voicestudio").note

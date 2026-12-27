@@ -4,6 +4,28 @@ O que mudou em cada issue. `simplicio-video update --check` mostra o diff deste 
 
 ## Unreleased
 
+(nada)
+
+## 0.9.0 — 2026-12-27
+
+Consolida na `main` os PRs **#264** (teardown), **#267** (drama), **#249** (U22d / `voice_clone` + `voicestudio.base_url()`), atualiza os pins das trilhas externas para o HEAD/default upstream em 2026-12-27 e sobe o pacote para **0.9.0**. PyPI continua manual (Wesley).
+
+### Mudanças de contrato (U22d, #249)
+- **`voice --provider voicestudio` usa a mesma base do comando `voicestudio`**: `OMNIVOICE_URL`, `VOICESTUDIO_PORT` e `OMNIVOICE_PORT` passam a valer (antes eram ignoradas pelo provider); host padrão do provider passa de `localhost` para `127.0.0.1`; URLs inválidas, `ftp://`/`file://` e portas inválidas falham com `provider=voicestudio: …` em vez de traceback; `voicestudio.base_url()` recusa porta com dígito não-ASCII.
+
+### Pins das trilhas (registry `tools.py`, 2026-12-27)
+- `openmontage`: `9327439…` → `cdf36a07…` (main)
+- `hypit`: `0.3.1` → `0.3.8`
+- `toonflow`: `d2e94aca…` → `51faf988…` (master)
+- `moneyprinter`: `4b7b9657…` → `98991622…` (main)
+- `last30days`: `07021dcf…` → `d95277f2…` (main)
+- `voicestudio`: `beeaae08…` → `500933ab…` (main)
+- `tinyfish`: `0.57.0` → `0.59.0`
+- `rea_video`: `36e02ddf…` → `00bd8862…` (main)
+- `yt-dlp`: `2026.10.26` → `2026.12.12` (wheel sha256 atualizado)
+
+Sem mudança de pin neste corte: `opencut`, `matchcut`, `instagram`, `social_research`, `video-use`, `video_to_skill`, `hyperframes@0.8.97`.
+
 ### Novidades
 - **Comando `teardown` (Marketing Teardown do Firecrawl)**: porta a skill Marketing Teardown (https://alexandria.firecrawl.dev/go/marketing-teardown, post do Firecrawl no X de 2026-12-11, https://x.com/i/status/2131445742094946599) para um comando determinístico. `simplicio-video teardown status` diz se `FIRECRAWL_API_KEY` ou o CLI `firecrawl` estão configurados (nunca imprime a chave); `plan <domínio>` lista as 14 chamadas da skill (oferta: home e preços; anúncios: Meta, Google e palavras via Adyntel; busca: palavras sem marca e concorrentes via DataForSEO; links via Moz; respostas de IA via Cloro: ChatGPT, AI Mode, Gemini e "vale a pena?"; interesse de busca de 2 anos via Firecrawl Trends); `run <domínio>` roda uma chamada de cada pelo Alexandria (`/v2/scrape` ou o CLI) e grava `teardown.md`, `teardown.json`, `plano.json`, `prompt.md` e as respostas cruas em `<out>/<domínio>/`, com cada achado marcado visto ou inferido, 5 jogadas para copiar e ângulos de vídeo. Gasta ~130 créditos só com `--yes` e para no `--max-credits`; `--dry-run` e `--offline` (refaz o relatório com as respostas salvas) não usam a rede. Chamada que falha ou volta vazia vira "sem dado", nunca palpite. Nenhum LLM é chamado. A tool MCP `video.teardown` é só de leitura (`status`, `plan`); `run` só no terminal.
 - **Drama ads Meta (`simplicio-video drama`, MCP `video.drama`, skill `drama-ad`)**: biblioteca determinística inspirada no teardown de @CEO_Vlad (post 2026-12-26): anatomia em 9 partes com janelas de tempo e anti-padrões, 4 formatos (microdrama, movie-ad, cartoon-drama, text-message-drama), checklists antes de enviar e antes de lançar, modelo de roteiro REFERENCE/BRIEF/[COLD OPEN]…[CLOSE], validação de roteiro por formato, validação de notas de revisão (um segundo + um problema por linha), plano de variantes e playbook de testes com metadados de orçamento ($20/dia, corte em $150 sem 2x, refresh de elenco após 5 dias de queda de CTR), e 5 blueprints verticais (skincare, gut-health, energy, weight, joints). Dados em `data/drama/`; sem LLM nem rede.

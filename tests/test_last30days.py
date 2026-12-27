@@ -22,7 +22,7 @@ import pytest
 from helpers import isolate_tools
 from simplicio_video import cli, last30days, tools
 
-PIN = "07021dcf411070747d2585f590c3c8c502bf6991"
+PIN = "d95277f2d684b4004383158cd71772e82dfd5cdb"
 REPO = "https://github.com/mvanhorn/last30days-skill"
 SHA64 = re.compile(r"^[0-9a-f]{64}$")
 REL = "skills/last30days/SKILL.md"

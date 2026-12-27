@@ -132,7 +132,7 @@ class Tool:
 # modules are not ready to carry them yet, and move with their track.
 TOOLS: dict[str, Tool] = {
     "openmontage": Tool("openmontage", "git", "https://github.com/calesthio/OpenMontage",
-                        "9327439db69021ab4b0e2776729bf3b58fdb5a87", "AGPL-3.0",
+                        "cdf36a075870201b164c1d865c00dbf7243c9ac0", "AGPL-3.0",
                         "agentic production (Backlot, pipelines); runs as a separate program, never imported",
                         command="montage", marker="backlot", clone_verb="clone", deps=("ffmpeg",),
                         setup_probe=("doctor_trilhas", "setup_openmontage"), checkout_probe=("montage", "default_openmontage_dir"),
@@ -143,21 +143,21 @@ TOOLS: dict[str, Tool] = {
                     note="opencut-classic is archived upstream; the OpenCut rewrite has no headless API yet",
                     clone_verb="clone", deps=("bun", "docker?"), setup_probe=("doctor_trilhas", "setup_opencut"),
                     mcp_read=McpRead("args", "where")),
-    "hypit": Tool("hypit", "npm", "@hypit/hypit", "0.3.1", "Hypit license (modified Apache-2.0)",
+    "hypit": Tool("hypit", "npm", "@hypit/hypit", "0.3.8", "Hypit license (modified Apache-2.0)",
                   "agentic video cloning; user-installed, never bundled or offered as a hosted service",
                   command="clone", npx=True, note="its license forbids commercial redistribution and multi-tenant service without permission",
                   deps=(f"node>={'.'.join(map(str, NODE_MIN))}",),
                   # `clone --help` would pass through to Hypit (npx when it is not installed): the read-only status of the engine is asked instead
                   mcp_read=McpRead("args", "status --json")),
     "toonflow": Tool("toonflow", "git", "https://github.com/HBAI-Ltd/Toonflow-app",
-                     "d2e94aca7b59659ff6b4ca15f03cf134ec7f0e1d", "MIT",
+                     "51faf98863adbcdfce8058bd8cf01cc772f4f53f", "MIT",
                      "open-source AI studio for short dramas, comic dramas and videos (Bun, web app on localhost); "
                      "runs as a separate program, never imported", command="toonflow", marker="package.json",
                      note="its server has no login and listens on 0.0.0.0:3000 (every interface): serve needs --lan",
                      clone_verb="clone", deps=("bun", "docker?"), setup_probe=("doctor_trilhas", "setup_toonflow"),
                      mcp_read=McpRead("args", "where")),
     "moneyprinter": Tool("moneyprinter", "git", "https://github.com/harry0703/MoneyPrinterTurbo",
-                         "4b7b9657647bdb149715354269eec7e4dbad4a7a", "MIT",
+                         "98991622a1cc6d4d8c9edeeee20549311016386e", "MIT",
                          "topic-to-short-video generator (LLM script, synthesized voice, stock footage; Python 3.11+, "
                          "Streamlit WebUI and FastAPI); runs as a separate program, never imported",
                          command="moneyprinter", marker="config.example.toml",
@@ -197,7 +197,7 @@ TOOLS: dict[str, Tool] = {
                             note="the skills call the ScrapeCreators API (a paid third party, with the user's own key) from the agent; "
                                  "the engine never calls ScrapeCreators, never asks for or passes on a key, and never posts"),
     "last30days": Tool("last30days", "git", "https://github.com/mvanhorn/last30days-skill",
-                       "07021dcf411070747d2585f590c3c8c502bf6991", "MIT",
+                       "d95277f2d684b4004383158cd71772e82dfd5cdb", "MIT",
                        "one agent skill (SKILL.md prompt plus Python scripts) that researches a topic over the last 30 days across "
                        "Reddit, X, YouTube, Hacker News and others, ranked by engagement; the engine downloads the pinned commit "
                        "and returns the SKILL.md body after checking its sha256, it never runs the upstream scripts",
@@ -207,7 +207,7 @@ TOOLS: dict[str, Tool] = {
                             "Perplexity and others) with the user's own keys; the engine never runs its scripts, never reads "
                             "browser cookies, never asks for or passes on a key, and never posts"),
     "voicestudio": Tool("voicestudio", "git", "https://github.com/debpalash/VoiceStudio",
-                         "beeaae08204f0de5f49d4a087ef2b0ea8fecfcb9", "AGPL-3.0",
+                         "500933abefe07782ac0cfedf74820246fd64969f", "AGPL-3.0",
                          "local voice studio: cloned/designed voice profiles, TTS and transcription over a loopback "
                          "OpenAI-compatible API and an MCP server on :3900; runs as a separate program, never imported",
                          command="voicestudio", marker="package.json", deps=("bun?",),
@@ -226,14 +226,14 @@ TOOLS: dict[str, Tool] = {
                         mcp_read=McpRead("args", "--help", needs_checkout=False),
                         note="pinned by the video-use setup.sh (data/tools/video-use) (23/09/2026); the checkout lives in "
                              "~/.cache/simplicio/video-use, not in the tools cache"),
-    "tinyfish": Tool("tinyfish", "npm", "@tiny-fish/cli", "0.57.0", "not declared in the npm package (no license field, no LICENSE file; read 2026-11-05 on 0.57.0)",
+    "tinyfish": Tool("tinyfish", "npm", "@tiny-fish/cli", "0.59.0", "not declared in the npm package (no license field, no LICENSE file; read 2026-11-05 on 0.57.0)",
                      "web search and page fetch for research (`simplicio-video busca`); installed by the user, never bundled and never installed by the engine",
                      command="busca", deps=("node>=24", "npm"),  # the @tiny-fish/cli package declares Node >= 24
                      mcp_read=McpRead("acao", "status"),
                      note="the engine uses only `search query`, `fetch content get`, `auth status` and `--version`: agent, browser and monitor (browser "
                           "automation, metered by step or minute) are out of scope. The package declares Node >= 24. The query or URL goes to a third "
                           "party (TinyFish): the engine refuses secrets and, unless told otherwise, personal data"),
-    "yt-dlp": Tool("yt-dlp", "pip", "https://github.com/yt-dlp/yt-dlp", "2026.10.26", "Unlicense",
+    "yt-dlp": Tool("yt-dlp", "pip", "https://github.com/yt-dlp/yt-dlp", "2026.12.12", "Unlicense",
                    "downloads one public video page to a local MP4 (`simplicio-video media fetch`); the engine never logs in, "
                    "never reads browser cookies and never downloads a playlist",
                    command="media fetch", deps=("ffmpeg?",), mcp_read=McpRead("args", ("fetch",), needs_checkout=False, expect="recusa"),
@@ -241,9 +241,9 @@ TOOLS: dict[str, Tool] = {
                         "dependencies and is checked by sha256 (pip --require-hashes). The download needs --autorizo: the user "
                         "confirms the right to use the file, and the engine does not verify it. Platforms such as Instagram "
                         "restrict downloads in their own terms; that responsibility is the user's",
-                   sha256="a05c5b5d8562f7e8a62f5334348b406af4930d56d3a65f8021d14af0e22339ae"),
+                   sha256="76b13e5485f34841bf10807be1103bb9d8e0551c0aef9aedbfd0e8eb69d9d974"),
     "rea_video": Tool("rea_video", "git", "https://github.com/JuneYaooo/rea-video",
-                      "36e02ddf1ffc287bd760d816c132027598f2e4c0",
+                      "00bd88621d248bbef7660c76bf4b9f902ab3140e",
                       "MIT, declarada no pyproject.toml; o commit fixado não traz arquivo LICENSE",
                       "reverse-engineers a video shot by shot (live action, AI, 3D, code render, mixed) and plans a remake; "
                       "runs as a separate program in a venv of its own, never imported", command="rea-video", marker="rea_video/cli.py",

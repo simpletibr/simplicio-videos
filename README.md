@@ -51,20 +51,20 @@ Counts generated from the code (`scripts/gen_reference.py`); where hand-written 
 
 | Track | Kind | Pin |
 |---|---|---|
-| `openmontage` | git | `9327439` |
+| `openmontage` | git | `cdf36a0` |
 | `opencut` | git | `cf5e79e` |
-| `hypit` | npm | `0.3.1` |
-| `toonflow` | git | `d2e94ac` |
-| `moneyprinter` | git | `4b7b965` |
+| `hypit` | npm | `0.3.8` |
+| `toonflow` | git | `51faf98` |
+| `moneyprinter` | git | `9899162` |
 | `matchcut` | git | `b51c98f` |
 | `instagram` | git | `d03c56b` |
 | `social_research` | git | `64ba7b4` |
-| `last30days` | git | `07021dc` |
-| `voicestudio` | git | `beeaae0` |
+| `last30days` | git | `d95277f` |
+| `voicestudio` | git | `500933a` |
 | `video-use` | git | `b877063` |
-| `tinyfish` | npm | `0.57.0` |
-| `yt-dlp` | pip | `2026.10.26` |
-| `rea_video` | git | `36e02dd` |
+| `tinyfish` | npm | `0.59.0` |
+| `yt-dlp` | pip | `2026.12.12` |
+| `rea_video` | git | `00bd886` |
 | `video_to_skill` | git | `c1a1b90` |
 <!-- END GENERATED -->
 
