@@ -18,7 +18,7 @@ from __future__ import annotations
 SKILLS = ("simplicio-video", "simplicio-video-social", "simplicio-video-media", "simplicio-video-voicestudio",
           "simplicio-video-muse", "simplicio-video-shorts", "simplicio-video-edit", "simplicio-video-trilhas",
           "deep-news", "deep-service", "deep-product",
-          "awareness-level-funnels")
+          "awareness-level-funnels", "drama-ad")
 
 # host -> skills root under the home. `claude` is where every install lands and what `--verify` is anchored to.
 # `simplicio_agent` keeps the folder the loop defines for that host (`~/.simplicio-loop/skills`): it is the host's, not ours.

@@ -1370,6 +1370,10 @@
       "path": "skills/simplicio-video-voicestudio/SKILL.md"
     },
     {
+      "name": "simplicio-video-muse",
+      "path": "skills/simplicio-video-muse/SKILL.md"
+    },
+    {
       "name": "simplicio-video-shorts",
       "path": "skills/simplicio-video-shorts/SKILL.md"
     },
@@ -1396,6 +1400,10 @@
     {
       "name": "awareness-level-funnels",
       "path": "skills/awareness-level-funnels/SKILL.md"
+    },
+    {
+      "name": "drama-ad",
+      "path": "skills/drama-ad/SKILL.md"
     }
   ],
   "mcp": {
@@ -1415,6 +1423,7 @@
       "video.edit",
       "video.opencut",
       "video.formats",
+      "video.drama",
       "video.swap",
       "video.jobs",
       "video.social",
@@ -1433,6 +1442,9 @@
       "video.media",
       "video.tools",
       "video.qc",
+      "video.finalize",
+      "video.stitch",
+      "video.realoficial",
       "video.status",
       "video.doctor",
       "video.setup",

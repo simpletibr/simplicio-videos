@@ -25,9 +25,13 @@ Fluxo completo:
   montage      trilha Montage (OpenMontage): produção de vídeo com agentes de IA (https://github.com/calesthio/OpenMontage)
   edit         video-use: edita qualquer MP4 (HyperFrames, OpenMontage, OpenCut) por EDL (https://github.com/browser-use/video-use)
   shorts       cortes verticais 9:16 de um vídeo longo (inspect/plan/cut/run): transcrição -> janelas pontuadas -> MP4 com legenda; determinístico, só ffmpeg
+  finalize     MP4 -> HD 1080x1920 (denoise/lanczos/sharpen, CRF16, loudnorm, manifest; nunca sobrescreve)
+  stitch       emenda segmentos de 10s num roteiro 30-44s (crossfade, legenda SRT opcional)
+  realoficial  Real Oficial: saldo/cotação/swap Xablau/poll/download (swap só gasta com --yes)
   media        áudio e vídeo sobre qualquer MP4 (fetch, probe, audio, sheet, subs, burn, mask, replace-audio, voice-track); ffmpeg, e yt-dlp no fetch
   opencut      editor open-source OpenCut para acabamento manual (https://github.com/OpenCut-app/OpenCut)
   formats      biblioteca de 50 formatos de anúncio (Drive) e pedido para adaptar uma copy a um formato
+  drama        drama ads Meta: anatomia em 9 partes, formatos, roteiro, checklists, notas por segundo e plano de variantes (sem modelo)
   swap         troca o personagem de um vídeo por um avatar de referência (gemini, fal, wavespeed, kie, alibaba); gasta só com --autorizo --yes
   jobs         tarefas em segundo plano (swap run, voice) num processo separado: submit, status, list, cancel, result
   toonflow     Toonflow (MIT): estúdio open-source de séries e vídeos com IA; serve pede --lan ou --docker, status e mcp (https://github.com/HBAI-Ltd/Toonflow-app)
@@ -43,7 +47,7 @@ Fluxo completo:
   social       redes sociais sem postar: provedores (Real Oficial padrão, Zernio), plano de postagem com limites por rede, receita de chamadas MCP
   openverse    biblioteca de imagens e áudio do Openverse revisada por pedido: search, get, library (list, show, review, export, credits); licença das fontes, não é parecer jurídico
   busca        pesquisa e leitura de páginas na internet pelo CLI tinyfish (TinyFish), com fonte e data por resultado e teto de chamadas por dia: consulta, pagina, status, log; a consulta é enviada a um terceiro
-  mcp          servidor MCP (stdio) com as tools video.init/validate/voice/render/run/list/clone/montage/edit/opencut/formats/swap/jobs/social/openverse/voicestudio/busca/toonflow/moneyprinter/matchcut/instagram/social-research/last30days/rea-video/video-to-skill/shorts/media/tools/qc/status/doctor/setup/install/update
+  mcp          servidor MCP (stdio) com as tools video.init/validate/voice/render/run/list/clone/montage/edit/opencut/formats/drama/swap/jobs/social/openverse/voicestudio/busca/toonflow/moneyprinter/matchcut/instagram/social-research/last30days/rea-video/video-to-skill/shorts/media/tools/qc/finalize/stitch/realoficial/status/doctor/setup/install/update
   status       ferramentas (instaladas, versão, versão fixada) e, com CONTRATO, o estado do render (--json para o looping)
   install      copia as skills do simplicio-video para o host do agente (11 hosts; projeto, ou o home com --global; sem hooks); ambiente do checkout: scripts/dev_install.sh
   update       pacote pip: PyPI e reinstala as skills; checkout git: recusa (git pull e scripts/dev_install.sh); --check sai 0, 10 ou 2
@@ -71,7 +75,11 @@ comandos (na ordem do fluxo):
     shorts           cortes verticais 9:16 de um vídeo longo (determinístico, só ffmpeg)
     media            áudio e vídeo sobre qualquer MP4 (fetch, probe, audio, sheet, subs, burn, mask, replace-
                      audio, voice-track); ffmpeg, e yt-dlp no fetch
-    qc               controle de qualidade de um MP4: quadro congelado (congelado), ffmpeg freezedetect
+    qc               controle de qualidade de um MP4: congelado (freezedetect) e final (preço
+                     OCR/rosto/black/freeze/silêncio/loudness)
+    finalize         finaliza MP4 em HD 1080x1920 com manifest (nunca sobrescreve)
+    stitch           emenda segmentos num vídeo de roteiro (crossfade, legenda opcional)
+    realoficial      Real Oficial: saldo, cotação, swap Xablau, poll e download
     opencut          editor OpenCut (open-source) para acabamento manual
     toonflow         Toonflow (MIT): estúdio de séries e vídeos com IA, app web local
     moneyprinter     MoneyPrinterTurbo (MIT): tema vira vídeo curto, trilha externa de apoio
@@ -88,6 +96,7 @@ comandos (na ordem do fluxo):
                      fixado)
     voicestudio      VoiceStudio (AGPL-3.0): voz local por API/MCP em :3900
     formats          biblioteca de 50 formatos de anúncio (Drive) e pedido para adaptar uma copy
+    drama            drama ads Meta: anatomia, roteiro, checklists e variantes (spec @CEO_Vlad)
     swap             troca o personagem de um vídeo por um avatar (agnóstico de fornecedor)
     jobs             tarefas em segundo plano (swap run, voice) num processo separado
     social           redes sociais sem postar: provedores, plano de postagem e receita de chamadas MCP
@@ -243,6 +252,28 @@ exemplos:
   docker compose run --rm simplicio doctor
 ```
 
+## simplicio-video drama
+
+```text
+usage: simplicio-video drama [-h] ...
+
+Biblioteca determinística de drama ad para Meta: 9 partes com janela de tempo, 4 formatos, checklists de envio e lançamento, validação de roteiro e de notas por segundo, blueprints verticais e playbook de testes. Não chama modelo nem rede.
+
+positional arguments:
+  args        anatomy list|show <id> | formats list|show <id> | blueprints list|show <id> | template |
+              validate <arq> | checklist submit|launch | notes validate <arq> | plan <arq> | playbook
+
+options:
+  -h, --help  show this help message and exit
+
+exemplos:
+  simplicio-video drama anatomy list --json
+  simplicio-video drama template > roteiro.txt
+  simplicio-video drama validate roteiro.txt --formato movie-ad --json
+  simplicio-video drama checklist submit --json
+  simplicio-video drama plan roteiro.txt --wound sono --json
+```
+
 ## simplicio-video edit
 
 ```text
@@ -260,6 +291,24 @@ exemplos:
   simplicio-video edit setup
   simplicio-video edit render edit/edl.json -o out/final.raw.mp4
   simplicio-video edit grade --analyze fonte.mp4
+```
+
+## simplicio-video finalize
+
+```text
+usage: simplicio-video finalize [-h] ...
+
+Perfil HD vertical: denoise leve, scale lanczos + crop 1080x1920, sharpen, H.264 CRF16, loudnorm -14 LUFS, faststart e manifest JSON ao lado da saída.
+
+positional arguments:
+  args        MP4 [-o SAIDA] [--json] (--help mostra tudo)
+
+options:
+  -h, --help  show this help message and exit
+
+exemplos:
+  simplicio-video finalize entrada.mp4 --json
+  simplicio-video finalize entrada.mp4 -o saida-1080x1920.mp4
 ```
 
 ## simplicio-video formats
@@ -703,6 +752,7 @@ options:
 ações:
   AÇÃO
     congelado  intervalos de quadro congelado (ffmpeg freezedetect)
+    final      QA final: preço na tela (OCR), rosto, black/freeze/silêncio, resolução, loudness
 
 exemplos:
   simplicio-video qc congelado out/video.mp4
@@ -728,6 +778,25 @@ exemplos:
   simplicio-video rea-video decompose ref.mp4 -o out/ref
   simplicio-video rea-video decompose ref.mp4 -o out/ref --vlm
   simplicio-video rea-video status
+```
+
+## simplicio-video realoficial
+
+```text
+usage: simplicio-video realoficial [-h] ...
+
+Cliente do MCP remoto do Real Oficial. saldo/cotacao/poll/download não gastam; swap só envia e gasta com --yes (sem --yes é só cotação). Token só do ambiente/OAuth, nunca impresso.
+
+positional arguments:
+  args        config|check|saldo|cotacao|swap|poll|download (--help mostra tudo)
+
+options:
+  -h, --help  show this help message and exit
+
+exemplos:
+  simplicio-video realoficial saldo --json
+  simplicio-video realoficial cotacao video.mp4 --height 480 --json
+  simplicio-video realoficial swap video.mp4 foto.jpg --height 720 --yes --json
 ```
 
 ## simplicio-video render
@@ -805,7 +874,7 @@ exemplos:
 
 ```text
 usage: simplicio-video run [-h]
-                           [--provider {file,local,gemini,voxcpm,openvoice,voicestudio,audio8,elevenlabs,xai}]
+                           [--provider {file,local,gemini,voxcpm,openvoice,voicestudio,audio8,fish,elevenlabs,xai}]
                            [--force-voice] [--backend {local,kaggle,colab-cli,colab}]
                            [--accelerator ACCELERATOR] [--quality {draft,looks,delivery}] [--timeout TIMEOUT]
                            [--json]
@@ -824,7 +893,7 @@ positional arguments:
 
 options:
   -h, --help                      show this help message and exit
-  --provider, -p {file,local,gemini,voxcpm,openvoice,voicestudio,audio8,elevenlabs,xai}
+  --provider, -p {file,local,gemini,voxcpm,openvoice,voicestudio,audio8,fish,elevenlabs,xai}
                                   override voz.provider
   --force-voice                   regera todas as falas (ignora o cache)
   --backend, -b {local,kaggle,colab-cli,colab}
@@ -950,6 +1019,23 @@ exemplos:
   simplicio-video status
   simplicio-video status --json
   simplicio-video status --json clients/<cliente>/<campanha>/contract.yaml
+```
+
+## simplicio-video stitch
+
+```text
+usage: simplicio-video stitch [-h] ...
+
+Junta segmentos (ex.: clipes gerativos de 10s) com xfade/acrossfade, normaliza 1080x1920/30fps e queima legenda SRT opcional; grava manifest.
+
+positional arguments:
+  args        SEG... -o SAIDA [--subs legenda.srt] [--json]
+
+options:
+  -h, --help  show this help message and exit
+
+exemplos:
+  simplicio-video stitch seg1.mp4 seg2.mp4 seg3.mp4 -o roteiro.mp4 --json
 ```
 
 ## simplicio-video swap
@@ -1132,7 +1218,7 @@ exemplos:
 
 ```text
 usage: simplicio-video voice [-h]
-                             [--provider {file,local,gemini,voxcpm,openvoice,voicestudio,audio8,elevenlabs,xai}]
+                             [--provider {file,local,gemini,voxcpm,openvoice,voicestudio,audio8,fish,elevenlabs,xai}]
                              [--force] [--concurrency N]
                              CONTRATO.yaml [FALA_ID ...]
 
@@ -1145,6 +1231,7 @@ providers:
   gemini      API Gemini TTS (GEMINI_API_KEY de aistudio.google.com/apikey; cota grátis serve; Google AI Pro NÃO
               inclui API). Modelo voz.providers.gemini.model (padrão gemini-3.8-flash-tts), voz, estilo em
               speech_metadata; api interactions (padrão) ou generate_content. WAV 24 kHz guardado em file.dir
+  fish        Fish Audio (FISH_API_KEY no ambiente; reference_id da voz clonada em voz.providers.fish)
   elevenlabs  stub (gere fora e use file)
   xai         stub (gere fora e use file)
 
@@ -1155,7 +1242,7 @@ positional arguments:
 
 options:
   -h, --help                      show this help message and exit
-  --provider, -p {file,local,gemini,voxcpm,openvoice,voicestudio,audio8,elevenlabs,xai}
+  --provider, -p {file,local,gemini,voxcpm,openvoice,voicestudio,audio8,fish,elevenlabs,xai}
                                   override voz.provider
   --force                         ignora o cache (com ids: só esses)
   --concurrency N                 falas geradas ao mesmo tempo, só em provedor de rede (gemini; padrão 4; 1 =

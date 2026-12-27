@@ -322,6 +322,50 @@ def video_edit(args: str = "", argv: list[str] | None = None, cmd: Literal[_CMD_
     return _cli(["edit", *argv])
 
 
+DESC_video_drama = (
+    "Meta drama ads (spec from @CEO_Vlad, 2026-12-26): anatomy list|show (9 timed parts), formats list|show (microdrama, movie-ad, "
+    "cartoon-drama, text-message-drama), blueprints list|show (5 vertical presets), template (REFERENCE/BRIEF script skeleton), "
+    "validate (script + formato), checklist (submit|launch), notes validate (one timestamp and one concrete problem per line), "
+    "plan (variants + playbook tests from a winning script), playbook (budget metadata and 4 iteration tests). Deterministic; no LLM."
+)
+def video_drama(grupo: str = "anatomy", acao: str = "list", id: str | None = None, qual: str | None = None,
+                script: str = "", formato: str = "movie-ad", notas: str = "", wound: str | None = None) -> dict:
+    """Drama ad library over MCP: anatomy, formats, blueprints, template, validate, checklists, revision notes, variant plan, playbook."""
+    from . import drama
+    try:
+        if grupo == "anatomy":
+            if acao == "list":
+                return {"ok": True, "items": drama.anatomy_parts()}
+            if acao == "show":
+                return {"ok": True, "item": drama.part(id)}
+        if grupo == "formats":
+            if acao == "list":
+                return {"ok": True, "items": drama.formats_list()}
+            if acao == "show":
+                return {"ok": True, "item": drama.format_by_id(id)}
+        if grupo == "blueprints":
+            if acao == "list":
+                return {"ok": True, "items": drama.blueprints_list()}
+            if acao == "show":
+                return {"ok": True, "item": drama.blueprint(id)}
+        if grupo == "template":
+            return {"ok": True, "template": drama.script_template()}
+        if grupo == "validate":
+            return {"ok": True, "result": drama.validate_script(script, formato=formato)}
+        if grupo == "checklist":
+            return {"ok": True, "items": drama.checklist(qual or "submit")}
+        if grupo == "notes":
+            if acao == "validate":
+                return {"ok": True, "result": drama.validate_revision_notes(notas)}
+        if grupo == "plan":
+            return {"ok": True, "plan": drama.plan_variants(script, wound=wound)}
+        if grupo == "playbook":
+            return {"ok": True, "playbook": drama.playbook_doc()}
+        return {"ok": False, "error": f"grupo ou acao desconhecidos: {grupo}/{acao}"}
+    except drama.DramaError as e:
+        return {"ok": False, "error": str(e)}
+
+
 DESC_video_formats = "Library of 50 ad formats from the Drive swipe file: list (objetivo), show (id), prompt (id + copia) to adapt a copy to a format."
 def video_formats(acao: str = "list", id: str | None = None, copia: str = "", objetivo: str | None = None) -> dict:
     """Biblioteca de formatos: list (todos ou de um objetivo), show (um formato) e prompt (pedido de adaptação)."""
@@ -982,6 +1026,7 @@ TOOLS = [
     ("video.edit", video_edit, DESC_video_edit),
     ("video.opencut", video_opencut, DESC_video_opencut),
     ("video.formats", video_formats, DESC_video_formats),
+    ("video.drama", video_drama, DESC_video_drama),
     ("video.swap", video_swap, DESC_video_swap),
     ("video.jobs", video_jobs, DESC_video_jobs),
     ("video.social", video_social, DESC_video_social),

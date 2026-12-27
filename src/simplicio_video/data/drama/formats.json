@@ -1,0 +1,63 @@
+{
+  "schema": "simplicio.drama-formats/v1",
+  "descricao": "Quatro formatos de drama ad. Mesma estrutura de história; duração e produção mudam.",
+  "fonte": {
+    "autor": "CEO_Vlad",
+    "url": "https://x.com/i/status/2136936041042882965",
+    "data": "2026-12-26"
+  },
+  "formatos": [
+    {
+      "id": "microdrama",
+      "nome": "Microdrama",
+      "duracao_s": { "min": 20, "max": 60 },
+      "descricao": "Uma cena, um twist, produto nos últimos dez segundos. Bom para testar ângulos rápido.",
+      "partes_obrigatorias": ["COLD OPEN", "WOUND", "CLOSE"],
+      "notas_producao": "Condense escalation, discovery e mechanism em uma ou duas linhas cada; o payoff pode ser implícito no close."
+    },
+    {
+      "id": "movie-ad",
+      "nome": "Movie ad",
+      "duracao_s": { "min": 120, "max": 600 },
+      "descricao": "As nove partes completas, com espaço para respirar. São os que pegam gasto sério quando acertam.",
+      "partes_obrigatorias": [
+        "COLD OPEN",
+        "SETUP",
+        "WOUND",
+        "ESCALATION",
+        "DISCOVERY",
+        "MECHANISM",
+        "TURN",
+        "PAYOFF",
+        "CLOSE"
+      ],
+      "notas_producao": "Alvo comum em contas que escalam: noventa segundos ou mais; quem assiste quatro minutos costuma ser quem compra."
+    },
+    {
+      "id": "cartoon-drama",
+      "nome": "Cartoon drama",
+      "duracao_s": { "min": 60, "max": 600 },
+      "descricao": "A mesma estrutura de roteiro, animada. Muitos longos em animação no ar hoje são dramas com look cartoon.",
+      "partes_obrigatorias": [
+        "COLD OPEN",
+        "SETUP",
+        "WOUND",
+        "ESCALATION",
+        "DISCOVERY",
+        "MECHANISM",
+        "TURN",
+        "PAYOFF",
+        "CLOSE"
+      ],
+      "notas_producao": "Consistência de personagem entre shots ainda é crítica; reações e áudio seguem as mesmas regras de produção."
+    },
+    {
+      "id": "text-message-drama",
+      "nome": "Text message drama",
+      "duracao_s": { "min": 20, "max": 120 },
+      "descricao": "História como tela de celular: chat entre duas pessoas, lido em voz alta. Barato e bom para ângulos embaraçosos de falar.",
+      "partes_obrigatorias": ["COLD OPEN", "WOUND", "DISCOVERY", "CLOSE"],
+      "notas_producao": "Discovery e mechanism costumam vir como mensagens; turn e payoff como mensagem final ou cena curta após o chat."
+    }
+  ]
+}

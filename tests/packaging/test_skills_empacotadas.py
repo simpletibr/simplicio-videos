@@ -32,7 +32,8 @@ from helpers import ROOT
 
 PACOTE = ROOT / "src" / "simplicio_video" / "data" / "skills"
 ESPELHO = ROOT / "skills"
-NOMES = ("awareness-level-funnels", "deep-news", "deep-product", "deep-service", "simplicio-video", "simplicio-video-edit", "simplicio-video-media", "simplicio-video-shorts",
+NOMES = ("awareness-level-funnels", "deep-news", "deep-product", "deep-service", "drama-ad", "simplicio-video",
+         "simplicio-video-edit", "simplicio-video-media", "simplicio-video-muse", "simplicio-video-shorts",
          "simplicio-video-social", "simplicio-video-trilhas", "simplicio-video-voicestudio")
 
 
@@ -282,8 +283,8 @@ def test_o_bloco_do_gitignore_sai_de_skill_sync_skills(checkout):
     """The names come from `skill_sync.SKILLS`, not from a list in the script."""
     modulo = checkout / "src" / "simplicio_video" / "skill_sync.py"
     texto = modulo.read_text(encoding="utf-8")
-    assert '"awareness-level-funnels")' in texto
-    modulo.write_text(texto.replace('"awareness-level-funnels")', '"awareness-level-funnels", "nova-skill")'), encoding="utf-8")
+    assert '"drama-ad")' in texto
+    modulo.write_text(texto.replace('"drama-ad")', '"drama-ad", "nova-skill")'), encoding="utf-8")
     nova = checkout / "src" / "simplicio_video" / "data" / "skills" / "nova-skill"
     nova.mkdir()
     (nova / "SKILL.md").write_text("---\nname: nova-skill\n---\n", encoding="utf-8")

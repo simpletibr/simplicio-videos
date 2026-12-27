@@ -53,6 +53,7 @@ ARROBAS_PERMITIDAS = frozenset({
     "tiny", "t",  # code and npm (`@t` is the time marker of the retime docs)
     "annacher___", "mounnna", "ror_fly", "sayajiiinz", "felipemoller", "koldo2k", "lukasersil", "reflex_cloud",
     "shengkunye", "twoclipping", "__morse", "hypitai", "simpliciomcp",  # creators credited in motion/patterns
+    "ceo_vlad", "adrianowhoscale",  # sources credited in ad skills (X posts, public teardowns)
 })
 
 BINARIOS = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".ttf", ".otf", ".woff", ".woff2", ".wav", ".mp3", ".mp4",

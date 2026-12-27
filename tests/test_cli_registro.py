@@ -55,6 +55,7 @@ TRILHAS = [
     ("video-to-skill", "video_to_skill", "run_video_to_skill", "VideoToSkillError"),
     ("voicestudio", "voicestudio", "run_voicestudio", ""),
     ("formats", "formats", "run_formats", "FormatError"),
+    ("drama", "drama", "run_drama", "DramaError"),
     ("swap", "swap", "run_swap", ""),
     ("jobs", "jobs", "run_jobs", ""),
     ("social", "social", "run_social", ""),
@@ -64,7 +65,7 @@ TRILHAS = [
 NOMES = [t[0] for t in TRILHAS]
 
 # `--json` before the command moves to it (where the command takes it): everywhere, or only after one of these verbs.
-JSON_EM_QUALQUER_LUGAR = ("busca", "qc", "voicestudio", "swap", "jobs", "social", "openverse", "formats")
+JSON_EM_QUALQUER_LUGAR = ("busca", "qc", "voicestudio", "swap", "jobs", "social", "openverse", "formats", "drama")
 JSON_SO_EM = {"instagram": ("where", "status", "skills"), "social-research": ("where", "status", "skills", "skill"), "last30days": ("where", "status", "skill"), "moneyprinter": ("generate",), "video-to-skill": ("where", "status")}
 
 

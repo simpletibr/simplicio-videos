@@ -107,14 +107,14 @@ Contagens geradas do código (`scripts/gen_reference.py`); onde um texto à mão
 
 | Fato | Valor |
 |---|---|
-| Tools MCP (`video.*`) | 34 |
+| Tools MCP (`video.*`) | 38 |
 | Trilhas externas | 15 |
 | Templates | 15: 8 `pronto`, 7 `skeleton`; 6 sem `composicao` (não renderizam) |
 | Padrões de motion | 56: 33 `pronto`, 20 `proposto`, 2 `inline`, 1 `lib` |
 | HyperFrames | `hyperframes@0.8.97` |
 | Hosts de agente (`install`) | 12: `aider`, `antigravity`, `claude`, `codex`, `cursor`, `gemini`, `grok`, `kiro`, `openclaw`, `opencode`, `simplicio_agent`, `vscode` |
 | Hosts com pasta global de skills (`install --global`) | 11: `agents`, `amp`, `claude`, `codex`, `copilot`, `cursor`, `grok`, `kiro`, `opencode`, `simplicio_agent`, `vscode` |
-| Skills para agentes | 11 |
+| Skills para agentes | 13 |
 <!-- END GENERATED -->
 
 ## Mapa (todas as pastas)
@@ -130,6 +130,7 @@ Contagens geradas do código (`scripts/gen_reference.py`); onde um texto à mão
 | `skills/deep-service/` | `SKILL.md`: vídeo deep para oferecer serviço: o método deep na versão honesta (diagnóstico do público, mecanismo, prova da coleta) e roteiro 9:16 de 30 a 60 s | [SKILL.md](skills/deep-service/SKILL.md) |
 | `skills/deep-product/` | `SKILL.md`: vídeo deep para oferecer produto digital ou físico: demonstração real, mecanismo na versão honesta, condições só da coleta e roteiro 9:16 de 20 a 45 s | [SKILL.md](skills/deep-product/SKILL.md) |
 | `skills/awareness-level-funnels/` | `SKILL.md`: 4 funis, um por nível de consciência (unaware, problem aware, solution aware, most aware), aplicados a gancho, estrutura, ritmo, visual e CTA de cada vídeo ou variação, sem mandar todo mundo para o mesmo destino (fonte: perfil adrianowhoscale no X) | [SKILL.md](skills/awareness-level-funnels/SKILL.md) |
+| `skills/drama-ad/` | `SKILL.md`: drama ads Meta — 9 partes com tempo, 4 formatos, checklists, roteiro, notas por segundo e plano de variantes (`simplicio-video drama`, MCP `video.drama`; fonte: CEO_Vlad no X, 2026-12-26) | [SKILL.md](skills/drama-ad/SKILL.md) |
 | `colab/` | `render.ipynb` (render do bundle na GPU, tempos por etapa) + README | [colab/README.md](colab/README.md) |
 | `tests/` | pytest: schema, validate, voice, compile (WJR byte a byte), `--help`, determinismo de hash (render de 1 s), fixture `fixtures/mini/` | — |
 | `intake/` | Etapa 1: questionário (modo auto/completo), regras de extração de site/IG (só público, fonte+data por fato), `intake.schema.json` (`simplicio.intake/v1`), `exemplos/` | [intake/README.md](intake/README.md) |
@@ -170,9 +171,11 @@ Complementa a linha `src/simplicio_video/` da tabela acima (essa é à mão). Ge
 - `distribution.py`: How this simplicio-video was installed: as a source checkout (or an editable install) or as a package (pip).
 - `doctor_trilhas.py`: `simplicio-video doctor trilhas [--json] [--online]` and the row `trilhas` of `doctor all`: the state of the external tracks of tools.TOOLS.
 - `download.py`: `simplicio-video media fetch`: download one public video page to a local MP4 (or audio, a time range, creator subtitles) with yt-dlp (pinned in tools.py); `info` reads metadata only.
+- `drama.py`: Drama ads para Meta: anatomia em nove partes, formatos, checklists, validação de roteiro e notas de revisão.
 - `edit.py`: Edit track: browser-use/video-use over any MP4/MOV (HyperFrames, OpenMontage or OpenCut output).
 - `engine/openvoice_convert.py`: Headless OpenVoice V2 tone-color conversion (runs in the OpenVoice Python env, not in simplicio-video's).
 - `engine/remote_render.py`: Headless render of a simplicio-video bundle on a remote GPU box (Kaggle kernel or Colab CLI session).
+- `finalize.py`: `simplicio-video finalize`: HD 1080x1920 profile (denoise+lanczos+sharpen, CRF16, loudnorm, faststart, manifest).
 - `formats.py`: Formatos de anúncio: a biblioteca de 50 exemplos (pasta "Swipe File - 50 Formatos", no Drive) e a montagem do pedido para adaptar uma copy a um formato.
 - `fsutil.py`: File and JSON helpers shared by the whole package: one sha256 of a file and one canonical JSON.
 - `hostos.py`: Host facts for install, update and doctor: which system this is, where tools live and how to find them.
@@ -198,7 +201,7 @@ Complementa a linha `src/simplicio_video/` da tabela acima (essa é à mão). Ge
 - `publish.py`: `simplicio-video publish`: upload the final MP4 to Google Drive at the destino given by the caller (rclone, no browser) and record the link in clients/\<slug>/README.md ("Entregas no Drive").
 - `qc.py`: `simplicio-video qc`: controle de qualidade de um MP4 (ffmpeg e ffprobe; sem modelo, sem rede).
 - `rea_video.py`: rea-video track: reverse-engineers a video shot by shot (live action, AI video, 3D, code render, mixed) and plans a remake (https://github.com/JuneYaooo/rea-video, MIT; declared in its pyproject.toml, no LICENSE file at the pin).
-- `realoficial.py`: Real Oficial track: MCP remoto (https://api.realoficial.com.br/mcp) for scheduling/publishing and AI image/video generation.
+- `realoficial.py`: Real Oficial: MCP remoto (https://api.realoficial.com.br/mcp) + cliente swap (Xablau).
 - `redact.py`: One redactor for every secret the engine could echo: the values of the credentials in the environment and anything shaped like a key, hidden in logs, errors, manifests, job files and third-party text.
 - `rede.py`: Network policy of the engine: whether the network may be used at all, and the one HTTP client.
 - `remote.py`: Remote render backends driven 100% by CLI (no browser): Kaggle Notebooks (`kaggle` CLI) and Google Colab (`colab` CLI).
@@ -209,6 +212,7 @@ Complementa a linha `src/simplicio_video/` da tabela acima (essa é à mão). Ge
 - `social.py`: Social networks, only what is deterministic and local: providers, plan, check and recipe.
 - `social_research.py`: Social media research skills track: thirteen agent skills for social media research (https://github.com/wesleysimplicio/social-media-research-skills, MIT).
 - `status.py`: Estado do motor para o looping (issue #73): `--version --json`, `status` e `status --json [CONTRATO]`.
+- `stitch.py`: `simplicio-video stitch`: join 10s segments into one script video (xfade/acrossfade, optional SRT burn, manifest).
 - `swap.py`: Character swap: replace the character of an existing video with a reference avatar, provider-agnostic.
 - `swap_providers/__init__.py`: Swap providers: one adapter per provider behind the same interface (see base.py).
 - `swap_providers/_unverified.py`: Shared base of the adapters written from public documentation that could not be checked against the real API (UNVERIFIED): fal, wavespeed, kie and alibaba.

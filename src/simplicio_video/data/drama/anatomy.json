@@ -1,0 +1,93 @@
+{
+  "schema": "simplicio.drama-anatomy/v1",
+  "descricao": "As 9 partes de um drama ad para Meta, na ordem em que entram na tela, com janela de tempo, objetivo e anti-padrão. Fonte: @CEO_Vlad, post de 2026-12-26 (https://x.com/i/status/2136936041042882965).",
+  "fonte": {
+    "autor": "CEO_Vlad",
+    "url": "https://x.com/i/status/2136936041042882965",
+    "data": "2026-12-26"
+  },
+  "partes": [
+    {
+      "id": "cold-open",
+      "nome": "Cold open",
+      "secao_script": "COLD OPEN",
+      "inicio_s": 0,
+      "fim_s": 3,
+      "objetivo": "Começar no meio de algo (briga, segredo, frase que não devia ter sido ouvida). A primeira linha faz o espectador fazer uma pergunta.",
+      "o_que_mata": "Plano de abertura lento, logo ou pessoa se apresentando."
+    },
+    {
+      "id": "setup",
+      "nome": "Setup",
+      "secao_script": "SETUP",
+      "inicio_s": 3,
+      "fim_s": 15,
+      "objetivo": "Quem são e onde estão, em poucas linhas. O cenário parece normal para a dor bater mais forte.",
+      "o_que_mata": "Backstory. Ninguém precisa saber como se conheceram."
+    },
+    {
+      "id": "wound",
+      "nome": "Wound",
+      "secao_script": "WOUND",
+      "inicio_s": 15,
+      "fim_s": 30,
+      "objetivo": "O problema real, mostrado em cena. O cliente se vê na história.",
+      "o_que_mata": "Dizer o problema em vez de mostrar. Frase sobre o sintoma sem cena."
+    },
+    {
+      "id": "escalation",
+      "nome": "Escalation",
+      "secao_script": "ESCALATION",
+      "inicio_s": 30,
+      "fim_s": 50,
+      "objetivo": "Piora, com algo em jogo: casamento, trabalho, identidade. Stakes pequenos e críveis.",
+      "o_que_mata": "Stakes que ninguém acredita. Exagero grandioso."
+    },
+    {
+      "id": "discovery",
+      "nome": "Discovery",
+      "secao_script": "DISCOVERY",
+      "inicio_s": 50,
+      "fim_s": 65,
+      "objetivo": "O produto entra pela boca de uma pessoa (amiga, irmã, farmacêutica). Tom de quem conta a um amigo.",
+      "o_que_mata": "A pessoa que indica soando como vendedora."
+    },
+    {
+      "id": "mechanism",
+      "nome": "Mechanism",
+      "secao_script": "MECHANISM",
+      "inicio_s": 65,
+      "fim_s": 90,
+      "objetivo": "Por que funciona, em linguagem simples: dois ou três ingredientes ou razões, cada um explicado. É o corpo educativo que vende.",
+      "o_que_mata": "Lista de doze ingredientes sem explicação."
+    },
+    {
+      "id": "turn",
+      "nome": "Turn",
+      "secao_script": "TURN",
+      "inicio_s": 90,
+      "fim_s": 105,
+      "objetivo": "A mudança que dá para ver. Grande o suficiente para notar no celular com o som desligado.",
+      "o_que_mata": "Transformação pequena demais."
+    },
+    {
+      "id": "payoff",
+      "nome": "Payoff",
+      "secao_script": "PAYOFF",
+      "inicio_s": 105,
+      "fim_s": 120,
+      "objetivo": "A história fecha. É o que a pessoa lembra e compartilha, antes da oferta.",
+      "o_que_mata": "Pular o payoff para chegar na oferta."
+    },
+    {
+      "id": "close",
+      "nome": "Close",
+      "secao_script": "CLOSE",
+      "inicio_s": null,
+      "fim_s": null,
+      "duracao_ultimos_s": 10,
+      "objetivo": "Produto na tela, oferta e uma linha de ação, na mesma voz da história.",
+      "o_que_mata": "Close que muda o tom e sai da narrativa."
+    }
+  ]
+}

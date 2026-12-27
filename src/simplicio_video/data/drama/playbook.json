@@ -1,0 +1,42 @@
+{
+  "schema": "simplicio.drama-playbook/v1",
+  "descricao": "Playbook de teste e iteração para drama ad. Metadados de orçamento são referência; o motor não gasta nem posta.",
+  "fonte": {
+    "autor": "CEO_Vlad",
+    "url": "https://x.com/i/status/2136936041042882965",
+    "data": "2026-12-26"
+  },
+  "orcamento": {
+    "diario_usd": 20,
+    "corte_em_gasto_usd": 150,
+    "meta_roas": "2x",
+    "nota": "Cada anúncio novo começa com vinte dólares por dia; se não atingir duas vezes o retorno até cento e cinquenta dólares de gasto, desligar."
+  },
+  "testes": [
+    {
+      "id": "angle",
+      "nome": "Ângulo / ferida",
+      "acao": "Mesma estrutura com ferida diferente (sono, calor no trabalho, humor, peso; dez a doze benefícios por trás de um produto)."
+    },
+    {
+      "id": "cold-open",
+      "nome": "Cold open / gancho",
+      "acao": "Quando a história funciona, manter o corpo e escrever novas primeiras linhas; gancho e final movem número, o meio costuma ficar."
+    },
+    {
+      "id": "cast",
+      "nome": "Elenco",
+      "acao": "Quando o CTR de um vencedor cai cinco dias seguidos, novo rosto: mesma história, casal diferente, anúncio novo para quem já viu."
+    },
+    {
+      "id": "formats",
+      "nome": "Formatos",
+      "acao": "Pegar o roteiro vencedor e produzir cartoon drama, text message drama e microdrama; uma história pode virar trinta ou quarenta peças."
+    }
+  ],
+  "sinal_refresh_ctr": {
+    "metrica": "CTR",
+    "dias_seguidos_queda": 5,
+    "resposta": "cast refresh (novo elenco, mesma história)"
+  }
+}
