@@ -85,7 +85,8 @@ Fluxo completo:
   video-to-skill video-to-skill (MIT, Breno Epics): transforma um vídeo numa skill de agente instalável; extrator local fixado (vts-extract 0.3.0, sha256 por plataforma): clone, setup, check, extract, frame-at, clip, compile, merge, install; o `check --fix --yes` do upstream é seu (https://github.com/brenoepics/video-to-skill)
   voicestudio  VoiceStudio (AGPL-3.0): app local de voz em :3900 (TTS, clonagem e transcrição) por API OpenAI-compatible e MCP; fora do render determinístico (https://github.com/debpalash/VoiceStudio)
   tools        lista as trilhas externas fixadas (versão, comando, se estão no cache de tools e o que produzem)
-  social       redes sociais sem postar: provedores (Real Oficial padrão, Zernio), plano de postagem com limites por rede, receita de chamadas MCP
+  social       redes sociais sem postar: provedores, social.plan v2 (cronograma, UTM, A/B), métricas read-only, receita MCP (nunca posta)
+  recipe       receitas documentadas: shorts-social e creator-idioma (passos do CLI em ordem; não executa)
   openverse    biblioteca de imagens e áudio do Openverse revisada por pedido: search, get, library (list, show, review, export, credits); licença das fontes, não é parecer jurídico
   busca        pesquisa e leitura de páginas na internet pelo CLI tinyfish (TinyFish), com fonte e data por resultado e teto de chamadas por dia: consulta, pagina, status, log; a consulta é enviada a um terceiro
   mcp          servidor MCP (stdio) com as tools video.{_tools_mcp()}
@@ -507,7 +508,7 @@ def build_parser(only: str | None = None) -> argparse.ArgumentParser:
 
     p = sub.add_parser("social", formatter_class=Fmt, help="redes sociais sem postar: provedores, plano de postagem e receita de chamadas MCP",
         **_ajuda_longa(only, "social", _carrega_social))
-    p.add_argument("args", nargs=argparse.REMAINDER, help="providers | plan | check <plano> | recipe <plano>")
+    p.add_argument("args", nargs=argparse.REMAINDER, help="providers | plan | check <plano> | recipe <plano> | metrics")
 
     p = sub.add_parser("openverse", formatter_class=Fmt, help="biblioteca de imagens e áudio do Openverse, revisada por pedido",
         **_ajuda_longa(only, "openverse", _carrega_openverse))
@@ -527,8 +528,15 @@ def build_parser(only: str | None = None) -> argparse.ArgumentParser:
         epilog="exemplos:\n  simplicio-video teardown status\n  simplicio-video teardown plan lovable.dev --question \"best AI app builder\"\n"
                "  simplicio-video teardown run lovable.dev --dry-run\n"
                "  simplicio-video teardown run notion.com --competitor coda.io --question \"best all-in-one workspace\" --yes\n"
-               "  simplicio-video teardown run notion.com --offline --format md")
-    p.add_argument("args", nargs=argparse.REMAINDER, help="status | plan <domínio> | run <domínio> [--dry-run|--offline] [--yes]")
+               "  simplicio-video teardown run notion.com --offline --format md\n"
+               "  simplicio-video teardown script teardown/lovable.dev/teardown.json --formato movie-ad\n"
+               "  simplicio-video teardown contract teardown/lovable.dev/teardown.json --slug acme --campanha Teardown -o clients/acme/teardown/contract.yaml")
+    p.add_argument("args", nargs=argparse.REMAINDER,
+                   help="status | plan <domínio> | run <domínio> | script <teardown.json> | contract <teardown.json>")
+
+    p = sub.add_parser("recipe", formatter_class=Fmt, help="receitas documentadas: shorts-social e creator-idioma (passos do CLI; não executa)",
+        **_ajuda_longa(only, "recipe", _carrega_recipe))
+    p.add_argument("args", nargs=argparse.REMAINDER, help="shorts-social | creator-idioma (--help no subcomando)")
 
     p = sub.add_parser("mcp", formatter_class=Fmt, help="servidor MCP (stdio) para o simplicio-runtime",
         description="Expõe o CLI como servidor MCP (stdio): tools video.init, video.validate, video.voice, video.render,\n"

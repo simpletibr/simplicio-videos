@@ -1012,9 +1012,9 @@ def _metrics_text(rep: dict) -> str:
 HELP_DESC = (
     "Redes sociais sem postar: o motor só planeja e documenta. `providers` lista o Real Oficial (`realoficial`, padrão) e o Zernio (`zernio`) com as "
     "ferramentas MCP de cada um; `plan` confere um MP4 final contra os limites de cada rede e grava social.plan.json "
-    "(determinístico, sem chave); `check` reconfere o plano contra o arquivo; `recipe` imprime a sequência de chamadas MCP "
-    "(cotar ou prever, mostrar ao usuário, pedir o consentimento, publicar). Este comando não posta, não chama o provedor e "
-    "não guarda credencial: quem publica é o agente, com as ferramentas do próprio provedor e o sim explícito do usuário em "
+    "(schema v2: cronograma, UTM, A/B e checklist pré-pós); `check` reconfere o plano contra o arquivo; `recipe` imprime a sequência de chamadas MCP "
+    "(cotar ou prever, mostrar ao usuário, pedir o consentimento, publicar); `metrics` lê sinais pós-publicação de artefato local ou plano (sem rede, sem postar). "
+    "Este comando não posta, não chama o provedor e não guarda credencial: quem publica é o agente, com as ferramentas do próprio provedor e o sim explícito do usuário em "
     "cada postagem. Limites e ferramentas não conferidos na fonte oficial ficam marcados UNVERIFIED; uma violação de limite "
     "UNVERIFIED só passa com --aceito-unverified (assinado com chave local). `check` e `recipe` revalidam o plano contra o vídeo e a tabela. "
     "`recipe` do Real Oficial sem --clip-id sai BLOQUEADA (saída 1): o MCP dele não recebe MP4 local. Reddit e Snapchat entram no plano "
@@ -1025,7 +1025,9 @@ HELP_EPILOG = (
     "  simplicio-video social providers\n"
     "  simplicio-video social plan --video out/final.mp4 --caption-file legenda.txt --target tiktok=@conta --target youtube\n"
     "  simplicio-video social plan --video out/final.mp4 --caption \"Texto #tag\" --target instagram --at 2026-10-20T09:30 --timezone America/Sao_Paulo\n"
+    "  simplicio-video social plan --video out/final.mp4 --caption \"A\" --target instagram --utm-source ig --variacao B:\"Legenda B\"\n"
     "  simplicio-video social check out/social.plan.json\n"
+    "  simplicio-video social metrics --plan out/social.plan.json --json\n"
     "  simplicio-video social recipe out/social.plan.json --clip-id <id do clip no Real Oficial>\n"
     "  simplicio-video social recipe out/social.plan.json --provider zernio --json"
 )

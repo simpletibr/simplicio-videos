@@ -17,6 +17,17 @@ class RecipeError(Exception):
     pass
 
 
+HELP_DESC = (
+    "Receitas determinísticas que encadeiam subcomandos do motor: só documenta os passos em ordem "
+    "(não executa ffmpeg, não posta, não gasta crédito). Use com `--json` para integrar um agente."
+)
+HELP_EPILOG = (
+    "exemplos:\n"
+    "  simplicio-video recipe shorts-social FONTEM.mp4 -o work/ --caption \"Gancho #tag\" --target tiktok=@conta --json\n"
+    "  simplicio-video recipe creator-idioma video.mp4 -o work/dub --idioma en --box 100,200,400,80"
+)
+
+
 def recipe_shorts_social(*, fonte: str, out_dir: str, transcript: str, clips: int = 5,
                          min_s: float = 20, max_s: float = 60, caption: str, targets: list[str],
                          schedule_at: str | None = None, timezone: str | None = None) -> dict:

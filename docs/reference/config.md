@@ -10,7 +10,7 @@ Lista só os nomes escritos literalmente no código. Variáveis montadas em temp
 | `AUDIO8_TTS_BIN` | (sem descrição na tabela de gen_reference.py) | `src/simplicio_video/voice_clone.py:117` |
 | `BACKLOT_PORT` | Porta do board (Backlot) do OpenMontage; o `montage open` e o `montage serve` a repassam ao upstream. | `src/simplicio_video/montage.py:319` |
 | `CORS_ALLOWED_ORIGINS` | (sem descrição na tabela de gen_reference.py) | `src/simplicio_video/moneyprinter.py:427` |
-| `FIRECRAWL_API_KEY` | (sem descrição na tabela de gen_reference.py) | `src/simplicio_video/teardown.py:878` |
+| `FIRECRAWL_API_KEY` | (sem descrição na tabela de gen_reference.py) | `src/simplicio_video/teardown.py:917` |
 | `FISH_API_KEY` | (sem descrição na tabela de gen_reference.py) | `src/simplicio_video/voice.py:117` |
 | `GEMINI_API_KEY` | Chave da API Gemini (TTS, provider `gemini`; adaptador `gemini` do `swap`). Só no ambiente; nunca no repo. | `src/simplicio_video/voice.py:254` |
 | `GH_TOKEN` | Token do GitHub que o `update` manda só para `api.github.com` ao ler a última release (um redirect para outro host tira o cabeçalho). Só no ambiente. | `src/simplicio_video/commands/update.py:157` |

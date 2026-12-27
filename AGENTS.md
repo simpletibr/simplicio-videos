@@ -225,6 +225,7 @@ Complementa a linha `src/simplicio_video/` da tabela acima (essa é à mão). Ge
 - `swap_providers/kie.py`: Adapter `kie` (UNVERIFIED): Kie.ai, model wan/2-2-animate-replace.
 - `swap_providers/wavespeed.py`: Adapter `wavespeed` (UNVERIFIED): WaveSpeedAI, model wavespeed-ai/wan-2.2/animate with mode=replace.
 - `teardown.py`: Marketing teardown of a brand, layer by layer (`simplicio-video teardown status|plan|run`).
+- `teardown_bridge.py`: Deterministic bridge from a saved `teardown.json` into drama scripts, format prompts and contract hints.
 - `terceiros.py`: What a third-party program receives, and the helpers the sandbox tracks share.
 - `tools.py`: Pinned versions and install location for the external tracks: `montage` (OpenMontage), `opencut` (OpenCut), `clone` (Hypit), `toonflow` (Toonflow), `moneyprinter` (MoneyPrinterTurbo), `matchcut` (match-cut), `instagram` (instagram-agent-skill), `busca` (TinyFish CLI) and `voicestudio` (VoiceStudio), `rea-video` (rea-video), `video-to-skill` (video-to-skill) and `media fetch` (yt-dlp).
 - `tools_lock.py`: The lock file of the external tracks (issue #150): what `simplicio-video update` resolved for each one, in the data folder.
@@ -232,6 +233,7 @@ Complementa a linha `src/simplicio_video/` da tabela acima (essa é à mão). Ge
 - `toonflow.py`: Toonflow track: open-source AI studio for short dramas, comic dramas and videos (https://github.com/HBAI-Ltd/Toonflow-app, MIT).
 - `trilha.py`: Trilha de arquivo do BRASA (etapa 1): arranjo por `cortes` e ducking em duas bandas sob a voz.
 - `trilha_base.py`: What every external track repeats, in one place: the checkout, its clone, its data folder, the commit really in it, the private cwd of a background job and the stop of a process group.
+- `video_recipes.py`: Deterministic multi-step recipes (documentation machines): chain CLI steps without running them.
 - `video_to_skill.py`: video-to-skill track: turns a video into an installable agent skill (https://github.com/brenoepics/video-to-skill, MIT, Copyright 2026 Breno Epics).
 - `voice.py`: `simplicio-video voice`: render/cache the narration lines of a contract and write timing.lock.json.
 - `voice_clone.py`: Voice cloning / local-engine providers: voxcpm, openvoice, voicestudio.

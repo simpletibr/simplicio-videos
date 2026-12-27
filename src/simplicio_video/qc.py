@@ -19,7 +19,8 @@ SCHEMA_RUN = "simplicio.qc-run/v1"
 RUIDO = 0.001
 # The examples at the foot of the help of `qc` and of `qc congelado` (the CLI's page of `qc` uses this text too).
 EXEMPLOS = ("exemplos:\n  simplicio-video qc congelado out/video.mp4\n"
-            "  simplicio-video qc congelado out/video.mp4 --min-s 0.3 --json")
+            "  simplicio-video qc congelado out/video.mp4 --min-s 0.3 --json\n"
+            "  simplicio-video qc run out/video.mp4 --json")
 
 
 class QcError(Exception):
