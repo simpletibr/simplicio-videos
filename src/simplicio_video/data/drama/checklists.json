@@ -1,0 +1,25 @@
+{
+  "schema": "simplicio.drama-checklists/v1",
+  "descricao": "Checklists determinísticas antes de enviar (história/conversão) e antes de lançar (IA/produção).",
+  "fonte": {
+    "autor": "CEO_Vlad",
+    "url": "https://x.com/i/status/2136936041042882965",
+    "data": "2026-12-26"
+  },
+  "antes_enviar": [
+    "A primeira linha faz o espectador fazer uma pergunta",
+    "O problema é mostrado, nunca só dito",
+    "O que está em jogo é o que o problema está custando para ela",
+    "O produto entra pela boca de uma pessoa",
+    "O mechanism tem dois ou três ingredientes ou razões, explicados",
+    "O turn é óbvio com o som desligado",
+    "A história fecha antes da oferta"
+  ],
+  "antes_lancar": [
+    "O rosto se mantém em todo shot",
+    "O som combina com o ambiente da cena",
+    "Cada reação cai na linha certa",
+    "As legendas parecem nativas da plataforma",
+    "A voz da história segue até o último segundo"
+  ]
+}

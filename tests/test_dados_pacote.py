@@ -146,10 +146,9 @@ def test_wheel_contem_schema_templates_e_motion(wheel):
     assert any(PATTERN_JSON.match(n) for n in nomes), "nenhum motion/patterns/*/pattern.json no wheel"
 
 
-SKILLS_DO_WHEEL = ("simplicio-video", "simplicio-video-social", "simplicio-video-media", "simplicio-video-shorts",
-                   "simplicio-video-voicestudio", "simplicio-video-edit", "simplicio-video-trilhas",
-                   "deep-news", "deep-service", "deep-product",
-                   "awareness-level-funnels")
+SKILLS_DO_WHEEL = ("simplicio-video", "simplicio-video-social", "simplicio-video-media", "simplicio-video-voicestudio",
+                   "simplicio-video-muse", "simplicio-video-shorts", "simplicio-video-edit", "simplicio-video-trilhas",
+                   "deep-news", "deep-service", "deep-product", "awareness-level-funnels", "drama-ad")
 
 
 @pytest.mark.slow

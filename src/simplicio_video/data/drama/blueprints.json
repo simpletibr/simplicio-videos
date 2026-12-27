@@ -1,0 +1,51 @@
+{
+  "schema": "simplicio.drama-blueprints/v1",
+  "descricao": "Cinco histórias verticais reutilizáveis: mesma estrutura de nove partes, a ferida muda. O mechanism no meio adapta-se ao produto.",
+  "fonte": {
+    "autor": "CEO_Vlad",
+    "url": "https://x.com/i/status/2136936041042882965",
+    "data": "2026-12-26"
+  },
+  "presets": [
+    {
+      "id": "skincare",
+      "nome": "Skincare",
+      "cold_open": "A filha adolescente pergunta por que ela sempre usa maquiagem agora.",
+      "wound": "As fotos das quais ela se desmarca.",
+      "payoff": "Uma foto de férias que ela mesma posta.",
+      "notas": "Troque o mechanism pelos ativos reais do produto na cena com a confidente."
+    },
+    {
+      "id": "gut-health",
+      "nome": "Gut health",
+      "cold_open": "Ela sai cedo de um jantar, de novo.",
+      "wound": "O inchaço que ela planeja junto com cada roupa.",
+      "payoff": "O mesmo jantar, ficando até a sobremesa.",
+      "notas": "Discovery em tom de amiga que passou pelo mesmo, sem tom de médico."
+    },
+    {
+      "id": "energy",
+      "nome": "Energy",
+      "cold_open": "Ele dorme no carro fora do jogo do filho.",
+      "wound": "O crash das quinze horas que rouba as noites.",
+      "payoff": "Ele treinando o próximo jogo.",
+      "notas": "Turn visual: energia no corpo, não só na fala."
+    },
+    {
+      "id": "weight",
+      "nome": "Weight",
+      "cold_open": "Ela recusa um convite de casamento e mente o motivo.",
+      "wound": "O vestido que está no guarda-roupa há dois anos.",
+      "payoff": "O vestido, no casamento.",
+      "notas": "Stakes emocionais pequenos e críveis; nada de promessa de resultado garantido."
+    },
+    {
+      "id": "joints",
+      "nome": "Joints",
+      "cold_open": "A neta pede para ele brincar no chão e ele diz talvez mais tarde.",
+      "wound": "Cada talvez mais tarde na mesma semana.",
+      "payoff": "Ele no chão, montando algo com ela.",
+      "notas": "Payoff físico claro; turn óbvio sem áudio."
+    }
+  ]
+}

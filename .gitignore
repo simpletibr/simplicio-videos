@@ -38,6 +38,7 @@ clients/*/coleta/
 .claude/skills/simplicio-video-social/
 .claude/skills/simplicio-video-media/
 .claude/skills/simplicio-video-voicestudio/
+.claude/skills/simplicio-video-muse/
 .claude/skills/simplicio-video-shorts/
 .claude/skills/simplicio-video-edit/
 .claude/skills/simplicio-video-trilhas/
@@ -45,6 +46,7 @@ clients/*/coleta/
 .claude/skills/deep-service/
 .claude/skills/deep-product/
 .claude/skills/awareness-level-funnels/
+.claude/skills/drama-ad/
 # END GENERATED skills
 
 # dados de cliente nunca vão para o git (AGENTS.md; backup fora do repo)

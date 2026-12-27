@@ -11,6 +11,7 @@
   "video.edit",
   "video.opencut",
   "video.formats",
+  "video.drama",
   "video.swap",
   "video.jobs",
   "video.social",
@@ -204,6 +205,67 @@
        }
       ],
       "default": null
+     }
+    }
+   }
+  },
+  {
+   "name": "video.drama",
+   "description": "Meta drama ads (spec from @CEO_Vlad, 2026-12-26): anatomy list|show (9 timed parts), formats list|show (microdrama, movie-ad, cartoon-drama, text-message-drama), blueprints list|show (5 vertical presets), template (REFERENCE/BRIEF script skeleton), validate (script + formato), checklist (submit|launch), notes validate (one timestamp and one concrete problem per line), plan (variants + playbook tests from a winning script), playbook (budget metadata and 4 iteration tests). Deterministic; no LLM.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "acao": {
+      "default": "list",
+      "type": "string"
+     },
+     "id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "copia": {
+      "default": "",
+      "type": "string"
+     },
+     "objetivo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "grupo": {
+      "type": "string",
+      "default": "anatomy"
+     },
+     "qual": {
+      "type": "string"
+     },
+     "script": {
+      "type": "string",
+      "default": ""
+     },
+     "formato": {
+      "type": "string",
+      "default": "movie-ad"
+     },
+     "notas": {
+      "type": "string",
+      "default": ""
+     },
+     "wound": {
+      "type": "string"
      }
     }
    }
