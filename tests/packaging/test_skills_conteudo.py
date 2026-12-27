@@ -18,13 +18,13 @@ import re
 import pytest
 
 from helpers import ROOT
-from simplicio_video import busca, openverse, social
+from simplicio_video import busca, openverse, social, teardown
 from simplicio_video.cli import build_parser
 
 PACOTE = ROOT / "src" / "simplicio_video" / "data" / "skills"
 ESPELHO = ROOT / "skills"
 NOMES = ("simplicio-video", "simplicio-video-social", "simplicio-video-trilhas", "deep-news", "deep-service", "deep-product")
-DELEGADOS = {"social": social._parser, "openverse": openverse._parser, "busca": busca._parser}  # `args: REMAINDER` in cli.py
+DELEGADOS = {"social": social._parser, "openverse": openverse._parser, "busca": busca._parser, "teardown": teardown._parser}  # `args: REMAINDER` in cli.py
 # Os outros grupos que repassam os argumentos a outro programa (`args: REMAINDER` em cli.py): o parser não conhece o verbo nem as
 # flags, então a conferência é esta. Cada verbo citado tem de estar na lista do grupo, e a lista tem de aparecer como texto no módulo
 # que a implementa (o teste lê o código; nenhum destes programas roda aqui). As listas vêm do --help de cada comando e do código.

@@ -18,7 +18,7 @@ from simplicio_video import cli, mcp_server, rea_video, tools
 from helpers import isolate_tools
 
 SHA40 = re.compile(r"^[0-9a-f]{40}$")
-REF = "36e02ddf1ffc287bd760d816c132027598f2e4c0"
+REF = "00bd88621d248bbef7660c76bf4b9f902ab3140e"
 
 
 @pytest.fixture(autouse=True)

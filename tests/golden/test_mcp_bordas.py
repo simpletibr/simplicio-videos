@@ -385,12 +385,12 @@ def test_the_default_gemini_base_is_the_same_https_url_in_both(monkeypatch):
 # ============================================================================================ (d) a URL do VoiceStudio em voice_clone x voicestudio
 
 @pytest.mark.parametrize("ambiente,clone,estudio", [
-    ({}, "http://localhost:3900", "http://127.0.0.1:3900"),
+    ({}, "http://127.0.0.1:3900", "http://127.0.0.1:3900"),
     ({"VOICESTUDIO_URL": "http://studio.local:4000/"}, "http://studio.local:4000", "http://studio.local:4000"),
-    # U22 decide: voice_clone só lê VOICESTUDIO_URL; voicestudio.base_url() lê também OMNIVOICE_URL e as portas, e usa 127.0.0.1
-    ({"OMNIVOICE_URL": "http://omni.local:5000/"}, "http://localhost:3900", "http://omni.local:5000"),
-    ({"VOICESTUDIO_PORT": "4001"}, "http://localhost:3900", "http://127.0.0.1:4001"),
-    ({"OMNIVOICE_PORT": "4002"}, "http://localhost:3900", "http://127.0.0.1:4002"),
+    # U22d decidiu (OK do dono): voice_clone.voicestudio_url() delega a voicestudio.base_url(): lê também OMNIVOICE_URL e as portas, e o padrão é 127.0.0.1 (era localhost)
+    ({"OMNIVOICE_URL": "http://omni.local:5000/"}, "http://omni.local:5000", "http://omni.local:5000"),
+    ({"VOICESTUDIO_PORT": "4001"}, "http://127.0.0.1:4001", "http://127.0.0.1:4001"),
+    ({"OMNIVOICE_PORT": "4002"}, "http://127.0.0.1:4002", "http://127.0.0.1:4002"),
     ({"VOICESTUDIO_URL": "http://a.local:1", "OMNIVOICE_URL": "http://b.local:2"}, "http://a.local:1", "http://a.local:1"),
 ], ids=["padrao", "VOICESTUDIO_URL", "OMNIVOICE_URL", "VOICESTUDIO_PORT", "OMNIVOICE_PORT", "as-duas-URLs"])
 def test_the_voicestudio_url_of_voice_clone_and_of_the_voicestudio_module(monkeypatch, ambiente, clone, estudio):
@@ -413,11 +413,11 @@ def test_the_provider_choices_of_voice_and_run_and_the_registry_and_the_schema_d
     esquema = json.loads((Path(cli.__file__).parent / "data" / "schema" / "contract.schema.json").read_text(encoding="utf8"))
     enum_do_contrato = esquema["properties"]["voz"]["properties"]["provider"]["enum"]
     registro = list(voice.PROVIDERS)
-    assert registro == enum_do_contrato == ["file", "local", "gemini", "voxcpm", "openvoice", "voicestudio", "audio8", "elevenlabs", "xai"]
+    assert registro == enum_do_contrato == ["file", "local", "gemini", "voxcpm", "openvoice", "voicestudio", "audio8", "fish", "elevenlabs", "xai"]
     # U22e decidiu (OK do dono): as duas aceitam o registro inteiro, na ordem dele (a de `list voices` e a do schema). Os stubs ficam nas duas: `voice.run` os recusa, com o motivo de sempre
     # (o G0 registrava aqui, antes da U22e: "U22 decide: nenhuma das duas CLIs aceita audio8, que o contrato e o registro aceitam")
-    assert opcoes_provider("voice") == ["file", "local", "gemini", "voxcpm", "openvoice", "voicestudio", "audio8", "elevenlabs", "xai"]
-    assert opcoes_provider("run") == ["file", "local", "gemini", "voxcpm", "openvoice", "voicestudio", "audio8", "elevenlabs", "xai"]
+    assert opcoes_provider("voice") == ["file", "local", "gemini", "voxcpm", "openvoice", "voicestudio", "audio8", "fish", "elevenlabs", "xai"]
+    assert opcoes_provider("run") == ["file", "local", "gemini", "voxcpm", "openvoice", "voicestudio", "audio8", "fish", "elevenlabs", "xai"]
     assert "audio8" in opcoes_provider("voice") and "audio8" in opcoes_provider("run")
     assert set(opcoes_provider("voice")) - set(opcoes_provider("run")) == set()  # era {"elevenlabs", "xai"}: `voice` aceitava os dois stubs que sempre falham e `run` não
     assert opcoes_provider("voice") == opcoes_provider("run") == registro == enum_do_contrato  # o nome do teste é do G0, que registrou a divergência: hoje as quatro fontes concordam
@@ -432,7 +432,7 @@ def test_the_two_stub_providers_voice_accepts_always_fail(prov):
 
 
 # U22e: o que o parser e o motor fazem com cada nome do registro depois que as duas CLIs o aceitam inteiro
-NOMES_DO_REGISTRO = ["file", "local", "gemini", "voxcpm", "openvoice", "voicestudio", "audio8", "elevenlabs", "xai"]
+NOMES_DO_REGISTRO = ["file", "local", "gemini", "voxcpm", "openvoice", "voicestudio", "audio8", "fish", "elevenlabs", "xai"]
 STUB = "provider={}: stub in simplicio-video v0.2 - generate the takes elsewhere, drop them in the file dir and use --provider file"
 
 
