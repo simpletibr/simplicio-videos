@@ -15,6 +15,7 @@ from pathlib import Path
 from . import mediaio
 
 SCHEMA = "simplicio.qc-congelado/v1"
+SCHEMA_RUN = "simplicio.qc-run/v1"
 RUIDO = 0.001
 # The examples at the foot of the help of `qc` and of `qc congelado` (the CLI's page of `qc` uses this text too).
 EXEMPLOS = ("exemplos:\n  simplicio-video qc congelado out/video.mp4\n"
@@ -41,6 +42,15 @@ def adiciona_acoes(ap: argparse.ArgumentParser) -> None:
     f.add_argument("mp4", help="MP4 a conferir")
     f.add_argument("--width", type=int, default=1080); f.add_argument("--height", type=int, default=1920)
     f.add_argument("--json", action="store_true", help="saída JSON (simplicio.qc-final/v1)")
+    r = acoes.add_parser("run", help="QC unificado pré-entrega (congelado + final + loudness opcional)",
+                         description="Uma saída JSON com o gate de congelado, o QA final e verificações opcionais de loudness "
+                                     "e legenda (arquivo de cues local). Sem rede e sem API paga.")
+    r.add_argument("mp4", help="MP4 a conferir")
+    r.add_argument("--min-s", type=float, default=0.5, metavar="S", help="limiar do congelado (padrão 0.5)")
+    r.add_argument("--width", type=int, default=1080)
+    r.add_argument("--height", type=int, default=1920)
+    r.add_argument("--cues", help="cues.json local para conferir cobertura de legenda (simplicio.media-cues/v1)")
+    r.add_argument("--json", action="store_true", help=f"saída JSON ({SCHEMA_RUN})")
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -95,6 +105,18 @@ def run_qc(args: list[str]) -> int:
             for nome, chk in doc["checks"].items():
                 print(f"{chk['status']:4s} {nome}: {chk['detail']}")
             print("QA final:", "OK" if doc["ok"] else "FALHOU")
+        return 0 if doc["ok"] else 1
+    if ns.acao == "run":
+        doc = qc_run(mp4, ns.width, ns.height, ns.min_s, cues_path=Path(ns.cues) if ns.cues else None)
+        if ns.json:
+            print(json.dumps(doc, ensure_ascii=False, indent=2))
+        else:
+            print("QC run:", "OK" if doc["ok"] else "FALHOU")
+            for bloco, chk in doc["checks"].items():
+                if isinstance(chk, dict) and "status" in chk:
+                    print(f"  {bloco}: {chk['status']} — {chk.get('detail', '')}")
+                elif isinstance(chk, dict):
+                    print(f"  {bloco}: {chk.get('status', chk)}")
         return 0 if doc["ok"] else 1
     intervalos = detecta_congelado(mp4, ns.min_s)
     if ns.json:
@@ -161,3 +183,42 @@ def qa_final(mp4: Path, width: int = 1080, height: int = 1920) -> dict:
             chk("rosto", "warn", "OpenCV ausente: rosto NÃO conferido")
     ok = all(c["status"] != "fail" for c in checks.values())
     return {"schema": "simplicio.qc-final/v1", "arquivo": str(mp4), "ok": ok, "info": info, "checks": checks}
+
+
+def _checa_cues(mp4: Path, cues_path: Path) -> dict:
+    from .media import CUES_SCHEMA
+    try:
+        data = json.loads(cues_path.read_text(encoding="utf8"))
+    except (OSError, ValueError) as e:
+        return {"status": "fail", "detail": f"não leu cues: {e}"}
+    if not isinstance(data, dict) or data.get("schema") != CUES_SCHEMA:
+        return {"status": "fail", "detail": f"schema esperado {CUES_SCHEMA}"}
+    cues = data.get("cues") or []
+    if not cues:
+        return {"status": "fail", "detail": "cues vazio"}
+    dur = _duracao_arquivo(mp4)
+    cobertos = sum(max(0.0, float(c.get("end", 0)) - float(c.get("start", 0))) for c in cues if isinstance(c, dict))
+    ratio = cobertos / dur if dur > 0 else 0.0
+    st = "pass" if ratio >= 0.85 else "warn"
+    return {"status": st, "detail": f"cobertura de cues {ratio:.0%} da duração {dur:.1f}s ({len(cues)} cues)"}
+
+
+def qc_run(mp4: Path, width: int = 1080, height: int = 1920, min_s: float = 0.5,
+           cues_path: Path | None = None) -> dict:
+    """Unified pre-delivery QC: frozen intervals + final gate + optional cue coverage."""
+    frozen = detecta_congelado(mp4, min_s)
+    final = qa_final(mp4, width, height)
+    checks: dict = {
+        "congelado": {"status": "pass" if not frozen else "warn",
+                      "detail": f"{len(frozen)} intervalo(s) >= {min_s:g}s", "intervalos": frozen},
+        "final": final,
+    }
+    loud = final.get("checks", {}).get("loudness")
+    if loud:
+        checks["loudness"] = loud
+    if cues_path is not None:
+        checks["legendas_cues"] = _checa_cues(mp4, cues_path)
+    ok = not frozen and final.get("ok")
+    if cues_path and checks.get("legendas_cues", {}).get("status") == "fail":
+        ok = False
+    return {"schema": SCHEMA_RUN, "arquivo": str(mp4), "ok": bool(ok), "checks": checks}

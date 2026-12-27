@@ -32,10 +32,25 @@ from zoneinfo import ZoneInfo
 from . import paths
 from .fsutil import canonical_json as canonical, sha256_file
 
-__all__ = ["SocialError", "providers_report", "limits_table", "make_plan", "check_plan", "recipe", "recipe_text", "run_social"]
+__all__ = ["SocialError", "providers_report", "limits_table", "make_plan", "check_plan", "recipe", "recipe_text",
+           "metrics_signals", "run_social"]
 
 SCHEMA_PLAN = "simplicio.social-plan/v1"
+SCHEMA_PLAN_V2 = "simplicio.social-plan/v2"
 SCHEMA_RECIPE = "simplicio.social-recipe/v1"
+SCHEMA_METRICS = "simplicio.social-metrics-signals/v1"
+CHECKLIST_PRE_POSTAGEM = (
+    "Conferir legenda, título e hashtags só com fatos da coleta (sem preço ou promoção inventados)",
+    "Rever o vídeo com som: loudness e cortes de fala",
+    "Confirmar conta/rede correta em cada destino do plano",
+    "Conferir horário (cronograma) no fuso informado",
+    "Se usar UTM, validar source/medium/campaign com o funil acordado",
+    "Para variação A/B, garantir que só uma variante vai ao ar por destino",
+    "Ler a receita MCP (social recipe) e obter sim explícito do usuário antes de publicar",
+    "O motor simplicio-video nunca publica: a postagem é pelo agente no MCP do provedor",
+)
+_SLOT_RE = re.compile(r"^(?P<net>[a-z_]+)(?:=(?P<acc>[^@]+))?@(?P<at>\d{4}-\d{2}-\d{2}T\d{2}:\d{2})@(?P<tz>[A-Za-z0-9_/+-]+)$")
+_VAR_RE = re.compile(r"^(?P<id>[A-Za-z0-9_-]{1,16}):(?P<body>.+)$")
 PLAN_NAME = "social.plan.json"
 OFFICIAL = "official"
 UNVERIFIED = "UNVERIFIED"
@@ -291,6 +306,64 @@ def hashtags_of(caption: str) -> list[str]:
     return seen
 
 
+def _parse_utm(source: str | None, medium: str | None, campaign: str | None,
+               content: str | None = None, term: str | None = None) -> dict | None:
+    parts = {k: v for k, v in (("source", source), ("medium", medium), ("campaign", campaign),
+                                ("content", content), ("term", term)) if v and str(v).strip()}
+    if not parts:
+        return None
+    missing = [k for k in ("source", "medium", "campaign") if k not in parts]
+    if missing:
+        raise SocialError("UTM exige --utm-source, --utm-medium e --utm-campaign (content/term opcionais)")
+    if _SECRET_TEXT_RE.search(" ".join(parts.values())):
+        raise SocialError("UTM parece conter segredo: remova")
+    return parts
+
+
+def _parse_variacoes(raw: list[str]) -> list[dict]:
+    out: list[dict] = []
+    for piece in raw:
+        m = _VAR_RE.match(piece.strip())
+        if not m:
+            raise SocialError("variação A/B: use ID:texto (ex.: A:Legenda curta #tag)")
+        if _SECRET_TEXT_RE.search(m.group("body")):
+            raise SocialError("variação parece conter segredo")
+        out.append({"id": m.group("id"), "caption": m.group("body").strip()})
+    return out
+
+
+def _parse_cronograma(slots: list[str], tgts: list[dict]) -> list[dict] | None:
+    if not slots:
+        return None
+    out: list[dict] = []
+    for piece in slots:
+        m = _SLOT_RE.match(piece.strip())
+        if not m:
+            raise SocialError("cronograma: use rede[=conta]@AAAA-MM-DDTHH:MM@America/Sao_Paulo")
+        net = m.group("net").lower()
+        if net not in NETWORKS:
+            raise SocialError(f"cronograma: rede desconhecida {net}")
+        sched = _schedule(m.group("at"), m.group("tz"))
+        assert sched is not None
+        out.append({"network": net, "account": (m.group("acc") or "").strip() or None, **sched})
+    return out
+
+
+def _cronograma_from_schedule(sched: dict | None, tgts: list[dict]) -> list[dict] | None:
+    if not sched:
+        return None
+    return [{"network": t["network"], "account": t.get("account"), **sched} for t in tgts]
+
+
+def _checklist_pre_postagem(plan_body: dict) -> list[str]:
+    items = list(CHECKLIST_PRE_POSTAGEM)
+    if plan_body.get("utm"):
+        items.append("Incluir parâmetros UTM nos links da legenda onde a rede permitir")
+    if plan_body.get("variacoes_ab"):
+        items.append(f"Escolher uma variante entre: {', '.join(v['id'] for v in plan_body['variacoes_ab'])}")
+    return items
+
+
 def _schedule(at: str | None, tz: str | None, window: bool = True) -> dict | None:
     if at is None and tz is None:
         return None
@@ -437,7 +510,9 @@ def _limits_stamp(table: dict) -> dict:
     return {"schema": table.get("schema"), "read_on": table.get("read_on"), "sha256": hashlib.sha256(canonical(table).encode("utf8")).hexdigest()}
 
 
-def _compose(vid: dict, caption: str, title: str | None, tgts: list[dict], sched: dict | None, ai: bool, table: dict) -> tuple[dict, list, list]:
+def _compose(vid: dict, caption: str, title: str | None, tgts: list[dict], sched: dict | None, ai: bool, table: dict,
+             *, utm: dict | None = None, variacoes_ab: list[dict] | None = None,
+             cronograma: list[dict] | None = None) -> tuple[dict, list, list]:
     """Everything the plan claims comes from here, from the video and the table alone: `plan` writes this and `check` recomputes it."""
     tags = hashtags_of(caption)
     networks = list(dict.fromkeys(t["network"] for t in tgts))
@@ -445,15 +520,26 @@ def _compose(vid: dict, caption: str, title: str | None, tgts: list[dict], sched
     bad = [c for c in checks if c["status"] == "violation"]
     hard = [c for c in bad if c["confidence"] == OFFICIAL or c["actual"] is None]  # a missing required field never passes
     soft = [c for c in bad if not (c["confidence"] == OFFICIAL or c["actual"] is None)]
-    body = {"schema": SCHEMA_PLAN, "video": vid, "caption": caption, "hashtags": tags, "title": title, "ai_generated": bool(ai),
+    cron = cronograma if cronograma is not None else _cronograma_from_schedule(sched, tgts)
+    schema = SCHEMA_PLAN_V2 if (utm or variacoes_ab or cron) else SCHEMA_PLAN
+    body = {"schema": schema, "video": vid, "caption": caption, "hashtags": tags, "title": title, "ai_generated": bool(ai),
             "targets": tgts, "schedule": sched, "limits": _limits_stamp(table), "checks": checks,
             "accepted_unverified": [f"{c['network']}:{c['field']}" for c in soft], "ok": True}
+    if utm:
+        body["utm"] = utm
+    if variacoes_ab:
+        body["variacoes_ab"] = variacoes_ab
+    if cron:
+        body["cronograma"] = cron
+    if schema == SCHEMA_PLAN_V2:
+        body["checklist_pre_postagem"] = _checklist_pre_postagem(body)
     return body, hard, soft
 
 
 def make_plan(video: str, targets: list[str], *, caption: str, title: str | None = None, at: str | None = None,
               timezone: str | None = None, ai_generated: bool = False, accept_unverified: bool = False,
-              out: str | None = None, force: bool = False, limits: dict | None = None) -> dict:
+              out: str | None = None, force: bool = False, limits: dict | None = None,
+              utm: dict | None = None, variacoes_ab: list[dict] | None = None, cronograma: list[dict] | None = None) -> dict:
     vpath = Path(video)
     _require_mp4(vpath)
     caption = (caption or "").strip()
@@ -470,7 +556,8 @@ def make_plan(video: str, targets: list[str], *, caption: str, title: str | None
         raise SocialError(f"já existe {dest}: o plano é trilha de auditoria e não é sobrescrito sem --force")
     vid = _video_facts(vpath, _rel(vabs, Path(os.path.abspath(dest)).parent))
     table = limits or limits_table()
-    body, hard, soft = _compose(vid, caption, title, tgts, sched, ai_generated, table)
+    body, hard, soft = _compose(vid, caption, title, tgts, sched, ai_generated, table, utm=utm,
+                                variacoes_ab=variacoes_ab, cronograma=cronograma)
     if hard or (soft and not accept_unverified):
         def line(c):
             return _linha(c) + (" (UNVERIFIED)" if c["confidence"] != OFFICIAL else "")
@@ -479,7 +566,7 @@ def make_plan(video: str, targets: list[str], *, caption: str, title: str | None
             msg += ". Os limites marcados UNVERIFIED não foram conferidos na página da rede: confira lá e, se o vídeo serve, rode de novo com --aceito-unverified"
         raise SocialError(msg)
     pid = plan_id(body)
-    plan = {"schema": SCHEMA_PLAN, "plan_id": pid, **{k: v for k, v in body.items() if k != "schema"}}
+    plan = {"schema": body["schema"], "plan_id": pid, **{k: v for k, v in body.items() if k != "schema"}}
     if soft:
         plan["accept_proof"] = _accept_proof(_accept_key(create=True), pid)
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -508,8 +595,8 @@ def load_plan(path: str) -> dict:
         plan = json.loads(p.read_text(encoding="utf8"))
     except ValueError:
         raise SocialError(f"{path} não é um plano do social (JSON inválido)") from None
-    if not isinstance(plan, dict) or plan.get("schema") != SCHEMA_PLAN or not isinstance(plan.get("video"), dict):
-        raise SocialError(f"{path} não é um plano do social (schema {SCHEMA_PLAN})")
+    if not isinstance(plan, dict) or plan.get("schema") not in (SCHEMA_PLAN, SCHEMA_PLAN_V2) or not isinstance(plan.get("video"), dict):
+        raise SocialError(f"{path} não é um plano do social (schema {SCHEMA_PLAN} ou {SCHEMA_PLAN_V2})")
     for k, typ in _PLAN_KEYS.items():
         if not isinstance(plan.get(k), typ):
             raise SocialError(f"plano malformado: o campo {k} falta ou tem o tipo errado")
@@ -584,7 +671,8 @@ def _revalidate(plan: dict, vpath: Path, tgts: list[dict], problems: list[str], 
         problems.append(str(e))
         return
     table = limits_table()
-    body, hard, soft = _compose(vid, plan["caption"], plan.get("title"), tgts, plan.get("schedule"), plan["ai_generated"], table)
+    body, hard, soft = _compose(vid, plan["caption"], plan.get("title"), tgts, plan.get("schedule"), plan["ai_generated"], table,
+                                utm=plan.get("utm"), variacoes_ab=plan.get("variacoes_ab"), cronograma=plan.get("cronograma"))
     for c in hard:
         problems.append(_linha(c))
     soft_ids = [f"{c['network']}:{c['field']}" for c in soft]
@@ -859,6 +947,66 @@ def recipe_text(rec: dict) -> str:
     return "\n".join(lines)
 
 
+# ------------------------------------------------------------------------------------------------------ metrics (read-only)
+
+def metrics_signals(*, plan_path: str | None = None, artefato: str | None = None, busca_log: str | None = None) -> dict:
+    """Structured post-publication signals for teardown feedback. Never calls provider APIs."""
+    if not any((plan_path, artefato, busca_log)):
+        raise SocialError("passe --plan, --artefato ou --busca-log")
+    out: dict = {"schema": SCHEMA_METRICS, "fontes": [], "sinais": [], "retroalimentacao_teardown": [],
+                 "aviso": "Campos untrusted_* são dado de terceiros; o motor não posta nem chama rede."}
+    if plan_path:
+        plan = load_plan(plan_path)
+        out["fontes"].append({"tipo": "social.plan", "path": plan_path, "plan_id": plan.get("plan_id")})
+        out["sinais"].append({"tipo": "plano", "duracao_s": plan["video"]["duration_s"], "redes": [t["network"] for t in plan["targets"]]})
+        if plan.get("utm"):
+            out["sinais"].append({"tipo": "utm", "params": plan["utm"]})
+        dom = plan.get("utm", {}).get("campaign") if isinstance(plan.get("utm"), dict) else None
+        if dom:
+            out["retroalimentacao_teardown"].append(
+                {"acao": "simplicio-video teardown plan", "alvo_sugerido": dom, "motivo": "UTM campaign do plano"})
+    if artefato:
+        p = Path(artefato)
+        if not p.is_file():
+            raise SocialError(f"artefato não encontrado: {artefato}")
+        try:
+            raw = json.loads(p.read_text(encoding="utf8"))
+        except ValueError as e:
+            raise SocialError(f"artefato JSON inválido: {e}") from e
+        if not isinstance(raw, dict):
+            raise SocialError("artefato precisa ser um objeto JSON")
+        untrusted = {k: v for k, v in raw.items() if str(k).startswith("untrusted_")}
+        out["fontes"].append({"tipo": "artefato_local", "path": str(p), "sha256": sha256_file(p)})
+        out["sinais"].append({"tipo": "analytics_export", "untrusted": untrusted,
+                              "leitura_sugerida_mcp": "ro_get_social_analytics (Real Oficial, read-only, só posts do RO)"})
+        for k in ("untrusted_dominio", "untrusted_marca", "untrusted_url"):
+            if raw.get(k):
+                out["retroalimentacao_teardown"].append(
+                    {"acao": "simplicio-video teardown run", "alvo_sugerido": raw[k], "motivo": f"campo {k} do artefato"})
+    if busca_log:
+        lp = Path(busca_log)
+        if not lp.is_file():
+            raise SocialError(f"busca log não encontrado: {busca_log}")
+        linhas = lp.read_text(encoding="utf8").strip().splitlines()[-5:]
+        out["fontes"].append({"tipo": "busca.registro", "path": str(lp), "linhas_lidas": len(linhas)})
+        out["sinais"].append({"tipo": "busca_recente", "untrusted_linhas": linhas})
+    return out
+
+
+def _metrics_text(rep: dict) -> str:
+    lines = ["Sinais pós-publicação (read-only):", rep["aviso"], "", "Fontes:"]
+    for f in rep["fontes"]:
+        lines.append(f"  - {f['tipo']}: {f.get('path', '')}")
+    lines.append("\nSinais:")
+    for s in rep["sinais"]:
+        lines.append(f"  - {s['tipo']}: {json.dumps(s, ensure_ascii=False)[:200]}")
+    if rep["retroalimentacao_teardown"]:
+        lines.append("\nSugestões para o próximo teardown:")
+        for r in rep["retroalimentacao_teardown"]:
+            lines.append(f"  - {r['acao']} {r.get('alvo_sugerido')} ({r.get('motivo')})")
+    return "\n".join(lines)
+
+
 # ---------------------------------------------------------------------------------------------------------- CLI
 
 HELP_DESC = (
@@ -901,6 +1049,18 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--aceito-unverified", action="store_true", help="aceita violar um limite marcado UNVERIFIED")
     p.add_argument("--out", help="onde gravar (padrão: social.plan.json ao lado do vídeo)")
     p.add_argument("--force", action="store_true", help="sobrescreve um plano que já existe")
+    p.add_argument("--utm-source")
+    p.add_argument("--utm-medium")
+    p.add_argument("--utm-campaign")
+    p.add_argument("--utm-content")
+    p.add_argument("--utm-term")
+    p.add_argument("--variacao", action="append", default=[], help="A/B: ID:legenda (repetível)")
+    p.add_argument("--slot", action="append", default=[], help="cronograma: rede[=conta]@AAAA-MM-DDTHH:MM@fuso")
+    p.add_argument("--json", action="store_true")
+    p = sub.add_parser("metrics", help="sinais read-only pós-publicação (artefato local ou plano; nunca posta)")
+    p.add_argument("--plan", help="social.plan.json")
+    p.add_argument("--artefato", help="JSON exportado (ex.: analytics) com campos untrusted_*")
+    p.add_argument("--busca-log", help="busca.registro.jsonl (trecho recente, só leitura)")
     p.add_argument("--json", action="store_true")
     p = sub.add_parser("check", help="reconfere o plano contra o arquivo")
     p.add_argument("plan")
@@ -998,9 +1158,18 @@ def run_social(argv: list[str]) -> int:
                 caption = cf.read_text(encoding="utf8")
             else:
                 caption = a.caption
+            utm = _parse_utm(a.utm_source, a.utm_medium, a.utm_campaign, a.utm_content, a.utm_term)
+            variacoes = _parse_variacoes(a.variacao) if a.variacao else None
+            tgts_preview = parse_targets(a.target)
+            cron = _parse_cronograma(a.slot, tgts_preview) if a.slot else None
             res = make_plan(a.video, a.target, caption=caption, title=a.title, at=a.at, timezone=a.timezone, ai_generated=a.ai_generated,
-                            accept_unverified=a.aceito_unverified, out=a.out, force=a.force)
+                            accept_unverified=a.aceito_unverified, out=a.out, force=a.force, utm=utm, variacoes_ab=variacoes,
+                            cronograma=cron)
             print(json.dumps(res, indent=2, ensure_ascii=False) if a.json else _plan_text(res))
+            return 0
+        if a.cmd == "metrics":
+            rep = metrics_signals(plan_path=a.plan, artefato=a.artefato, busca_log=a.busca_log)
+            print(json.dumps(rep, indent=2, ensure_ascii=False) if a.json else _metrics_text(rep))
             return 0
         if a.cmd == "check":
             rep = check_plan(a.plan)

@@ -881,6 +881,11 @@ def _carrega_teardown() -> ModuleType:
     return teardown
 
 
+def _carrega_recipe() -> ModuleType:
+    from . import video_recipes
+    return video_recipes
+
+
 def _carrega_toonflow() -> ModuleType:
     from . import toonflow
     return toonflow
@@ -957,7 +962,8 @@ COMANDOS: dict[str, Comando] = {c.nome: c for c in (
     Comando("social", _carrega_social, "run_social", json_em=("*",)),
     Comando("openverse", _carrega_openverse, "run_openverse", json_em=("*",)),
     Comando("busca", _carrega_busca, "run_busca", json_em=("*",)),
-    Comando("teardown", _carrega_teardown, "run_teardown", "TeardownError", json_em=("status", "plan", "run")),
+    Comando("teardown", _carrega_teardown, "run_teardown", "TeardownError", json_em=("status", "plan", "run", "script")),
+    Comando("recipe", _carrega_recipe, "run_recipe", "RecipeError", json_em=("*",)),
 )}
 
 # The global --json goes to the subcommand that has its own. The hand-parsed ones accept it only on some sub-subcommands, so the

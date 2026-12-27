@@ -72,6 +72,11 @@ def run_formats(args: list[str]) -> int:
     pp = sub.add_parser("prompt", help="monta o pedido para adaptar uma copy ao formato (não chama modelo)")
     pp.add_argument("id")
     pp.add_argument("--copia", required=True, help="arquivo com a copy, ou - para ler da entrada padrão")
+    pf = sub.add_parser("from-teardown", help="prompt de formato a partir de teardown.json")
+    pf.add_argument("formato_id", help="id do formato (formats list)")
+    pf.add_argument("relatorio", help="teardown.json")
+    pf.add_argument("--copia-extra", default="", help="texto adicional de copy")
+    pf.add_argument("--json", action="store_true")
     a = ap.parse_args(args)
 
     if a.acao == "list":
@@ -90,12 +95,23 @@ def run_formats(args: list[str]) -> int:
             print(f"{f['nome']} ({f['objetivo']})\n{f['descricao']}\nestrutura: {' > '.join(f['estrutura'])}\n"
                   f"limites: {f['limites']}\nexemplo: {f['exemplo']['arquivo']} em {f['exemplo']['pasta']}")
         return 0
-    if a.copia == "-":
-        copia = sys.stdin.read()
-    else:
-        p = Path(a.copia)
-        if not p.is_file():
-            raise FormatError(f"arquivo não encontrado: {a.copia}")
-        copia = p.read_text(encoding="utf8")
-    print(pedido(a.id, copia))
-    return 0
+    if a.acao == "from-teardown":
+        from . import teardown_bridge as br
+        rel = br.load_report(a.relatorio)
+        doc = br.formats_prompt_from_teardown(rel, a.formato_id, a.copia_extra)
+        if a.json:
+            print(json.dumps(doc, indent=2, ensure_ascii=False))
+        else:
+            print(doc["prompt"])
+        return 0
+    if a.acao == "prompt":
+        if a.copia == "-":
+            copia = sys.stdin.read()
+        else:
+            p = Path(a.copia)
+            if not p.is_file():
+                raise FormatError(f"arquivo não encontrado: {a.copia}")
+            copia = p.read_text(encoding="utf8")
+        print(pedido(a.id, copia))
+        return 0
+    raise FormatError(f"ação desconhecida: {a.acao}")

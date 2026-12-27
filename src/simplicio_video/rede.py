@@ -180,10 +180,38 @@ def request(method: str, url: str, headers: dict | None = None, json_body: dict 
         raise NetworkError(f"falha de rede: {type(e).__name__}") from None
 
 
+def is_loopback_host(host: str | None) -> bool:
+    """True for localhost and numeric loopback (127.0.0.0/8, ::1) without using DNS."""
+    if not host:
+        return False
+    if host.lower() == "localhost":
+        return True
+    try:
+        import ipaddress
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
+
+
+def _loopback_request(req) -> bool:
+  try:
+      import urllib.request
+      host = urllib.parse.urlsplit(req.full_url).hostname
+  except (AttributeError, ValueError):
+      return False
+  return is_loopback_host(host)
+
+
 def urlopen_seguro(req, *, timeout: float):
     """`urllib.request.urlopen(req, timeout=timeout)` for the callers that send a key in a header, keep their own errors and so do not go
     through `request` (voice, voice_clone and voicestudio): the same opener, but a followed redirect goes through `StripCredentialsRedirect`,
     so the key stays with the netloc it was sent to. It returns the response as `urlopen` does and raises what `urlopen` raises (HTTPError,
-    URLError, OSError): nothing is wrapped, nothing is read, and SIMPLICIO_OFFLINE is not looked at (the caller's call: VoiceStudio is local)."""
+    URLError, OSError): nothing is wrapped, nothing is read, and SIMPLICIO_OFFLINE is not looked at (the caller's call: VoiceStudio is local).
+
+    U22j (#249 follow-up): for loopback hosts, the opener disables HTTP proxies so a corporate ``HTTP_PROXY`` does not send local VoiceStudio
+    traffic through a proxy that refuses ``127.0.0.1``."""
     import urllib.request  # here and not at the top: see the module docstring
-    return urllib.request.build_opener(_strip_credentials_redirect()).open(req, timeout=timeout)
+    handlers: list = [_strip_credentials_redirect()]
+    if _loopback_request(req):
+        handlers.append(urllib.request.ProxyHandler({}))
+    return urllib.request.build_opener(*handlers).open(req, timeout=timeout)

@@ -361,6 +361,13 @@ def video_drama(grupo: str = "anatomy", acao: str = "list", id: str | None = Non
             return {"ok": True, "plan": drama.plan_variants(script, wound=wound)}
         if grupo == "playbook":
             return {"ok": True, "playbook": drama.playbook_doc()}
+        if grupo == "from-teardown":
+            from . import teardown_bridge as br
+            if not id:
+                return {"ok": False, "error": "from-teardown precisa de id (caminho absoluto do teardown.json)"}
+            rel = br.load_report(id)
+            script = br.drama_script_from_teardown(rel, formato=formato, blueprint_id=qual)
+            return {"ok": True, "documento": br.drama_bridge_document(rel, script, formato=formato, blueprint_id=qual)}
         return {"ok": False, "error": f"grupo ou acao desconhecidos: {grupo}/{acao}"}
     except drama.DramaError as e:
         return {"ok": False, "error": str(e)}
@@ -377,7 +384,13 @@ def video_formats(acao: str = "list", id: str | None = None, copia: str = "", ob
             return {"ok": True, "item": formats.formato(id)}
         if acao == "prompt":
             return {"ok": True, "prompt": formats.pedido(id, copia)}
-        return {"ok": False, "error": f"acao desconhecida: {acao} (list|show|prompt)"}
+        if acao == "from-teardown":
+            from . import teardown_bridge as br
+            if not id or not copia:
+                return {"ok": False, "error": "from-teardown precisa de id (formato) e copia (caminho absoluto do teardown.json)"}
+            rel = br.load_report(copia)
+            return {"ok": True, "documento": br.formats_prompt_from_teardown(rel, id, "")}
+        return {"ok": False, "error": f"acao desconhecida: {acao} (list|show|prompt|from-teardown)"}
     except formats.FormatError as e:
         return {"ok": False, "error": str(e)}
 
@@ -454,10 +467,14 @@ def video_social(acao: str = "providers", plano: str | None = None, video: str |
             if rec["blocked"]:
                 return {**rec, "ok": False, "error": "BLOQUEADO: " + rec["blocked_reason"]}
             return {"ok": True, **rec}
+        if acao == "metrics":
+            if not plano:
+                return {"ok": False, "error": "metrics precisa de plano (social.plan.json)"}
+            return {"ok": True, **social.metrics_signals(plan_path=plano)}
         if acao in social.PUBLISH_WORDS:
             return {"ok": False, "error": "publicar não existe pelo MCP do motor: o motor só planeja. Poste com as ferramentas MCP do "
                                          "provedor (veja a receita: acao=recipe), com o sim explícito do usuário para cada postagem"}
-        return {"ok": False, "error": f"acao desconhecida: {acao} (providers|plan|check|recipe)"}
+        return {"ok": False, "error": f"acao desconhecida: {acao} (providers|plan|check|recipe|metrics)"}
     except social.SocialError as e:
         return {"ok": False, "error": str(e)}
 
@@ -536,7 +553,8 @@ DESC_video_teardown = ("Marketing teardown of a brand, layer by layer (port of F
                        "or the firecrawl CLI set up; never prints the key) and plan (the fixed list of data calls for a domain: offer, ads, "
                        "search, links, AI answers, search interest; no network, no credits). run spends Firecrawl credits and is terminal-only.")
 def video_teardown(acao: str = "status", target: str | None = None, brand: str | None = None, competitor: list[str] | None = None,
-                   question: str | None = None) -> dict:
+                   question: str | None = None, relatorio: str | None = None, formato: str = "movie-ad",
+                   blueprint: str | None = None) -> dict:
     """Teardown de marketing: status (Firecrawl configurado?) e plan (as chamadas do teardown de um domínio); run só no terminal."""
     from . import teardown
     try:
@@ -544,10 +562,25 @@ def video_teardown(acao: str = "status", target: str | None = None, brand: str |
             return {"ok": True, "status": teardown.status()}
         if acao == "plan":
             return {"ok": True, "plano": teardown.plano_json(target or "", brand, competitor, question)}
+        if acao == "script":
+            from . import teardown_bridge as br
+            if not relatorio:
+                return {"ok": False, "error": "script precisa de relatorio (caminho absoluto do teardown.json)"}
+            rel = br.load_report(relatorio)
+            script = br.drama_script_from_teardown(rel, formato=formato, blueprint_id=blueprint)
+            return {"ok": True, "documento": br.drama_bridge_document(rel, script, formato=formato, blueprint_id=blueprint)}
+        if acao == "hints":
+            from . import teardown_bridge as br
+            if not relatorio:
+                return {"ok": False, "error": "hints precisa de relatorio (caminho absoluto do teardown.json)"}
+            rel = br.load_report(relatorio)
+            return {"ok": True, "hints": br.contract_hints(rel)}
         if acao == "run":
             return {"ok": False, "error": "run gasta créditos do Firecrawl: rode `simplicio-video teardown run <domínio> --yes` no terminal; "
                                           "o MCP não faz isso"}
-        return {"ok": False, "error": f"acao desconhecida: {acao} (status|plan)"}
+        if acao == "contract":
+            return {"ok": False, "error": "contract grava contract.yaml: rode `simplicio-video teardown contract` no terminal"}
+        return {"ok": False, "error": f"acao desconhecida: {acao} (status|plan|script|hints)"}
     except teardown.TeardownError as e:
         return {"ok": False, "error": str(e)}
 

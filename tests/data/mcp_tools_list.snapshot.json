@@ -1048,7 +1048,7 @@
     },
     {
       "name": "video.qc",
-      "description": "Quality control of an MP4: `congelado MP4` lists frozen intervals; `final MP4` is the output gate (price OCR, face, black/freeze/silence, resolution, loudness; missing OCR/OpenCV is warn, never silent pass). Read-only; absolute path. MCP subcommands (cmd): congelado, final.",
+      "description": "Quality control of an MP4: `congelado MP4` lists frozen intervals; `final MP4` is the output gate (price OCR, face, black/freeze/silence, resolution, loudness; missing OCR/OpenCV is warn, never silent pass). Read-only; absolute path. MCP subcommands (cmd): congelado, final, run.",
       "inputSchema": {
         "type": "object",
         "properties": {
