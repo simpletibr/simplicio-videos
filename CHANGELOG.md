@@ -4,6 +4,10 @@ O que mudou em cada issue. `simplicio-video update --check` mostra o diff deste 
 
 ## Unreleased
 
+### Lazy Engine (skill + CLI determinístico)
+- Skill **`lazy-engine`** empacotada em `data/skills/lazy-engine/` (referências, apoio, bases de exemplo, `base/verdades.csv` vazio, `base/pares/`), instalável com `simplicio-video install`.
+- **`simplicio-video lazy-engine`**: `where`, `sorteio` (seed reprodutível) e `placar` (`rank` / `update` / `add` em `base/verdades.csv`); scripts espelhados em `scripts/sorteio.py` e `scripts/placar.py` na pasta da skill.
+
 ### Preparação 0.10.0 (seis frentes)
 
 - **Teardown → drama / formats / contract**: `teardown script` e `teardown contract` leem `teardown.json` offline e geram roteiro drama 9:16 (`drama from-teardown`, `formats from-teardown`) e esqueleto de `contract.yaml` com hints; MCP `video.teardown` (`script`, `hints`), `video.drama` (`from-teardown`) e `video.formats` (`from-teardown`). Módulo `teardown_bridge.py`.

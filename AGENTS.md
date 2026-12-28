@@ -114,7 +114,7 @@ Contagens geradas do código (`scripts/gen_reference.py`); onde um texto à mão
 | HyperFrames | `hyperframes@0.8.97` |
 | Hosts de agente (`install`) | 12: `aider`, `antigravity`, `claude`, `codex`, `cursor`, `gemini`, `grok`, `kiro`, `openclaw`, `opencode`, `simplicio_agent`, `vscode` |
 | Hosts com pasta global de skills (`install --global`) | 11: `agents`, `amp`, `claude`, `codex`, `copilot`, `cursor`, `grok`, `kiro`, `opencode`, `simplicio_agent`, `vscode` |
-| Skills para agentes | 13 |
+| Skills para agentes | 14 |
 <!-- END GENERATED -->
 
 ## Mapa (todas as pastas)
@@ -131,6 +131,7 @@ Contagens geradas do código (`scripts/gen_reference.py`); onde um texto à mão
 | `skills/deep-product/` | `SKILL.md`: vídeo deep para oferecer produto digital ou físico: demonstração real, mecanismo na versão honesta, condições só da coleta e roteiro 9:16 de 20 a 45 s | [SKILL.md](skills/deep-product/SKILL.md) |
 | `skills/awareness-level-funnels/` | `SKILL.md`: 4 funis, um por nível de consciência (unaware, problem aware, solution aware, most aware), aplicados a gancho, estrutura, ritmo, visual e CTA de cada vídeo ou variação, sem mandar todo mundo para o mesmo destino (fonte: perfil adrianowhoscale no X) | [SKILL.md](skills/awareness-level-funnels/SKILL.md) |
 | `skills/drama-ad/` | `SKILL.md`: drama ads Meta — 9 partes com tempo, 4 formatos, checklists, roteiro, notas por segundo e plano de variantes (`simplicio-video drama`, MCP `video.drama`; fonte: CEO_Vlad no X, 2026-12-26) | [SKILL.md](skills/drama-ad/SKILL.md) |
+| `skills/lazy-engine/` | `SKILL.md`: ideias e roteiro de anúncio (MUP, empréstimo, banca, placar); `simplicio-video lazy-engine sorteio|placar` e `scripts/sorteio.py` / `scripts/placar.py` na pasta da skill | [SKILL.md](skills/lazy-engine/SKILL.md) |
 | `colab/` | `render.ipynb` (render do bundle na GPU, tempos por etapa) + README | [colab/README.md](colab/README.md) |
 | `tests/` | pytest: schema, validate, voice, compile (WJR byte a byte), `--help`, determinismo de hash (render de 1 s), fixture `fixtures/mini/` | — |
 | `intake/` | Etapa 1: questionário (modo auto/completo), regras de extração de site/IG (só público, fonte+data por fato), `intake.schema.json` (`simplicio.intake/v1`), `exemplos/` | [intake/README.md](intake/README.md) |

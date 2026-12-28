@@ -52,6 +52,7 @@ PASSAGEM = {
     "jobs": ("jobs.py", ("submit", "status", "list", "cancel", "result", "clean")),
     "swap": ("swap.py", ("providers", "estimate", "run", "status")),
     "formats": ("formats.py", ("list", "show", "prompt")),
+    "lazy-engine": ("lazy_engine.py", ("where", "sorteio", "placar")),
 }
 
 

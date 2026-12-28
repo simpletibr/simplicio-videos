@@ -1404,6 +1404,10 @@
     {
       "name": "drama-ad",
       "path": "skills/drama-ad/SKILL.md"
+    },
+    {
+      "name": "lazy-engine",
+      "path": "skills/lazy-engine/SKILL.md"
     }
   ],
   "mcp": {
