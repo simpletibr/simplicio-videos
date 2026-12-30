@@ -62,23 +62,25 @@ SNAPSHOT = json.loads((ROOT / "tests" / "data" / "mcp_tools_list.snapshot.json")
 
 COMANDOS = {"video-use": "edit", "openmontage": "montage", "opencut": "opencut", "hypit": "clone", "toonflow": "toonflow",
             "moneyprinter": "moneyprinter", "matchcut": "matchcut", "instagram": "instagram", "social_research": "social-research", "last30days": "last30days", "tinyfish": "busca",
-            "voicestudio": "voicestudio", "rea_video": "rea-video", "video_to_skill": "video-to-skill", "yt-dlp": "media fetch"}
+            "voicestudio": "voicestudio", "rea_video": "rea-video", "video_to_skill": "video-to-skill", "ffmpeg_skill": "ffmpeg-skill", "yt-dlp": "media fetch"}
 CLONE = {"openmontage": "simplicio-video montage clone", "opencut": "simplicio-video opencut clone",
          "toonflow": "simplicio-video toonflow clone", "moneyprinter": "simplicio-video moneyprinter clone",
          "matchcut": "simplicio-video matchcut clone", "instagram": "simplicio-video instagram clone",
          "social_research": "simplicio-video social-research clone", "last30days": "simplicio-video last30days clone",
          "rea_video": "simplicio-video rea-video clone", "video_to_skill": "simplicio-video video-to-skill clone",
-         "video-use": "simplicio-video edit setup"}
+         "ffmpeg_skill": "simplicio-video ffmpeg-skill clone", "video-use": "simplicio-video edit setup"}
 # (name, required, minimum version or None), the form doctor_trilhas.DEPS had
 DEPS = {"openmontage": [("ffmpeg", True, None)], "opencut": [("bun", True, None), ("docker", False, None)],
         "hypit": [("node", True, (22, 15))], "toonflow": [("bun", True, None), ("docker", False, None)],
         "moneyprinter": [("ffmpeg", True, None)], "matchcut": [("ffmpeg", True, None)], "instagram": [], "social_research": [], "last30days": [],
-        "rea_video": [("ffmpeg", True, None)], "video_to_skill": [("ffmpeg", False, None)], "voicestudio": [("bun", False, None)],
+        "rea_video": [("ffmpeg", True, None)], "video_to_skill": [("ffmpeg", False, None)],
+        "ffmpeg_skill": [("ffmpeg", True, None), ("ffprobe", True, None), ("node", True, (18,))],
+        "voicestudio": [("bun", False, None)],
         "video-use": [("ffmpeg", True, None), ("SIMPLICIO_TTS_PY", True, None)],
         "tinyfish": [("node", True, (24,)), ("npm", True, None)], "yt-dlp": [("ffmpeg", False, None)]}
 PIN_ONLY = {"video-use", "video_to_skill"}  # tools_update.pin_only: the update never follows their upstream
-SETUP = {"openmontage", "moneyprinter", "matchcut", "rea_video", "video_to_skill", "opencut", "toonflow"}  # `_setup` had a branch
-INTEGRIDADE = {"matchcut", "video_to_skill"}  # `_tabela_fixada` had a table (instagram is left out on purpose: the doctor must not import it)
+SETUP = {"openmontage", "moneyprinter", "matchcut", "rea_video", "video_to_skill", "ffmpeg_skill", "opencut", "toonflow"}  # `_setup` had a branch
+INTEGRIDADE = {"matchcut", "video_to_skill", "ffmpeg_skill"}  # `_tabela_fixada` had a table (instagram is left out on purpose: the doctor must not import it)
 GIT_SEM_VERBO = {"voicestudio"}  # a git track with no `clone` in the CLI: the doctor shows the git commands tools.install runs
 CHECKOUT_PROPRIO = {"openmontage"}  # doctor_trilhas._pasta_do_checkout asked montage.default_openmontage_dir()
 # the read-only MCP call of scripts/smoke_trilhas.py: (function, kwargs, needs the checkout, expectation)
@@ -98,32 +100,33 @@ MCP_LEITURA = {
     "yt-dlp": ("video_media", {"args": ["fetch"]}, False, "recusa"),
     "rea_video": ("video_rea_video", {"args": "where"}, True, "ok"),
     "video_to_skill": ("video_video_to_skill", {"args": "status"}, True, "ok"),
+    "ffmpeg_skill": ("video_ffmpeg_skill", {"args": "status"}, True, "ok"),
 }
 
 # --- parte 1: o que o usuário vê, byte a byte (sha256 do texto normalizado) ---------------------------------------------------
 
 GOLDEN = {
-    "vazia/tools-json": "f22a340357633a18210e5873d4dac17b41a839dcd92004ed744b7da830ec5f68",
-    "vazia/tools-texto": "aa4e249a669f814cc5d4174392b19ed5b155107e19245d64728f4ebf957fd526",
-    "vazia/status-json": "4151ea9fedb697f42e2edba84514a25de953f4b7e8a57f3e350f70c50a842b89",
-    "vazia/doctor-trilhas-json": "8438cd576dbd2c9d99f64c041f66191b04fe39b0a3eeaa14e7a49a76bd446879",
-    "vazia/doctor-trilhas-texto": "0aba6ab3511e03baf8ef26dee86d74fdca4b194be48c538fd9005f8037550ccf",
-    "saudavel/tools-json": "7b93f085cec049781c862b8f09fad715a4464340cc167e7f33415a8197e8982f",
-    "saudavel/status-json": "464f23d60b629ace979ad119be4ecddc92ffa11fa9182663fb89d98fab2c9b1a",
-    "saudavel/doctor-trilhas-json": "f85de5ec7a24bb9e3922d79cd4f269cecd1d4937d58292ff53f41530410a1770",
-    "saudavel/doctor-trilhas-texto": "bae06baac04e2588a7cbbffa0bf3793afb9c30d25bd258558e3acc09d9e235c0",
-    "saudavel/doctor-trilhas-online": "d64e95d27f690112c4b2aa7c372cffb791cf25442123388bdba30a671800359a",
-    "saudavel/doctor-json-linha-trilhas": "6b17b46b6d2b8b2b92204df646cb7c80cfee7a4bc3deda12f353303cae6eedc1",
-    "overrides/tools-json": "4ac09bbcba8037ca66828fe9439756c691927a4337b017d01eec21b24fbae690",
-    "overrides/tools-texto": "f8e1ae3fb5c66c52ce5207d5598729e6a4f80338f61b233416a023b593e69327",
-    "overrides/doctor-trilhas-json": "01b1975d96afd50f1029cc3b6db408e0ef1b1290c736a7e2aa24cfb98bf0fae4",
-    "overrides/doctor-trilhas-online": "30aeee37b24853e5089eee41b08dd6f12edb42fa79a94ee703a8f46cf959a649",
-    "update/seguir": "0745ee04ead4980d90503f9ac25da3cef7a8617210afa7e29b447f82fff7b953",
-    "update/fixar": "308bb83b9ad1ce2bc686985992fc1513722f711b0193e397bc5c27626064458b",
-    "update/relatorio-seguir": "55baf1c0ab7f7f613d22af2d31fa33e469b5d5e0ae785dd1600e60bc961c3b99",
-    "update/relatorio-fixar": "97fe9c2428b76ba991cef7e8f0431f0bf88710826f54d1839cbd83f7c594fe30",
-    "update/relatorio-simulado": "abd80e583b6ee0e1cfa27d86e7a7c40321b2ab20c206ca07970c54cae4552611",
-    "update/overrides": "339fe44b77a2b35880cbaf590cabcc78621654e556c9275b4cb4ec2ea6d38dcd",
+    "vazia/tools-json": "8a5a3a18c98c9b693dd20017b9e3aebc9c7736fb9b32f6a97eec95b8ff87c8ef",
+    "vazia/tools-texto": "c05784d41d413d86541f985092fc82b538e96a0dfe5280d49b011389468df119",
+    "vazia/status-json": "0f4b9f87fe06f11112983fc77433449a946142f9e4b16a7948d989a0fd42670c",
+    "vazia/doctor-trilhas-json": "30bdc7fb687a3c5e6bd537ca640ddfd90b7bc1040e925ed582ece388d130fdfa",
+    "vazia/doctor-trilhas-texto": "8774dd2426c18f2778e3b45badbf3eb6dd87f2b7944f32c2f1a596f27a219906",
+    "saudavel/tools-json": "072515039e8d1ce1586e6484af77c9be0b6b43bc3bfcd7ad620147d155b37c77",
+    "saudavel/status-json": "bc6e616cc383413f3aedf5ee5d99319dec37eb2b8184721c6ad739db99fbdce8",
+    "saudavel/doctor-trilhas-json": "84bd5ebf6e02ea980c6ae867ca0bbccbf6e878362126a8b3f10b91dcab365ce8",
+    "saudavel/doctor-trilhas-texto": "85fe521f4a1f2eac1ceb69077249c2b539a37e68ff2928cee950d69c9b8ed5d9",
+    "saudavel/doctor-trilhas-online": "c2e1d791c5e14147ac3b631d2dff8d373fd7257ddeebfdd0fa3683c04fb57d4a",
+    "saudavel/doctor-json-linha-trilhas": "48389ddea4a0f8373e7b24ef54ffd4a4d8740761123b2cb4cde58f3465a17db4",
+    "overrides/tools-json": "c54ba8710f704b3cff70ca4a20ffd98df034f5ba25bc10b0534dc65643d42ccd",
+    "overrides/tools-texto": "0e0fabde6e857a6ba426253aa1c745d9058e62961099626cc6b4f2c775399696",
+    "overrides/doctor-trilhas-json": "d1a6aece2247dcd27f79b0d8b6f9f2c1c6183dfdb1dde5488562fbcc8067d1d3",
+    "overrides/doctor-trilhas-online": "a37f3421a0b37bc2bf3d2014b6a3aa35070384b2b41f664ea1086fbf468e080e",
+    "update/seguir": "3c2bc16dab8a97d03ea7e88179ab7d20956493b5b6d307ddeea969e9992a4e78",
+    "update/fixar": "b8029ab85795ff11d47f15876deb90f99ccf2063eef3d24b14c59ff0c1edf218",
+    "update/relatorio-seguir": "5cee031c8a45d3ca4c0a85297baaed0c25d64c2aba43204d785c4246cea5368d",
+    "update/relatorio-fixar": "e4e622f719b8d5dc84c48bc74ed1540a98068bf9ba2b6cc623f441ea2cf97b71",
+    "update/relatorio-simulado": "99fcc00fc282aa892607badbca2044d8166fd25b42dd0929899395502c6cec69",
+    "update/overrides": "e4402e8145b62bb7c89aec29a369e336d5fa6943e2b8b2e3639e280e8192c02b",
 }
 
 
@@ -225,10 +228,11 @@ def test_o_update_mostra_e_grava_o_mesmo_de_sempre(ambiente_update, monkeypatch)
 # --- parte 1b: as tabelas de hoje, congeladas por trilha ---------------------------------------------------------------------
 
 
-def test_os_quinze_nomes_e_a_ordem_do_registro_nao_mudam():
+def test_os_dezesseis_nomes_e_a_ordem_do_registro_nao_mudam():
     assert list(tools.TOOLS) == ["openmontage", "opencut", "hypit", "toonflow", "moneyprinter", "matchcut", "instagram", "social_research",
                                  "last30days",
-                                 "voicestudio",                                  "video-use", "tinyfish", "yt-dlp", "rea_video", "video_to_skill"]  # the order of the JSON and of the doctor
+                                 "voicestudio",                                  "video-use", "tinyfish", "yt-dlp", "rea_video", "video_to_skill",
+                                 "ffmpeg_skill"]  # the order of the JSON and of the doctor
 
 
 def test_tools_commands_diz_o_comando_de_cada_trilha():

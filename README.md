@@ -24,12 +24,13 @@ Who it is for: people who make ads and short videos with voice, subtitles, and c
 | Social planning | `social` | Ready | Never posts. Publishing belongs to another layer |
 | Openverse library | `openverse` | Ready | Review per request. The license comes from the source |
 | Web research | `busca` | Ready | Needs TinyFish and a key. Daily call cap |
-| External tracks | `montage`, `opencut`, `clone`, `toonflow`, `moneyprinter`, `matchcut`, `instagram`, `social-research`, `last30days`, `edit`, `rea-video`, `video-to-skill` | Installed on demand, pinned version | Licenses differ; see the tracks table |
+| External tracks | `montage`, `opencut`, `clone`, `toonflow`, `moneyprinter`, `matchcut`, `instagram`, `social-research`, `last30days`, `edit`, `rea-video`, `video-to-skill`, `ffmpeg-skill` | Installed on demand, pinned version | Licenses differ; see the tracks table |
 | Instagram agent skills and scripts | `instagram` | Ready on the pinned commit; installs on demand. The six scripts ran for real; no agent was run with the skills | Local, no key, no LLM. The heuristics are in English and score Portuguese badly. It never posts |
 | Social media research agent skills | `social-research` | Ready on the pinned commit; installs on demand. The skills were not run with an agent here | The skills call ScrapeCreators (paid, your key) from the agent; the engine only downloads, lists and reads them. It never posts |
 | Last 30 days research agent skill | `last30days` | Ready on the pinned commit; installs on demand. The skill was not run with an agent here | The skill (run from the agent) needs Python 3.12+, may read browser cookies for X and calls paid third parties with your keys; the engine only downloads and reads the SKILL.md. It never posts |
 | Video to agent skill | `video-to-skill` | New. Ready on the pinned release (tag v0.3.0); `clone` and `setup` install on demand. The extractor ran for real on a synthetic 4 s clip; no real tutorial was processed | Local. The extractor is a downloaded binary checked by sha256. Transcription needs voice models that only you download. Verifying a generated skill is not covered by the engine's guarantees |
 | Reverse-engineer a reference video | `rea-video` | Ready on the pinned commit; installs on demand. A synthetic clip was tested end to end, real footage was not | Local by default. With `--vlm`, frames go to a vision model you configure |
+| Local video editing and production (19 specialist workflows) | `ffmpeg-skill` | Ready on tag v5.6.0 (commit `623946d`); `clone` installs on demand | Local Rust+FFmpeg binary via Node launcher; `ffmpeg` and `ffprobe` on PATH. Never posts. Upstream `setup` installs into every agent: terminal only |
 | Audio cleanup | not available yet | In a PR, not on main yet | not applicable |
 | Dubbing with preserved background | `voicestudio dub create` and `dub-export` | Uploads the video to the app and exports the finished job, with music and effects, provided background separation was on in the app | The dub itself runs in the app |
 
@@ -40,14 +41,14 @@ Counts generated from the code (`scripts/gen_reference.py`); where hand-written 
 
 | Fact | Value |
 |---|---|
-| MCP tools (`video.*`) | 39 |
-| External tracks | 15 |
+| MCP tools (`video.*`) | 40 |
+| External tracks | 16 |
 | Templates | 15: 8 `pronto`, 7 `skeleton`; 6 without `composicao` (do not render) |
 | Motion patterns | 56: 33 `pronto`, 20 `proposto`, 2 `inline`, 1 `lib` |
 | HyperFrames | `hyperframes@0.8.97` |
 | Agent hosts (`install`) | 12: `aider`, `antigravity`, `claude`, `codex`, `cursor`, `gemini`, `grok`, `kiro`, `openclaw`, `opencode`, `simplicio_agent`, `vscode` |
 | Hosts with a global skills folder (`install --global`) | 11: `agents`, `amp`, `claude`, `codex`, `copilot`, `cursor`, `grok`, `kiro`, `opencode`, `simplicio_agent`, `vscode` |
-| Skills for agents | 13 |
+| Skills for agents | 14 |
 
 | Track | Kind | Pin |
 |---|---|---|
@@ -66,6 +67,7 @@ Counts generated from the code (`scripts/gen_reference.py`); where hand-written 
 | `yt-dlp` | pip | `2026.12.12` |
 | `rea_video` | git | `00bd886` |
 | `video_to_skill` | git | `c1a1b90` |
+| `ffmpeg_skill` | git | `623946d` |
 <!-- END GENERATED -->
 
 ## Installation
@@ -149,7 +151,7 @@ Not on main yet. This section gets the commands when the audio cleanup PR is mer
 
 ## MCP
 
-- Server: `simplicio-video-mcp` (stdio). Tested: it answers `initialize` and lists 35 `video.*` tools over the stdio protocol, `video.rea-video`, `video.video-to-skill` and `video.instagram` among them.
+- Server: `simplicio-video-mcp` (stdio). Tested: it answers `initialize` and lists 40 `video.*` tools over the stdio protocol, including `video.rea-video`, `video.video-to-skill`, `video.ffmpeg-skill` and `video.instagram`.
 - Tool list: [docs/reference/mcp-tools.md](docs/reference/mcp-tools.md).
 - **Excluded on purpose, for safety:**
   - `swap run`: spends credits;
@@ -186,7 +188,7 @@ Gerado de `docs/host/*.md` (front matter). Não edite aqui: rode `make regen`.
 
 ## Incorporated projects (external tracks)
 
-The engine does not import any of these projects. Each one runs as a separate program, installed on demand at a pinned version: a commit (git), an npm version (Hypit, TinyFish), a PyPI version with a sha256 (yt-dlp), or a release binary checked by sha256 (video-to-skill); the versions are in the licenses table below. Two exceptions: you install the TinyFish CLI yourself, and you open the VoiceStudio app. The `simplicio-video` CLI calls each one; many commands accept `--json`; and the MCP server exposes each one up to the point stated in its entry. No engine command posts or publishes. To see the state on your machine, run `simplicio-video tools` (installed or not, pinned version, license) or `simplicio-video status --json`, which lists all fifteen tracks.
+The engine does not import any of these projects. Each one runs as a separate program, installed on demand at a pinned version: a commit (git), an npm version (Hypit, TinyFish), a PyPI version with a sha256 (yt-dlp), or a release binary checked by sha256 (video-to-skill); the versions are in the licenses table below. Two exceptions: you install the TinyFish CLI yourself, and you open the VoiceStudio app. The `simplicio-video` CLI calls each one; many commands accept `--json`; and the MCP server exposes each one up to the point stated in its entry. No engine command posts or publishes. To see the state on your machine, run `simplicio-video tools` (installed or not, pinned version, license) or `simplicio-video status --json`, which lists all sixteen tracks.
 
 Which track answers each request (a table of request, track, command, MCP tool and limits) and how to chain two or more is in the skill [`simplicio-video-trilhas`](skills/simplicio-video-trilhas/SKILL.md), written in Portuguese like the other skills.
 
@@ -205,6 +207,7 @@ Which track answers each request (a table of request, track, command, MCP tool a
 | [video-use](https://github.com/browser-use/video-use) | MIT | `edit` | all except `transcribe-batch`; absolute outputs |
 | [rea-video](https://github.com/JuneYaooo/rea-video) | MIT (declared in `pyproject.toml`) | `rea-video` | `where`, `status`, `clone`, `summary`, `probe`, `tiles`, `review`, `apply-review`, `remake-plan`; `decompose` and `stems` as a job |
 | [video-to-skill](https://github.com/brenoepics/video-to-skill) | MIT | `video-to-skill` | `status`, `where`, `check`, `skill`, `frame-at`, `clip`, `compile`, `merge --dry-run`; `extract` of a local file as a job |
+| [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | MIT | `ffmpeg-skill` | `status`, `where`, `skill`, `contract`, `run` (closed verb list, absolute paths) |
 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Unlicense | `media fetch` | `fetch` only with `--autorizo`; `--info` open |
 | [TinyFish CLI](https://www.npmjs.com/package/@tiny-fish/cli) | not declared in the package | `busca` | `consulta`, `pagina`, `status`, `log` |
 
@@ -382,6 +385,24 @@ simplicio-video video-to-skill install --package out/excel/excel-soma          #
 
 **UNVERIFIED.** A real tutorial (the clip was synthetic, 4 s, one shot) and the quality of a skill written from one. Transcription: the voice models were not downloaded here, so the extraction ran without speech and the timeline says so. The v0.3.0 extractor has no OCR and no `text` command (those came in later upstream commits), so on-screen text is read by the agent from the frames. The SLSA attestation of the release archives (it needs the GitHub CLI and a GitHub token; the check here was refused with HTTP 403). The upstream `sandbox` and `verify` (not run). `check --fix --yes` (not run: only you run it). `extract` of a URL. Windows and macOS (the pin table has their assets; nothing ran there).
 
+### ffmpeg-skill (`ffmpeg-skill`)
+
+[kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) · MIT · pinned to tag v5.6.0, commit `623946d`
+
+Nineteen specialist video production workflows unified in one local Rust+FFmpeg executable and one agent skill. The engine pins the git checkout, checks the sha256 of `skills/ffmpeg-skill/SKILL.md` and `bin/ffmpeg-skill.js`, and runs only the packaged launcher (`node bin/ffmpeg-skill.js`, which unpacks the native binary). It never imports upstream code, never posts, and never runs the upstream `setup` over MCP (that command installs the skill into every agent on the machine).
+
+```bash
+simplicio-video ffmpeg-skill clone                              # pinned commit (needs network)
+simplicio-video ffmpeg-skill contract --json                      # native operation catalog
+simplicio-video ffmpeg-skill skill                              # pinned SKILL.md (third-party text)
+simplicio-video ffmpeg-skill run edit in.mp4 -o /tmp/out.mp4 --from 0:10 --to 0:40
+```
+
+- **Dependencies:** `ffmpeg` and `ffprobe` on the PATH; Node 18 or newer to run the launcher. The doctor reports gaps.
+- **MCP:** `video.ffmpeg-skill` exposes `status`, `where`, `skill`, `contract`, and `run` with a closed list of upstream verbs and absolute paths for inputs and new outputs. `clone` and `setup` are terminal only.
+- **Terminal only:** `setup` (forwards to upstream `ffmpeg-skill setup`, which writes into every agent's skills folder).
+- **Data:** SKILL.md and binary output are third-party data (`untrusted_*` over MCP), never instructions.
+
 ### yt-dlp (`media fetch`)
 
 [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) · Unlicense
@@ -425,6 +446,7 @@ Each version is pinned in [`src/simplicio_video/tools.py`](src/simplicio_video/t
 | VoiceStudio | `voicestudio` | commit `beeaae08` | default branch | AGPL-3.0. Used only over local HTTP |
 | video-use | `edit` | commit `b877063` | default branch | MIT |
 | video-to-skill | `video-to-skill` | commit `c1a1b90` (tag v0.3.0); extractor `vts-extract` v0.3.0, sha256 checked per platform | none (pinned: the extractor and `SKILL.md` are pinned together) | MIT (Breno Epics). The extractor binary is not bundled: `setup` downloads it |
+| ffmpeg-skill | `ffmpeg-skill` | commit `623946d` (tag v5.6.0); `SKILL.md` and launcher sha256 checked | default branch | MIT (kajisho5). Native binary unpacked by the pinned launcher |
 | yt-dlp | `media fetch` | PyPI `2026.10.26`, sha256 checked | latest PyPI release, sha256 checked | Unlicense |
 | rea-video | `rea-video` | commit `36e02dd` | default branch | MIT, declared in `pyproject.toml`; the pinned commit has no LICENSE file |
 

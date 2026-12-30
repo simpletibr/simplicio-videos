@@ -813,6 +813,31 @@ def video_video_to_skill(args: str = "", argv: list[str] | None = None, cmd: Lit
         return {"ok": False, "error": f"{type(e).__name__}: {e}"}
 
 
+_CMD_FFMPEG_SKILL = mcp_policy.verbos_mcp("video.ffmpeg-skill")
+DESC_video_ffmpeg_skill = (
+    "ffmpeg-skill (MIT, kajisho5, v5.6.0): 19 specialist video workflows in one local Rust+FFmpeg executable. "
+    "Read-only: status, where, skill (pinned SKILL.md as untrusted_conteudo, cut at 64 KiB), contract (native `contract --json`). "
+    "run passes a closed list of upstream verbs with absolute paths for inputs and new outputs (never overwrites on MCP). "
+    "terminal-only: clone (network) and setup (writes the skill into every agent). Never posts or publishes."
+    + _linha_cmd(_CMD_FFMPEG_SKILL)
+)
+
+
+@_erro_de_argumentos
+def video_ffmpeg_skill(args: str = "", argv: list[str] | None = None, cmd: Literal[_CMD_FFMPEG_SKILL] | None = None) -> dict:
+    """ffmpeg-skill over MCP: status, where, skill, contract, run (absolute paths). clone and setup are terminal-only."""
+    from . import ffmpeg_skill
+    argv = _argv(args, argv, cmd, _CMD_FFMPEG_SKILL)
+    if argv[:1] in (["setup"], ["clone"]):
+        return _recusa("video.ffmpeg-skill", argv[0])
+    try:
+        return ffmpeg_skill.mcp_run(argv)
+    except ffmpeg_skill.FfmpegSkillError as e:
+        return {"ok": False, "error": str(e)}
+    except Exception as e:  # noqa: BLE001 - report, don't kill the server
+        return {"ok": False, "error": f"{type(e).__name__}: {e}"}
+
+
 _CMD_VOICESTUDIO = mcp_policy.verbos_mcp("video.voicestudio")
 DESC_video_voicestudio = "VoiceStudio local (AGPL-3.0) em :3900: status, voices, languages, personalities, tts, transcribe, clone, describe, design, dub create (sobe um vídeo ao app e cria o job de dublagem: só o upload e o preparo; transcrever, traduzir e gerar a dublagem rodam no app), dub-export (exporta um job de dublagem que já existe no app, com o fundo preservado; não gera nada) e o bloco de config mcp. `args` é a linha de comando (aspas valem). Regras do MCP: tts e dub-export exigem --out/-o absoluto, de arquivo novo (se já existe, é recusado: o MCP não sobrescreve) numa pasta que já existe e fora de pastas do sistema e ocultas; os arquivos de entrada (dub create, transcribe, clone) são caminhos absolutos de um arquivo de mídia (links são seguidos e o destino é que conta). Dub create, transcribe e clone enviam o arquivo e só falam com um app em loopback (127.0.0.0/8, ::1, localhost). Devolve `result` com o JSON do comando (a tool acrescenta --json), `rc` (o código de saída; antes `result` era o rc) e, se falhar, `error`. Clonar ou dublar a voz de uma pessoa real só com o consentimento registrado dela. Exige o app aberto; fora do render determinístico." + _linha_cmd(_CMD_VOICESTUDIO)
 
@@ -1095,6 +1120,7 @@ TOOLS = [
     ("video.last30days", video_last30days, DESC_video_last30days),
     ("video.rea-video", video_rea_video, DESC_video_rea_video),
     ("video.video-to-skill", video_video_to_skill, DESC_video_video_to_skill),
+    ("video.ffmpeg-skill", video_ffmpeg_skill, DESC_video_ffmpeg_skill),
     ("video.shorts", video_shorts, DESC_video_shorts),
     ("video.media", video_media, DESC_video_media),
     ("video.tools", video_tools, DESC_video_tools),

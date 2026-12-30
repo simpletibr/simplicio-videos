@@ -60,7 +60,7 @@ YTDLP_INSTALA = "instala na primeira vez que você usar `simplicio-video media f
 # (name, required, minimum version or None) for the tracks that need more than git; `hypit` adds npx when it has no binary
 DEPS = {t.name: [tools.parse_dep(spec) for spec in t.deps] for t in tools.TOOLS.values()}
 # the dependencies `_deps` knows how to look for (a track that declares another one gets a warning row that names it)
-DEP_NOMES = ("node", "bun", "docker", "ffmpeg", "npx", "npm", "SIMPLICIO_TTS_PY")
+DEP_NOMES = ("node", "bun", "docker", "ffmpeg", "ffprobe", "npx", "npm", "SIMPLICIO_TTS_PY")
 
 
 # --- text that may come from outside, and the quoting of paths written into a fix ------------------------------------------
@@ -110,7 +110,10 @@ def _modulo(nome: str):
     if nome == "video_to_skill":
         from . import video_to_skill
         return video_to_skill
-    raise ImportError(f"o doctor não sabe abrir o módulo {nome!r} (os que sabe: doctor_trilhas, matchcut, montage, video_to_skill)")
+    if nome == "ffmpeg_skill":
+        from . import ffmpeg_skill
+        return ffmpeg_skill
+    raise ImportError(f"o doctor não sabe abrir o módulo {nome!r} (os que sabe: doctor_trilhas, matchcut, montage, video_to_skill, ffmpeg_skill)")
 
 
 def lookup(ref: tuple[str, str]):
@@ -384,6 +387,17 @@ def setup_video_to_skill(t: tools.Tool, pasta: Path) -> list:
     return [_binary_row()]
 
 
+def setup_ffmpeg_skill(t: tools.Tool, pasta: Path) -> list:
+    from . import ffmpeg_skill
+    launcher = pasta / ffmpeg_skill.LAUNCHER_REL
+    rows = [_row("setup:launcher", "ok" if launcher.is_file() else "warn",
+                 "launcher presente" if launcher.is_file() else "bin/ffmpeg-skill.js ausente: refaça o clone",
+                 "simplicio-video ffmpeg-skill clone" if not launcher.is_file() else None,
+                 {"path": str(launcher)})]
+    rows.append(_dep_row("node", _ache("node") is not None, True, "instale o Node 18 ou superior (https://nodejs.org)", ""))
+    return rows
+
+
 def setup_opencut(t: tools.Tool, pasta: Path) -> list:
     from . import opencut
     env = pasta / opencut.ENV_FILE
@@ -552,6 +566,9 @@ def _deps(t: tools.Tool) -> list:
         elif nome == "ffmpeg":
             rows.append(_dep_row("ffmpeg", _ache("ffmpeg") is not None, obrigatoria,
                                  f"instale o ffmpeg com libass ({hostos.hint('ffmpeg')})", ""))
+        elif nome == "ffprobe":
+            rows.append(_dep_row("ffprobe", _ache("ffprobe") is not None, obrigatoria,
+                                 "instale o ffprobe (vem com o pacote ffmpeg no PATH)", ""))
         elif nome == "npx":
             rows.append(_dep_row("npx", _ache("npx") is not None, obrigatoria,
                                  f"instale o Node {_versao_texto(NODE_HYPIT)} ou superior, que traz o npx", ""))

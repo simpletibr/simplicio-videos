@@ -1443,6 +1443,7 @@
       "video.last30days",
       "video.rea-video",
       "video.video-to-skill",
+      "video.ffmpeg-skill",
       "video.shorts",
       "video.media",
       "video.tools",

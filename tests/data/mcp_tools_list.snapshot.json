@@ -27,6 +27,7 @@
     "video.last30days",
     "video.rea-video",
     "video.video-to-skill",
+    "video.ffmpeg-skill",
     "video.shorts",
     "video.media",
     "video.tools",
@@ -306,6 +307,51 @@
                   "render",
                   "verify",
                   "grade"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        }
+      }
+    },
+    {
+      "name": "video.ffmpeg-skill",
+      "description": "ffmpeg-skill (MIT, kajisho5, v5.6.0): 19 specialist video workflows in one local Rust+FFmpeg executable. Read-only: status, where, skill (pinned SKILL.md as untrusted_conteudo, cut at 64 KiB), contract (native `contract --json`). run passes a closed list of upstream verbs with absolute paths for inputs and new outputs (never overwrites on MCP). terminal-only: clone (network) and setup (writes the skill into every agent). Never posts or publishes. MCP subcommands (cmd): where, status, skill, contract, run.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "args": {
+            "default": "",
+            "type": "string"
+          },
+          "argv": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "cmd": {
+            "anyOf": [
+              {
+                "enum": [
+                  "where",
+                  "status",
+                  "skill",
+                  "contract",
+                  "run"
                 ],
                 "type": "string"
               },
@@ -1085,7 +1131,8 @@
               {
                 "enum": [
                   "congelado",
-                  "final"
+                  "final",
+                  "run"
                 ],
                 "type": "string"
               },
@@ -1704,6 +1751,32 @@
             "default": null
           },
           "question": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "relatorio": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "formato": {
+            "default": "movie-ad",
+            "type": "string"
+          },
+          "blueprint": {
             "anyOf": [
               {
                 "type": "string"

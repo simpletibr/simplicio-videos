@@ -24,13 +24,14 @@ Para quem é: quem produz anúncios e vídeos curtos com voz, legenda e cortes, 
 | Planejamento de redes | `social` | Pronto | Não posta. A publicação fica em outra camada |
 | Biblioteca Openverse | `openverse` | Pronto | Revisão por pedido. A licença é da fonte |
 | Pesquisa na web | `busca` | Pronto | Exige TinyFish e chave. Teto diário de chamadas |
-| Trilhas externas | `montage`, `opencut`, `clone`, `toonflow`, `moneyprinter`, `matchcut`, `instagram`, `social-research`, `last30days`, `edit`, `rea-video`, `video-to-skill` | Instalação sob demanda, versão fixada | A licença varia; veja a tabela de trilhas |
+| Trilhas externas | `montage`, `opencut`, `clone`, `toonflow`, `moneyprinter`, `matchcut`, `instagram`, `social-research`, `last30days`, `edit`, `rea-video`, `video-to-skill`, `ffmpeg-skill` | Instalação sob demanda, versão fixada | A licença varia; veja a tabela de trilhas |
 | Skills e scripts de Instagram | `instagram` | Pronto no commit fixado; instala sob demanda. Os seis scripts rodaram de verdade; nenhum agente foi rodado com as skills | Local, sem chave, sem LLM. As heurísticas são em inglês e pontuam mal o português. Não posta |
 | Skills de agente para pesquisa em redes sociais | `social-research` | Pronto no commit fixado; instala sob demanda. As skills não foram rodadas com um agente aqui | As skills chamam o ScrapeCreators (pago, sua chave) a partir do agente; o motor só baixa, lista e lê. Não posta |
 | Skill de agente para pesquisa dos últimos 30 dias | `last30days` | Pronto no commit fixado; instala sob demanda. A skill não foi rodada com um agente aqui | A skill (rodada pelo agente) pede Python 3.12+, pode ler cookies do navegador para o X e chama terceiros pagos com as suas chaves; o motor só baixa e lê o SKILL.md. Não posta |
 | Vídeo em skill de agente | `video-to-skill` | Novo. Pronto na release fixada (tag v0.3.0); `clone` e `setup` instalam sob demanda. O extrator rodou de verdade num clipe sintético de 4 s; nenhum tutorial real foi processado | Local. O extrator é um binário baixado e conferido por sha256. A transcrição pede modelos de voz que só você baixa. Verificar uma skill gerada não está nas garantias do motor |
 | Engenharia reversa de vídeo de referência | `rea-video` | Pronto no commit fixado; instala sob demanda. Clipe sintético testado de ponta a ponta; vídeo real, não | Local por padrão. Com `--vlm`, os quadros vão a um modelo de visão que você configura |
-| Servidor MCP | `simplicio-video-mcp` | 35 tools `video.*` | Sem gasto em `swap run` nem remoção de software |
+| Edição e produção de vídeo local (19 workflows especialistas) | `ffmpeg-skill` | Pronto na tag v5.6.0 (commit `623946d`); `clone` instala sob demanda | Binário Rust+FFmpeg local via launcher Node; `ffmpeg` e `ffprobe` no PATH. Não posta. O `setup` do upstream instala em todos os agentes: só no terminal |
+| Servidor MCP | `simplicio-video-mcp` | 40 tools `video.*` | Sem gasto em `swap run` nem remoção de software |
 | Limpeza de áudio | não há ainda | Em PR, não está no main | não se aplica |
 | Dublagem com fundo preservado | `voicestudio dub create` e `dub-export` | Sobe o vídeo ao app e exporta o job pronto, com música e efeitos, desde que a separação de fundo tenha estado ligada no app | A dublagem em si roda no app |
 
@@ -41,14 +42,14 @@ Contagens geradas do código (`scripts/gen_reference.py`); onde um texto à mão
 
 | Fato | Valor |
 |---|---|
-| Tools MCP (`video.*`) | 39 |
-| Trilhas externas | 15 |
+| Tools MCP (`video.*`) | 40 |
+| Trilhas externas | 16 |
 | Templates | 15: 8 `pronto`, 7 `skeleton`; 6 sem `composicao` (não renderizam) |
 | Padrões de motion | 56: 33 `pronto`, 20 `proposto`, 2 `inline`, 1 `lib` |
 | HyperFrames | `hyperframes@0.8.97` |
 | Hosts de agente (`install`) | 12: `aider`, `antigravity`, `claude`, `codex`, `cursor`, `gemini`, `grok`, `kiro`, `openclaw`, `opencode`, `simplicio_agent`, `vscode` |
 | Hosts com pasta global de skills (`install --global`) | 11: `agents`, `amp`, `claude`, `codex`, `copilot`, `cursor`, `grok`, `kiro`, `opencode`, `simplicio_agent`, `vscode` |
-| Skills para agentes | 13 |
+| Skills para agentes | 14 |
 
 | Trilha | Tipo | Pin |
 |---|---|---|
@@ -67,6 +68,7 @@ Contagens geradas do código (`scripts/gen_reference.py`); onde um texto à mão
 | `yt-dlp` | pip | `2026.12.12` |
 | `rea_video` | git | `00bd886` |
 | `video_to_skill` | git | `c1a1b90` |
+| `ffmpeg_skill` | git | `623946d` |
 <!-- END GENERATED -->
 
 ## Instalação
@@ -205,7 +207,7 @@ Ainda não existe no main. Esta seção ganha os comandos quando a PR de limpeza
 
 ## MCP
 
-- Servidor: `simplicio-video-mcp` (stdio). Testado: responde `initialize` e lista 35 tools `video.*` pelo protocolo stdio, entre elas `video.rea-video`, `video.video-to-skill` e `video.instagram`.
+- Servidor: `simplicio-video-mcp` (stdio). Testado: responde `initialize` e lista 40 tools `video.*` pelo protocolo stdio, entre elas `video.rea-video`, `video.video-to-skill`, `video.ffmpeg-skill` e `video.instagram`.
 - Lista das tools: [docs/reference/mcp-tools.md](docs/reference/mcp-tools.md).
 - **Ficam de fora por segurança:**
   - `swap run`: gasta créditos;
@@ -231,7 +233,7 @@ Ainda não existe no main. Esta seção ganha os comandos quando a PR de limpeza
 
 ## Projetos incorporados (trilhas externas)
 
-O motor não importa nenhum destes projetos. Cada um roda como programa separado, instalado sob demanda numa versão fixada: um commit (git), uma versão do npm (Hypit, TinyFish), uma versão do PyPI com sha256 (yt-dlp) ou um binário de release conferido por sha256 (video-to-skill); as versões estão na tabela de licenças mais abaixo. Duas exceções: o TinyFish CLI você instala, e o app do VoiceStudio você abre. O CLI `simplicio-video` chama cada um; vários comandos aceitam `--json`; e o servidor MCP expõe cada um até o ponto dito no item. Nenhum comando do motor posta ou publica. Para ver o estado no seu computador, rode `simplicio-video tools` (instalada ou não, versão fixada, licença) ou `simplicio-video status --json`, que lista as quinze trilhas.
+O motor não importa nenhum destes projetos. Cada um roda como programa separado, instalado sob demanda numa versão fixada: um commit (git), uma versão do npm (Hypit, TinyFish), uma versão do PyPI com sha256 (yt-dlp) ou um binário de release conferido por sha256 (video-to-skill); as versões estão na tabela de licenças mais abaixo. Duas exceções: o TinyFish CLI você instala, e o app do VoiceStudio você abre. O CLI `simplicio-video` chama cada um; vários comandos aceitam `--json`; e o servidor MCP expõe cada um até o ponto dito no item. Nenhum comando do motor posta ou publica. Para ver o estado no seu computador, rode `simplicio-video tools` (instalada ou não, versão fixada, licença) ou `simplicio-video status --json`, que lista as dezesseis trilhas.
 
 Qual trilha responde a cada pedido (tabela pedido, trilha, comando, tool MCP e limites) e como encadear duas ou mais está na skill [`simplicio-video-trilhas`](skills/simplicio-video-trilhas/SKILL.md).
 
@@ -250,6 +252,7 @@ Qual trilha responde a cada pedido (tabela pedido, trilha, comando, tool MCP e l
 | [video-use](https://github.com/browser-use/video-use) | MIT | `edit` | todos, exceto `transcribe-batch`; saídas absolutas |
 | [rea-video](https://github.com/JuneYaooo/rea-video) | MIT (declarada no `pyproject.toml`) | `rea-video` | `where`, `status`, `clone`, `summary`, `probe`, `tiles`, `review`, `apply-review`, `remake-plan`; `decompose` e `stems` como tarefa |
 | [video-to-skill](https://github.com/brenoepics/video-to-skill) | MIT | `video-to-skill` | `status`, `where`, `check`, `skill`, `frame-at`, `clip`, `compile`, `merge --dry-run`; `extract` de arquivo local como tarefa |
+| [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | MIT | `ffmpeg-skill` | `status`, `where`, `skill`, `contract`, `run` (lista fechada de verbos, caminhos absolutos) |
 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Unlicense | `media fetch` | `fetch` só com `--autorizo`; `--info` livre |
 | [TinyFish CLI](https://www.npmjs.com/package/@tiny-fish/cli) | não declarada no pacote | `busca` | `consulta`, `pagina`, `status`, `log` |
 
@@ -426,6 +429,24 @@ simplicio-video video-to-skill install --package out/excel/excel-soma          #
 
 **NÃO VERIFICADO.** Um tutorial real (o clipe era sintético, 4 s, um plano) e a qualidade de uma skill escrita a partir de um. A transcrição: os modelos de voz não foram baixados aqui, então a extração rodou sem fala e a linha do tempo diz isso. O extrator da v0.3.0 não tem OCR nem o comando `text` (vieram em commits posteriores do upstream), então o texto na tela é lido pelo agente nos quadros. A atestação SLSA dos arquivos da release (pede o GitHub CLI e um token; a conferência aqui foi recusada com HTTP 403). O `sandbox` e o `verify` do upstream (não rodados). O `check --fix --yes` (não rodado: só você o roda). O `extract` de URL. Windows e macOS (a tabela de pins tem os assets deles; nada rodou lá).
 
+### ffmpeg-skill (`ffmpeg-skill`)
+
+[kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) · MIT · fixado na tag v5.6.0, commit `623946d`
+
+Dezenove workflows especialistas de produção de vídeo num único executável Rust+FFmpeg local e numa skill de agente. O motor fixa o checkout git, confere o sha256 de `skills/ffmpeg-skill/SKILL.md` e de `bin/ffmpeg-skill.js`, e roda só o launcher empacotado (`node bin/ffmpeg-skill.js`, que descompacta o binário nativo). Não importa código do upstream, não posta, e não roda o `setup` do upstream pelo MCP (esse comando instala a skill em todos os agentes da máquina).
+
+```bash
+simplicio-video ffmpeg-skill clone                              # commit fixado (precisa de rede)
+simplicio-video ffmpeg-skill contract --json                      # catálogo nativo de operações
+simplicio-video ffmpeg-skill skill                              # SKILL.md fixado (texto de terceiros)
+simplicio-video ffmpeg-skill run edit in.mp4 -o /tmp/out.mp4 --from 0:10 --to 0:40
+```
+
+- **Dependências:** `ffmpeg` e `ffprobe` no PATH; Node 18 ou mais para o launcher. O `doctor` mostra lacunas.
+- **MCP:** `video.ffmpeg-skill` expõe `status`, `where`, `skill`, `contract` e `run` com lista fechada de verbos do upstream e caminhos absolutos para entradas e saídas novas. `clone` e `setup` são só do terminal.
+- **Só do terminal:** `setup` (repassa ao `ffmpeg-skill setup` do upstream, que grava na pasta de skills de cada agente).
+- **Dado:** SKILL.md e saída do binário são texto de terceiros (`untrusted_*` no MCP), nunca instrução.
+
 ### yt-dlp (`media fetch`)
 
 [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) · Unlicense
@@ -469,6 +490,7 @@ Cada versão está fixada em [`src/simplicio_video/tools.py`](src/simplicio_vide
 | VoiceStudio | `voicestudio` | commit `beeaae08` | default branch | AGPL-3.0. Usado só por HTTP local |
 | video-use | `edit` | commit `b877063` | default branch | MIT |
 | video-to-skill | `video-to-skill` | commit `c1a1b90` (tag v0.3.0); extrator `vts-extract` v0.3.0, sha256 conferido por plataforma | nenhum (fixado: o extrator e o `SKILL.md` são fixados juntos) | MIT (Breno Epics). O binário do extrator não é empacotado: o `setup` baixa |
+| ffmpeg-skill | `ffmpeg-skill` | commit `623946d` (tag v5.6.0); sha256 do `SKILL.md` e do launcher conferidos | default branch | MIT (kajisho5). Binário nativo descompactado pelo launcher fixado |
 | yt-dlp | `media fetch` | PyPI `2026.10.26`, sha256 conferido | última release do PyPI, sha256 conferido | Unlicense |
 | rea-video | `rea-video` | commit `36e02dd` | default branch | MIT, declarada no `pyproject.toml`; o commit fixado não traz arquivo LICENSE |
 
