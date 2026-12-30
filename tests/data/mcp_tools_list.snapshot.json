@@ -12,6 +12,7 @@
     "video.opencut",
     "video.formats",
     "video.drama",
+    "video.novelinha",
     "video.swap",
     "video.jobs",
     "video.social",
@@ -872,6 +873,43 @@
       }
     },
     {
+      "name": "video.novelinha",
+      "description": "Multi-episode short drama series (visual continuity): `prompt` builds a generation prompt with verbatim character descriptions and lookbook; `audit` runs pre-assembly checks (durations, still/vision score, forbidden effects, false-promise language); `to-drama` exports a drama script. `init` scaffolds episodes on disk and is terminal-only. Deterministic; no LLM.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "acao": {
+            "default": "audit",
+            "type": "string"
+          },
+          "ep_dir": {
+            "default": "",
+            "type": "string"
+          },
+          "corte_id": {
+            "default": "",
+            "type": "string"
+          },
+          "corte_min": {
+            "default": 4,
+            "type": "number"
+          },
+          "corte_max": {
+            "default": 9,
+            "type": "number"
+          },
+          "ep_min": {
+            "default": 75,
+            "type": "number"
+          },
+          "ep_max": {
+            "default": 90,
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
       "name": "video.opencut",
       "description": "OpenCut editor for manual finishing, pinned to opencut-classic (https://github.com/OpenCut-app/opencut-classic, archived upstream): clone (default folder), status (checkout, pin, bun, node_modules, .env.local, port; never prints values) and where. dev (a server that never ends) and a folder for clone are terminal-only. MCP subcommands (cmd): clone, status, where.",
       "inputSchema": {
@@ -1085,7 +1123,8 @@
               {
                 "enum": [
                   "congelado",
-                  "final"
+                  "final",
+                  "run"
                 ],
                 "type": "string"
               },
@@ -1704,6 +1743,32 @@
             "default": null
           },
           "question": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "relatorio": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "formato": {
+            "default": "movie-ad",
+            "type": "string"
+          },
+          "blueprint": {
             "anyOf": [
               {
                 "type": "string"
