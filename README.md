@@ -24,6 +24,12 @@ Who it is for: people who make ads and short videos with voice, subtitles, and c
 | Social planning | `social` | Ready | Never posts. Publishing belongs to another layer |
 | Openverse library | `openverse` | Ready | Review per request. The license comes from the source |
 | Web research | `busca` | Ready | Needs TinyFish and a key. Daily call cap |
+| Meta drama ads (9-part spec) | `drama` | Ready (spec from @CEO_Vlad) | Deterministic library; no LLM. MCP `video.drama` |
+| Multi-episode drama series | `novelinha` | Ready | Scaffold, verbatim prompt builder, pre-assembly audit, export to `drama`. MCP `video.novelinha` (read-only; `init` is terminal-only) |
+| Marketing teardown | `teardown` | Ready | Firecrawl Alexandria layers; `drama from-teardown` / `formats from-teardown`. MCP `video.teardown` (plan/status; run spends credits in terminal) |
+| Lazy Engine (ad ideas / scoreboard) | `lazy-engine` | Ready | Bundled skill; deterministic `sorteio` and `placar`. Terminal only |
+| MP4 quality gate | `qc` | Ready | `congelado` and `final` checks (freeze, OCR price, loudness). MCP `video.qc` |
+| Documented CLI recipes | `recipe` | Ready | `shorts-social` and `creator-idioma` step lists; does not execute |
 | External tracks | `montage`, `opencut`, `clone`, `toonflow`, `moneyprinter`, `matchcut`, `instagram`, `social-research`, `last30days`, `edit`, `rea-video`, `video-to-skill`, `ffmpeg-skill` | Installed on demand, pinned version | Licenses differ; see the tracks table |
 | Instagram agent skills and scripts | `instagram` | Ready on the pinned commit; installs on demand. The six scripts ran for real; no agent was run with the skills | Local, no key, no LLM. The heuristics are in English and score Portuguese badly. It never posts |
 | Social media research agent skills | `social-research` | Ready on the pinned commit; installs on demand. The skills were not run with an agent here | The skills call ScrapeCreators (paid, your key) from the agent; the engine only downloads, lists and reads them. It never posts |
@@ -41,7 +47,7 @@ Counts generated from the code (`scripts/gen_reference.py`); where hand-written 
 
 | Fact | Value |
 |---|---|
-| MCP tools (`video.*`) | 40 |
+| MCP tools (`video.*`) | 41 |
 | External tracks | 16 |
 | Templates | 15: 8 `pronto`, 7 `skeleton`; 6 without `composicao` (do not render) |
 | Motion patterns | 56: 33 `pronto`, 20 `proposto`, 2 `inline`, 1 `lib` |
@@ -85,7 +91,7 @@ Tested in a clean venv on macOS:
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e ".[mcp]"                    # the mcp extra is only needed for the MCP server
-simplicio-video --version                  # simplicio-video 0.5.0
+simplicio-video --version                  # simplicio-video 0.9.0
 simplicio-video setup --yes --lang pt-BR   # creates the workspace; does not log in
 simplicio-video doctor                     # shows what is missing; reports "fail" when ffmpeg does not respond
 ```
@@ -151,7 +157,7 @@ Not on main yet. This section gets the commands when the audio cleanup PR is mer
 
 ## MCP
 
-- Server: `simplicio-video-mcp` (stdio). Tested: it answers `initialize` and lists 40 `video.*` tools over the stdio protocol, including `video.rea-video`, `video.video-to-skill`, `video.ffmpeg-skill` and `video.instagram`.
+- Server: `simplicio-video-mcp` (stdio). Tested: it answers `initialize` and lists every `video.*` tool in [docs/reference/mcp-tools.md](docs/reference/mcp-tools.md) (count in the generated facts table below), including `video.rea-video`, `video.video-to-skill`, `video.ffmpeg-skill`, `video.novelinha` and `video.instagram`.
 - Tool list: [docs/reference/mcp-tools.md](docs/reference/mcp-tools.md).
 - **Excluded on purpose, for safety:**
   - `swap run`: spends credits;

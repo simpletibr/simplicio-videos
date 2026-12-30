@@ -12,6 +12,7 @@
     "video.opencut",
     "video.formats",
     "video.drama",
+    "video.novelinha",
     "video.swap",
     "video.jobs",
     "video.social",
@@ -913,6 +914,43 @@
               }
             ],
             "default": null
+          }
+        }
+      }
+    },
+    {
+      "name": "video.novelinha",
+      "description": "Multi-episode short drama series (visual continuity): `prompt` builds a generation prompt with verbatim character descriptions and lookbook; `audit` runs pre-assembly checks (durations, still/vision score, forbidden effects, false-promise language); `to-drama` exports a drama script. `init` scaffolds episodes on disk and is terminal-only. Deterministic; no LLM.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "acao": {
+            "default": "audit",
+            "type": "string"
+          },
+          "ep_dir": {
+            "default": "",
+            "type": "string"
+          },
+          "corte_id": {
+            "default": "",
+            "type": "string"
+          },
+          "corte_min": {
+            "default": 4,
+            "type": "number"
+          },
+          "corte_max": {
+            "default": 9,
+            "type": "number"
+          },
+          "ep_min": {
+            "default": 75,
+            "type": "number"
+          },
+          "ep_max": {
+            "default": 90,
+            "type": "number"
           }
         }
       }

@@ -109,7 +109,7 @@ Contagens geradas do código (`scripts/gen_reference.py`); onde um texto à mão
 
 | Fato | Valor |
 |---|---|
-| Tools MCP (`video.*`) | 40 |
+| Tools MCP (`video.*`) | 41 |
 | Trilhas externas | 16 |
 | Templates | 15: 8 `pronto`, 7 `skeleton`; 6 sem `composicao` (não renderizam) |
 | Padrões de motion | 56: 33 `pronto`, 20 `proposto`, 2 `inline`, 1 `lib` |
@@ -196,6 +196,7 @@ Complementa a linha `src/simplicio_video/` da tabela acima (essa é à mão). Ge
 - `mediaio.py`: One way to find ffmpeg/ffprobe and one ffprobe call for the duration and the metadata of a media file.
 - `moneyprinter.py`: MoneyPrinterTurbo track: topic-to-short-video generator (LLM script, synthesized voice, stock footage) (https://github.com/harry0703/MoneyPrinterTurbo, MIT).
 - `montage.py`: Montage track: Agentic video production platform using OpenMontage (https://github.com/calesthio/OpenMontage).
+- `novelinha.py`: Multi-episode short drama series: scaffold, verbatim prompts, pre-assembly audit, drama export.
 - `opencut.py`: OpenCut track: open-source video editor for manual finishing (MIT).
 - `openverse.py`: Openverse: a local library of images and audio, searched on the public API and reviewed per request.
 - `openverse_contract.py`: Openverse assets in a contract: the offline gate behind `validate`, `render` and `openverse library verify`.
