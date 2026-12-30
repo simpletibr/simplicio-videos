@@ -1,0 +1,53 @@
+{
+  "schema": "simplicio.ads-engine-value-ladder/v1",
+  "fonte": {
+    "autor": "adrianowhoscale",
+    "url": "https://x.com/adrianowhoscale/status/2137958980194316361",
+    "data": "2026-12-29"
+  },
+  "degraus": [
+    {
+      "id": "free",
+      "nome": "Grátis",
+      "exemplos": ["masterclass", "workshop ao vivo", "treinamento de vendas grátis", "lead magnet"],
+      "papel_no_meta": "Principal destino dos anúncios de topo de funil."
+    },
+    {
+      "id": "low-ticket",
+      "nome": "Low ticket",
+      "faixa_usd": "$7–$47",
+      "exemplos": ["comunidade Skool $29/mês", "mini-curso", "tripwire"],
+      "papel_no_meta": "Entrada paga acessível; anúncios podem apontar aqui em solution/product aware."
+    },
+    {
+      "id": "mid-ticket",
+      "nome": "Mid ticket",
+      "papel_no_meta": "Monetização após a entrada; raramente o primeiro clique do frio."
+    },
+    {
+      "id": "high-ticket",
+      "nome": "High ticket",
+      "papel_no_meta": "Lucro principal; vendas via call ou página de vendas para most aware."
+    },
+    {
+      "id": "done-for-you",
+      "nome": "Done for you",
+      "papel_no_meta": "Backend da escada; não é destino típico de criativo frio."
+    }
+  ],
+  "ancoragem": [
+    {
+      "id": "price-anchor",
+      "nome": "Ancoragem por preço",
+      "descricao": "O grátis parece caro quando comparado a um preço alto nomeado.",
+      "exemplo": "Everyone's gonna be selling this for $10,000 to $50,000… get it for free (Alex Hormozi)."
+    },
+    {
+      "id": "proof-anchor",
+      "nome": "Ancoragem por prova",
+      "descricao": "Credencial ou número de investimento/em resultado torna a oferta crível.",
+      "exemplo": "$40M+ spent on Meta ads (Evelyn Weiss)."
+    }
+  ],
+  "regra_ads": "Anúncios Meta apontam para free e low-ticket; receita principal nos três últimos degraus."
+}

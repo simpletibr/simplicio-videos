@@ -1,0 +1,74 @@
+{
+  "schema": "simplicio.ads-engine-pillars/v1",
+  "descricao": "Nove pilares do motor de aquisição Meta Ads (@adrianowhoscale). Spec determinística; o motor não gasta nem publica.",
+  "fonte": {
+    "autor": "adrianowhoscale",
+    "url": "https://x.com/adrianowhoscale/status/2137958980194316361",
+    "data": "2026-12-29"
+  },
+  "pilares": [
+    {
+      "id": "avatar-awareness",
+      "secao": "I",
+      "nome": "Saiba exatamente com quem está falando",
+      "resumo": "Avatar em cinco perguntas e estágio de consciência (Schwartz); tráfego frio costuma ser unaware, problem-aware ou solution-aware.",
+      "dados": ["avatar.json"]
+    },
+    {
+      "id": "offer-ladder",
+      "secao": "II",
+      "nome": "Oferta fácil de dizer sim",
+      "resumo": "Anúncios top levam a entrada grátis ou low-ticket; escada de valor e ancoragem por preço ou prova.",
+      "dados": ["value_ladder.json"]
+    },
+    {
+      "id": "funnel-fit",
+      "secao": "III",
+      "nome": "Funil certo",
+      "resumo": "Famílias evergreen vs launch; página de inscrição e pós-opt-in.",
+      "dados": ["funnels.json"]
+    },
+    {
+      "id": "research-watchlist",
+      "secao": "IV",
+      "nome": "Pesquisa antes de criar",
+      "resumo": "Ad Rank primeiro, Days Live contextualizado; watchlist de 20–30 anunciantes.",
+      "dados": ["research.json"]
+    },
+    {
+      "id": "creatives",
+      "secao": "V",
+      "nome": "Escrever os criativos",
+      "resumo": "Cinco arquétipos de gancho, formatos (rosto opcional), objeção na linha 1.",
+      "dados": ["hooks.json", "formats.json", "objections.json"]
+    },
+    {
+      "id": "testing-volume",
+      "secao": "VI",
+      "nome": "Testar muito",
+      "resumo": "Volume de referência e matriz de uma variável por vez: ângulo → gancho → formato → oferta.",
+      "dados": ["testing.json", "benchmarks.json"]
+    },
+    {
+      "id": "clone-winners",
+      "secao": "VII",
+      "nome": "Clonar os vencedores",
+      "resumo": "Um vencedor vira 20–30 variantes nos quatro eixos.",
+      "dados": ["cloning.json"]
+    },
+    {
+      "id": "post-optin",
+      "secao": "VIII",
+      "nome": "Não parar no opt-in",
+      "resumo": "Lucratividade depende de thank-you, lembretes, show-up e follow-up.",
+      "dados": ["checklists.json"]
+    },
+    {
+      "id": "competitor-patterns",
+      "secao": "IX",
+      "nome": "Análise de padrões da concorrência",
+      "resumo": "Prompt estruturado para preencher com brief e watchlist (sem LLM no motor).",
+      "dados": ["research_prompt_template.txt"]
+    }
+  ]
+}

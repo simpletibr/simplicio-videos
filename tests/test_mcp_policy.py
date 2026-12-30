@@ -34,7 +34,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from simplicio_video import (busca, catalog, drama, formats, instagram, jobs, social_research, last30days, matchcut, mcp_server, moneyprinter, openverse, paths, rea_video, scaffold,
+from simplicio_video import (ads_engine, busca, catalog, drama, formats, instagram, jobs, social_research, last30days, matchcut, mcp_server, moneyprinter, openverse, paths, rea_video, scaffold,
                              social, swap, teardown, toonflow, video_to_skill, voicestudio)
 
 LINUX = pytest.mark.skipif(sys.platform != "linux", reason="congelado no Linux (/tmp fora de /var, link simbólico, NUL e invisíveis)")
@@ -127,6 +127,7 @@ def armar(base: Path):
         for modulo, nomes in ((formats, ("formatos", "formato", "pedido")),
                               (drama, ("anatomy_parts", "part", "formats_list", "format_by_id", "blueprints_list", "blueprint",
                                        "script_template", "validate_script", "checklist", "validate_revision_notes", "plan_variants", "playbook_doc")),
+                              (ads_engine, ("read_spec", "validate_brief", "generate_matrix", "clone_plan", "research_prompt", "checklist")),
                               (swap, ("providers_report", "estimate_report")),
                               (social, ("providers_report", "make_plan", "check_plan")), (busca, ("consulta", "pagina", "status", "log")), (teardown, ("status", "plano_json")),
                               (instagram, ("skills_info", "skill_info", "where_info", "status_info", "run_tool")),
@@ -1507,6 +1508,11 @@ CASOS = [
     ('drama', {'grupo': 'formats', 'acao': 'list'}, {'ok': True, 'items': {'_chamou': 'drama.formats_list', 'args': [], 'kw': {}}}),
     ('drama', {'grupo': 'template'}, {'ok': True, 'template': {'_chamou': 'drama.script_template', 'args': [], 'kw': {}}}),
     ('drama', {'grupo': 'nope', 'acao': 'list'}, {'ok': False, 'error': 'grupo ou acao desconhecidos: nope/list'}),
+    # video.ads-engine
+    ('ads-engine', {}, {'ok': True, 'spec': {'_chamou': 'ads_engine.read_spec', 'args': ['pillars'], 'kw': {}}}),
+    ('ads-engine', {'acao': 'hooks'}, {'ok': True, 'spec': {'_chamou': 'ads_engine.read_spec', 'args': ['hooks'], 'kw': {}}}),
+    ('ads-engine', {'acao': 'checklist', 'stage': 'research'}, {'ok': True, 'stage': 'research', 'items': {'_chamou': 'ads_engine.checklist', 'args': ['research'], 'kw': {}}}),
+    ('ads-engine', {'acao': 'nope'}, {'ok': False, 'error': 'acao desconhecida: nope'}),
     # video.teardown
     ('teardown', {}, {'ok': True, 'status': {'_chamou': 'teardown.status', 'args': [], 'kw': {}}}),
     ('teardown', {'acao': 'status'}, {'ok': True, 'status': {'_chamou': 'teardown.status', 'args': [], 'kw': {}}}),

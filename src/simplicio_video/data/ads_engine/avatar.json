@@ -1,0 +1,102 @@
+{
+  "schema": "simplicio.ads-engine-avatar/v1",
+  "fonte": {
+    "autor": "adrianowhoscale",
+    "url": "https://x.com/adrianowhoscale/status/2137958980194316361",
+    "data": "2026-12-29"
+  },
+  "avatar_perguntas": [
+    {
+      "id": "quem",
+      "ordem": 1,
+      "pergunta": "Quem são?",
+      "guia": "Trabalho, situação, renda, idade — fatos da coleta, nas palavras do público."
+    },
+    {
+      "id": "querem",
+      "ordem": 2,
+      "pergunta": "O que querem?",
+      "guia": "O resultado real, nas palavras deles, não no jargão da oferta."
+    },
+    {
+      "id": "impedimentos",
+      "ordem": 3,
+      "pergunta": "O que os impede?",
+      "guia": "Tempo, dinheiro, fracassos passados, medo."
+    },
+    {
+      "id": "crencas",
+      "ordem": 4,
+      "pergunta": "O que já acreditam?",
+      "guia": "Sobre você, o nicho e cursos online em geral."
+    },
+    {
+      "id": "tentativas",
+      "ordem": 5,
+      "pergunta": "O que já tentaram?",
+      "guia": "E por que não funcionou, segundo eles."
+    }
+  ],
+  "niveis_consciencia": [
+    {
+      "id": "unaware",
+      "nome": "Unaware",
+      "descricao": "Não sabem que têm o problema.",
+      "trafego_frio": true,
+      "skill_cruzada": "awareness-level-funnels",
+      "skill_nivel": "unaware"
+    },
+    {
+      "id": "problem-aware",
+      "nome": "Problem aware",
+      "descricao": "Sentem o problema, não conhecem a solução.",
+      "trafego_frio": true,
+      "skill_cruzada": "awareness-level-funnels",
+      "skill_nivel": "problem aware"
+    },
+    {
+      "id": "solution-aware",
+      "nome": "Solution aware",
+      "descricao": "Sabem que existem soluções.",
+      "trafego_frio": true,
+      "skill_cruzada": "awareness-level-funnels",
+      "skill_nivel": "solution aware"
+    },
+    {
+      "id": "product-aware",
+      "nome": "Product aware",
+      "descricao": "Conhecem você, ainda não estão convencidos.",
+      "trafego_frio": false,
+      "skill_cruzada": "awareness-level-funnels",
+      "skill_nivel": null,
+      "nota": "Entre solution aware e most aware na skill de funis; use product-aware neste brief para criativo que nomeia a oferta sem preço."
+    },
+    {
+      "id": "most-aware",
+      "nome": "Most aware",
+      "nome_pt": "Most aware",
+      "descricao": "Prontos; precisam da oferta certa.",
+      "trafego_frio": false,
+      "skill_cruzada": "awareness-level-funnels",
+      "skill_nivel": "most aware"
+    }
+  ],
+  "exemplos_gancho": [
+    {
+      "anunciante": "Shelby Sapp",
+      "tipo": "name-who",
+      "trecho": "If you've got a phone, a quiet room, and 2 hours free at night, you are already qualified..."
+    },
+    {
+      "anunciante": "Brook Hiddink",
+      "tipo": "paint-scene",
+      "trecho": "Headlights in the driveway at 8:50. The kids are already in pyjamas."
+    },
+    {
+      "anunciante": "Evelyn Weiss",
+      "tipo": "belief",
+      "trecho": "You don't need to go viral to make sales from your content.",
+      "nivel": "solution-aware"
+    }
+  ]
+}

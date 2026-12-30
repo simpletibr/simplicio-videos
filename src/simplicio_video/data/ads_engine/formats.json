@@ -1,0 +1,42 @@
+{
+  "schema": "simplicio.ads-engine-formats/v1",
+  "fonte": {
+    "autor": "adrianowhoscale",
+    "url": "https://x.com/adrianowhoscale/status/2137958980194316361",
+    "data": "2026-12-29"
+  },
+  "regra_minima": "Teste pelo menos três formatos, incluindo pelo menos um sem rosto (face optional).",
+  "formatos": [
+    {
+      "id": "face-to-camera",
+      "nome": "Rosto na câmera",
+      "face_obrigatorio": true,
+      "descricao": "Apresentador falando direto; UGC ou founder."
+    },
+    {
+      "id": "static-image",
+      "nome": "Imagem estática",
+      "face_obrigatorio": false,
+      "descricao": "Criativo estático com copy forte; sem vídeo."
+    },
+    {
+      "id": "native-non-ad",
+      "nome": "Nativo (não parece anúncio)",
+      "face_obrigatorio": false,
+      "descricao": "Foto de mesa vazia, post de feed, screenshot — não «cara de ad»."
+    },
+    {
+      "id": "podcast-clip",
+      "nome": "Clipe de podcast",
+      "face_obrigatorio": false,
+      "descricao": "Trecho de áudio/vídeo com overlay de texto."
+    },
+    {
+      "id": "long-caption-post",
+      "nome": "Post com legenda longa",
+      "face_obrigatorio": false,
+      "descricao": "Texto longo no criativo; rosto opcional."
+    }
+  ],
+  "outros_formatos_teste": ["animation", "ugc", "screenshot", "carousel"]
+}

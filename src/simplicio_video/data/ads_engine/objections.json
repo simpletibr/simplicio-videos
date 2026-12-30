@@ -1,0 +1,31 @@
+{
+  "schema": "simplicio.ads-engine-objections/v1",
+  "fonte": {
+    "autor": "adrianowhoscale",
+    "url": "https://x.com/adrianowhoscale/status/2137958980194316361",
+    "data": "2026-12-29"
+  },
+  "regra": "Nomeie a objeção antes da pessoa, na linha 1 (ou nas primeiras palavras do gancho).",
+  "objecoes_comuns": [
+    {
+      "id": "sem-tempo",
+      "frase_avatar": "Não tenho tempo.",
+      "como_preempt": "Na primeira linha: quanto tempo realmente leva (ex.: 2 horas à noite)."
+    },
+    {
+      "id": "ja-tentei",
+      "frase_avatar": "Já tentei curso online e não funcionou.",
+      "como_preempt": "Reconheça o fracasso passado e diga o que é diferente desta vez (só com fato da coleta)."
+    },
+    {
+      "id": "nao-sou-tecnico",
+      "frase_avatar": "Não sou bom com tecnologia.",
+      "como_preempt": "Liste o mínimo necessário (telefone, sala quieta) como Shelby."
+    },
+    {
+      "id": "ceticismo-preco",
+      "frase_avatar": "Deve ser caro / golpe.",
+      "como_preempt": "Ancoragem grátis ou prova social confirmada na coleta."
+    }
+  ]
+}

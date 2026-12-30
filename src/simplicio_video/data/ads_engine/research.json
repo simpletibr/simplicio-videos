@@ -1,0 +1,46 @@
+{
+  "schema": "simplicio.ads-engine-research/v1",
+  "fonte": {
+    "autor": "adrianowhoscale",
+    "url": "https://x.com/adrianowhoscale/status/2137958980194316361",
+    "data": "2026-12-29"
+  },
+  "ordem_leitura": [
+    {
+      "ordem": 1,
+      "id": "ad_rank",
+      "nome": "Ad Rank",
+      "descricao": "O quanto o Meta está empurrando o anúncio agora."
+    },
+    {
+      "ordem": 2,
+      "id": "days_live",
+      "nome": "Days live",
+      "descricao": "Só depois de saber evergreen vs launch; em launch, ignore como prova de longevidade."
+    }
+  ],
+  "watchlist": {
+    "tamanho_min": 20,
+    "tamanho_max": 30,
+    "cadencia": "Revisar semanalmente padrões de ângulos, ganchos e formatos.",
+    "segmentos": [
+      {
+        "id": "diretos",
+        "nome": "Concorrentes diretos",
+        "criterio": "Mesmo avatar e mesma oferta."
+      },
+      {
+        "id": "adjacentes",
+        "nome": "Nichos adjacentes",
+        "criterio": "Mesmo avatar, oferta diferente."
+      },
+      {
+        "id": "referencia",
+        "nome": "Maiores anunciantes do espaço",
+        "criterio": "Referência de volume e formatos vencedores (info / coaching)."
+      }
+    ],
+    "campos_por_anunciante": ["nome", "pagina_meta", "nicho", "segmento", "notas"]
+  },
+  "instrucao": "Confira todas as páginas Meta que cada anunciante roda, não só um criativo isolado."
+}
