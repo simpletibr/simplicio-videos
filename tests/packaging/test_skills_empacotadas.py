@@ -32,7 +32,7 @@ from helpers import ROOT
 
 PACOTE = ROOT / "src" / "simplicio_video" / "data" / "skills"
 ESPELHO = ROOT / "skills"
-NOMES = ("awareness-level-funnels", "deep-news", "deep-product", "deep-service", "drama-ad", "lazy-engine",
+NOMES = ("awareness-level-funnels", "deep-news", "deep-product", "deep-service", "drama-ad", "lazy-engine", "meta-ads-engine",
          "simplicio-video", "simplicio-video-edit", "simplicio-video-media", "simplicio-video-muse",
          "simplicio-video-shorts", "simplicio-video-social", "simplicio-video-trilhas", "simplicio-video-voicestudio")
 
@@ -283,7 +283,7 @@ def test_o_bloco_do_gitignore_sai_de_skill_sync_skills(checkout):
     """The names come from `skill_sync.SKILLS`, not from a list in the script."""
     modulo = checkout / "src" / "simplicio_video" / "skill_sync.py"
     texto = modulo.read_text(encoding="utf-8")
-    assert '"drama-ad", "lazy-engine")' in texto
+    assert '"drama-ad", "lazy-engine", "meta-ads-engine")' in texto
     modulo.write_text(texto.replace('"lazy-engine")', '"lazy-engine", "nova-skill")'), encoding="utf-8")
     nova = checkout / "src" / "simplicio_video" / "data" / "skills" / "nova-skill"
     nova.mkdir()

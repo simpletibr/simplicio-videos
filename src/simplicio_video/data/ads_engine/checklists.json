@@ -1,0 +1,37 @@
+{
+  "schema": "simplicio.ads-engine-checklists/v1",
+  "fonte": {
+    "autor": "adrianowhoscale",
+    "url": "https://x.com/adrianowhoscale/status/2137958980194316361",
+    "data": "2026-12-29"
+  },
+  "landing-page": [
+    "Contagem regressiva quando o funil for evento ou launch com prazo real confirmado na coleta",
+    "Data e hora em dois fusos",
+    "Uma promessa principal acima da dobra",
+    "Quatro bullets do que a pessoa aprende ou ganha",
+    "Seção «Para você se…» com critérios do avatar",
+    "Seção «Não é para você se…» para filtrar leads"
+  ],
+  "research": [
+    "Classificou o funil como evergreen ou launch antes de interpretar days live",
+    "Leu Ad Rank antes de days live",
+    "Revisou todas as páginas Meta de cada anunciante da watchlist",
+    "Watchlist com 20–30 anunciantes nos três segmentos",
+    "Anotou ângulos, ganchos e formatos que se repetem na semana"
+  ],
+  "post-optin": [
+    "Thank-you page com próximo passo claro (ex.: agendar call)",
+    "Lembretes em e-mail, SMS ou WhatsApp (conforme consentimento)",
+    "Plano para taxa de comparecimento (show-up rate)",
+    "Sequência de follow-up após webinar, call ou «não»"
+  ],
+  "pre-launch": [
+    "Brief validado com `ads-engine validate`",
+    "Matriz de teste gerada (`ads-engine matrix`)",
+    "Pelo menos três formatos planejados, um sem rosto",
+    "Objeção nomeada na linha 1 do script",
+    "Ancoragem de oferta (preço ou prova) definida",
+    "Checklist pós-opt-in preenchido no brief"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "simplicio.ads-engine-testing/v1",
+  "fonte": {
+    "autor": "adrianowhoscale",
+    "url": "https://x.com/adrianowhoscale/status/2137958980194316361",
+    "data": "2026-12-29"
+  },
+  "variaveis_ordem": [
+    {
+      "id": "angle",
+      "nome": "Ângulo",
+      "leverage": "maior",
+      "descricao": "Tema emocional da peça (tempo, dinheiro, status, liberdade, identidade)."
+    },
+    {
+      "id": "hook",
+      "nome": "Gancho",
+      "leverage": "alto",
+      "descricao": "Primeira linha ou primeiros 3 segundos."
+    },
+    {
+      "id": "format",
+      "nome": "Formato",
+      "leverage": "medio",
+      "descricao": "Face, estático, animação, UGC, screenshot, etc."
+    },
+    {
+      "id": "offer",
+      "nome": "Oferta",
+      "leverage": "menor_no_topo",
+      "descricao": "Entrada grátis vs low-ticket vs CTA no vídeo."
+    }
+  ],
+  "angulos_padrao": ["time", "money", "status", "freedom", "identity"],
+  "regra": "Uma variável por vez: congele as outras no baseline vencedor da fase anterior."
+}

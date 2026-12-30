@@ -1,0 +1,48 @@
+# Acquisition Engine brief — preencha só com fatos da coleta do cliente.
+schema: simplicio.ads-engine-brief/v1
+fonte_artigo: https://x.com/adrianowhoscale/status/2137958980194316361
+
+avatar:
+  quem: ""
+  querem: ""
+  impedimentos: ""
+  crencas: ""
+  tentativas: ""
+
+awareness_level: problem-aware  # unaware | problem-aware | solution-aware | product-aware | most-aware
+
+value_ladder:
+  entrada: free  # free | low-ticket | mid-ticket | high-ticket | done-for-you
+
+offer:
+  descricao: ""
+  anchor: proof-anchor  # price-anchor | proof-anchor
+  anchor_detalhe: ""
+
+funnel:
+  tipo: evergreen  # evergreen | launch
+  destino_url: ""
+  promessa_pagina: ""
+
+watchlist:
+  diretos: []
+  adjacentes: []
+  referencia: []
+
+angles:
+  - time
+  - money
+  - freedom
+
+objection_preemption: ""
+
+formats_planned:
+  - face-to-camera
+  - static-image
+  - native-non-ad
+
+post_optin:
+  thank_you_page: true
+  reminders: true
+  show_up_rate: true
+  follow_ups: true

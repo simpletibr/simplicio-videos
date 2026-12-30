@@ -25,6 +25,7 @@ Para quem é: quem produz anúncios e vídeos curtos com voz, legenda e cortes, 
 | Biblioteca Openverse | `openverse` | Pronto | Revisão por pedido. A licença é da fonte |
 | Pesquisa na web | `busca` | Pronto | Exige TinyFish e chave. Teto diário de chamadas |
 | Drama ads Meta (9 partes) | `drama` | Pronto (spec @CEO_Vlad) | Biblioteca determinística; sem LLM. MCP `video.drama` |
+| Motor de aquisição Meta Ads | `ads-engine` | Pronto (spec @adrianowhoscale) | Nove pilares, brief, matriz de teste, plano de clone; sem LLM, sem gasto em ads. MCP `video.ads-engine` |
 | Série novelinha multi-episódio | `novelinha` | Pronto | Scaffold, prompt verbatim, auditoria pré-montagem, export para `drama`. MCP `video.novelinha` (leitura; `init` só no terminal) |
 | Marketing teardown | `teardown` | Pronto | Camadas Firecrawl Alexandria; `drama from-teardown`. MCP `video.teardown` |
 | Lazy Engine (ideias / placar) | `lazy-engine` | Pronto | Skill empacotada; `sorteio` e `placar` determinísticos. Só terminal |
@@ -48,14 +49,14 @@ Contagens geradas do código (`scripts/gen_reference.py`); onde um texto à mão
 
 | Fato | Valor |
 |---|---|
-| Tools MCP (`video.*`) | 41 |
+| Tools MCP (`video.*`) | 42 |
 | Trilhas externas | 16 |
 | Templates | 15: 8 `pronto`, 7 `skeleton`; 6 sem `composicao` (não renderizam) |
 | Padrões de motion | 56: 33 `pronto`, 20 `proposto`, 2 `inline`, 1 `lib` |
 | HyperFrames | `hyperframes@0.8.97` |
 | Hosts de agente (`install`) | 12: `aider`, `antigravity`, `claude`, `codex`, `cursor`, `gemini`, `grok`, `kiro`, `openclaw`, `opencode`, `simplicio_agent`, `vscode` |
 | Hosts com pasta global de skills (`install --global`) | 11: `agents`, `amp`, `claude`, `codex`, `copilot`, `cursor`, `grok`, `kiro`, `opencode`, `simplicio_agent`, `vscode` |
-| Skills para agentes | 14 |
+| Skills para agentes | 15 |
 
 | Trilha | Tipo | Pin |
 |---|---|---|

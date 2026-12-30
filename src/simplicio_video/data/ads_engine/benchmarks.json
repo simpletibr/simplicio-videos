@@ -1,0 +1,20 @@
+{
+  "schema": "simplicio.ads-engine-benchmarks/v1",
+  "fonte": {
+    "autor": "adrianowhoscale",
+    "url": "https://x.com/adrianowhoscale/status/2137958980194316361",
+    "data": "2026-12-29"
+  },
+  "nota": "Referência editorial da fonte; o motor não mede contas Meta nem garante reprodução de volume.",
+  "volume_30_dias_referencia": [
+    {"anunciante": "Brook Hiddink", "novos_ads": 3960, "paginas": 9},
+    {"anunciante": "Evelyn Weiss", "novos_ads": 620},
+    {"anunciante": "Alex Hormozi", "novos_ads": 529},
+    {"anunciante": "Shelby Sapp", "novos_ads": 80},
+    {"anunciante": "TJR Trades", "novos_ads": 64, "janela": "3-day launch"}
+  ],
+  "longevidade_meta_ingles": {
+    "sobrevive_90_dias": "cerca de 1 em 6 anúncios",
+    "sobrevive_1_ano": "menos de 2 em 100"
+  }
+}

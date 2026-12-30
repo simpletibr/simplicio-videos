@@ -1,0 +1,35 @@
+{
+  "schema": "simplicio.ads-engine-funnels/v1",
+  "fonte": {
+    "autor": "adrianowhoscale",
+    "url": "https://x.com/adrianowhoscale/status/2137958980194316361",
+    "data": "2026-12-29"
+  },
+  "familias": [
+    {
+      "id": "evergreen",
+      "nome": "Evergreen",
+      "descricao": "Não fecha: lead magnet, quiz, vídeo de vendas, book a call, webinar semanal/noturno.",
+      "days_live": "Quanto mais dias no ar, mais prova de que converte.",
+      "metricas_pesquisa": ["ad_rank", "days_live"]
+    },
+    {
+      "id": "launch",
+      "nome": "Launch",
+      "descricao": "Abre, esquenta e fecha: challenge, workshop único, evento pontual.",
+      "days_live": "Days live quase não importa; importa Ad Rank e intensidade do push.",
+      "metricas_pesquisa": ["ad_rank"]
+    }
+  ],
+  "pagina_inscricao": {
+    "nome": "Página de inscrição que converte",
+    "elementos": [
+      "Contagem regressiva (quando aplicável ao evento)",
+      "Data e hora em dois fusos",
+      "Uma promessa clara",
+      "Quatro pontos do que a pessoa vai aprender",
+      "Bloco «This is for you if…»",
+      "Bloco «This is not for…»"
+    ]
+  }
+}

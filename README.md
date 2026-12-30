@@ -25,6 +25,7 @@ Who it is for: people who make ads and short videos with voice, subtitles, and c
 | Openverse library | `openverse` | Ready | Review per request. The license comes from the source |
 | Web research | `busca` | Ready | Needs TinyFish and a key. Daily call cap |
 | Meta drama ads (9-part spec) | `drama` | Ready (spec from @CEO_Vlad) | Deterministic library; no LLM. MCP `video.drama` |
+| Meta Ads acquisition engine | `ads-engine` | Ready (spec from @adrianowhoscale) | Nine pillars, brief, test matrix, winner clone plan; no LLM, no ad spend. MCP `video.ads-engine` |
 | Multi-episode drama series | `novelinha` | Ready | Scaffold, verbatim prompt builder, pre-assembly audit, export to `drama`. MCP `video.novelinha` (read-only; `init` is terminal-only) |
 | Marketing teardown | `teardown` | Ready | Firecrawl Alexandria layers; `drama from-teardown` / `formats from-teardown`. MCP `video.teardown` (plan/status; run spends credits in terminal) |
 | Lazy Engine (ad ideas / scoreboard) | `lazy-engine` | Ready | Bundled skill; deterministic `sorteio` and `placar`. Terminal only |
@@ -47,14 +48,14 @@ Counts generated from the code (`scripts/gen_reference.py`); where hand-written 
 
 | Fact | Value |
 |---|---|
-| MCP tools (`video.*`) | 41 |
+| MCP tools (`video.*`) | 42 |
 | External tracks | 16 |
 | Templates | 15: 8 `pronto`, 7 `skeleton`; 6 without `composicao` (do not render) |
 | Motion patterns | 56: 33 `pronto`, 20 `proposto`, 2 `inline`, 1 `lib` |
 | HyperFrames | `hyperframes@0.8.97` |
 | Agent hosts (`install`) | 12: `aider`, `antigravity`, `claude`, `codex`, `cursor`, `gemini`, `grok`, `kiro`, `openclaw`, `opencode`, `simplicio_agent`, `vscode` |
 | Hosts with a global skills folder (`install --global`) | 11: `agents`, `amp`, `claude`, `codex`, `copilot`, `cursor`, `grok`, `kiro`, `opencode`, `simplicio_agent`, `vscode` |
-| Skills for agents | 14 |
+| Skills for agents | 15 |
 
 | Track | Kind | Pin |
 |---|---|---|

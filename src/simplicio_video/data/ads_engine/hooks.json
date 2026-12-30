@@ -1,0 +1,45 @@
+{
+  "schema": "simplicio.ads-engine-hooks/v1",
+  "fonte": {
+    "autor": "adrianowhoscale",
+    "url": "https://x.com/adrianowhoscale/status/2137958980194316361",
+    "data": "2026-12-29"
+  },
+  "arquetipos": [
+    {
+      "id": "name-who",
+      "nome": "Nomear para quem é",
+      "descricao": "Qualifica na primeira linha com situação concreta.",
+      "exemplo": "If you've got a phone, a quiet room, and 2 hours free at night, you are already qualified… (Shelby Sapp)",
+      "template": "Se você tem {recurso_1}, {recurso_2} e {tempo}, já está qualificado(a) para {resultado}."
+    },
+    {
+      "id": "paint-scene",
+      "nome": "Pintar uma cena",
+      "descricao": "Momento sensorial que o avatar reconhece.",
+      "exemplo": "Headlights in the driveway at 8:50. The kids are already in pyjamas. (Brook Hiddink)",
+      "template": "{detalhe_sensorial_1}. {detalhe_sensorial_2}."
+    },
+    {
+      "id": "name-what-changed",
+      "nome": "Nomear o que mudou",
+      "descricao": "Mudança de jogo no mercado ou no método.",
+      "exemplo": "Marketing in 2027 is a different game than marketing in 2025. (Evelyn Weiss)",
+      "template": "{tema} em {ano_novo} não é o mesmo que em {ano_antigo}."
+    },
+    {
+      "id": "give-order",
+      "nome": "Dar uma ordem",
+      "descricao": "Pausa o scroll com comando direto.",
+      "exemplo": "Hold on for a minute before you keep scrolling. (TJR Trades)",
+      "template": "Espera um minuto antes de continuar rolando."
+    },
+    {
+      "id": "lead-with-value",
+      "nome": "Liderar com valor",
+      "descricao": "Oferta ou preço de referência no gancho.",
+      "exemplo": "Everyone's gonna be selling this for $10,000 to $50,000… (Alex Hormozi)",
+      "template": "Isso vai ser vendido por {preco_alto}… e você pode ter {entrada}."
+    }
+  ]
+}

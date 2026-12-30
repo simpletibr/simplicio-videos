@@ -20,6 +20,8 @@ import shlex
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
+import yaml
+
 from . import childio, hostos, mcp_policy, media, montage, rea_video, video_to_skill, voicestudio
 
 INSTRUCTIONS = ("simplicio-video: short marketing videos from a simplicio.video-contract/v1 YAML "
@@ -370,6 +372,56 @@ def video_drama(grupo: str = "anatomy", acao: str = "list", id: str | None = Non
             return {"ok": True, "documento": br.drama_bridge_document(rel, script, formato=formato, blueprint_id=qual)}
         return {"ok": False, "error": f"grupo ou acao desconhecidos: {grupo}/{acao}"}
     except drama.DramaError as e:
+        return {"ok": False, "error": str(e)}
+
+
+DESC_video_ads_engine = (
+    "Meta Ads Acquisition Engine (spec from @adrianowhoscale, 2026-12-29): pillars|hooks|formats|funnels|ladder (deterministic JSON specs), "
+    "validate (campaign brief YAML), matrix (single-variable test plan angle→hook→format→offer), clone-plan (20–30 variants on four axes "
+    "from a winner spec), research-prompt (Section IX competitor analysis prompt filled from brief), checklist "
+    "(landing-page|research|post-optin|pre-launch). init scaffolds a brief on disk and is terminal-only. Deterministic; no LLM; never spends "
+    "or publishes."
+)
+def video_ads_engine(
+    acao: str = "pillars",
+    brief_yaml: str = "",
+    winner_yaml: str = "",
+    stage: str | None = None,
+    count: int = 20,
+    advertisers: int = 5,
+) -> dict:
+    """Acquisition Engine over MCP: read specs, validate brief, matrix, clone plan, research prompt, checklists."""
+    from . import ads_engine as ae
+    try:
+        if acao in ae.PILLAR_READ_CMDS:
+            return {"ok": True, "spec": ae.read_spec(acao)}
+        if acao == "validate":
+            if not brief_yaml.strip():
+                return {"ok": False, "error": "validate precisa de brief_yaml (conteúdo YAML do brief)"}
+            doc = yaml.safe_load(brief_yaml)
+            if not isinstance(doc, dict):
+                return {"ok": False, "error": "brief_yaml deve ser um documento YAML"}
+            return {"ok": True, "result": ae.validate_brief(doc)}
+        if acao == "matrix":
+            if not brief_yaml.strip():
+                return {"ok": False, "error": "matrix precisa de brief_yaml"}
+            doc = yaml.safe_load(brief_yaml)
+            return {"ok": True, "matrix": ae.generate_matrix(doc)}
+        if acao == "clone-plan":
+            if not winner_yaml.strip():
+                return {"ok": False, "error": "clone-plan precisa de winner_yaml"}
+            winner = yaml.safe_load(winner_yaml)
+            return {"ok": True, "plan": ae.clone_plan(winner, count=count)}
+        if acao == "research-prompt":
+            if not brief_yaml.strip():
+                return {"ok": False, "error": "research-prompt precisa de brief_yaml"}
+            doc = yaml.safe_load(brief_yaml)
+            return {"ok": True, **ae.research_prompt(doc, advertisers=advertisers)}
+        if acao == "checklist":
+            st = stage or "pre-launch"
+            return {"ok": True, "stage": st, "items": ae.checklist(st)}
+        return {"ok": False, "error": f"acao desconhecida: {acao}"}
+    except ae.AdsEngineError as e:
         return {"ok": False, "error": str(e)}
 
 
@@ -1149,6 +1201,7 @@ TOOLS = [
     ("video.opencut", video_opencut, DESC_video_opencut),
     ("video.formats", video_formats, DESC_video_formats),
     ("video.drama", video_drama, DESC_video_drama),
+    ("video.ads-engine", video_ads_engine, DESC_video_ads_engine),
     ("video.novelinha", video_novelinha, DESC_video_novelinha),
     ("video.swap", video_swap, DESC_video_swap),
     ("video.jobs", video_jobs, DESC_video_jobs),

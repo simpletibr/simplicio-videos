@@ -32,6 +32,7 @@ Fluxo completo:
   opencut      editor open-source OpenCut para acabamento manual (https://github.com/OpenCut-app/OpenCut)
   formats      biblioteca de 50 formatos de anúncio (Drive) e pedido para adaptar uma copy a um formato
   drama        drama ads Meta: anatomia em 9 partes, formatos, roteiro, checklists, notas por segundo e plano de variantes (sem modelo)
+  ads-engine   Meta Ads Acquisition Engine: pilares, brief, matriz de teste, clone e checklists (@adrianowhoscale; sem modelo)
   novelinha    série multi-episódio 9:16: scaffold, prompt verbatim, auditoria pré-montagem e export drama (sem modelo)
   lazy-engine  Lazy Engine: skill de ideias/roteiro de anúncio; sorteio e placar determinísticos (sem modelo)
   swap         troca o personagem de um vídeo por um avatar de referência (gemini, fal, wavespeed, kie, alibaba); gasta só com --autorizo --yes
@@ -51,7 +52,7 @@ Fluxo completo:
   recipe       receitas documentadas: shorts-social e creator-idioma (passos do CLI em ordem; não executa)
   openverse    biblioteca de imagens e áudio do Openverse revisada por pedido: search, get, library (list, show, review, export, credits); licença das fontes, não é parecer jurídico
   busca        pesquisa e leitura de páginas na internet pelo CLI tinyfish (TinyFish), com fonte e data por resultado e teto de chamadas por dia: consulta, pagina, status, log; a consulta é enviada a um terceiro
-  mcp          servidor MCP (stdio) com as tools video.init/validate/voice/render/run/list/clone/montage/edit/opencut/formats/drama/novelinha/swap/jobs/social/openverse/voicestudio/busca/teardown/toonflow/moneyprinter/matchcut/instagram/social-research/last30days/rea-video/video-to-skill/ffmpeg-skill/shorts/media/tools/qc/finalize/stitch/realoficial/status/doctor/setup/install/update
+  mcp          servidor MCP (stdio) com as tools video.init/validate/voice/render/run/list/clone/montage/edit/opencut/formats/drama/ads-engine/novelinha/swap/jobs/social/openverse/voicestudio/busca/teardown/toonflow/moneyprinter/matchcut/instagram/social-research/last30days/rea-video/video-to-skill/ffmpeg-skill/shorts/media/tools/qc/finalize/stitch/realoficial/status/doctor/setup/install/update
   status       ferramentas (instaladas, versão, versão fixada) e, com CONTRATO, o estado do render (--json para o looping)
   install      copia as skills do simplicio-video para o host do agente (11 hosts; projeto, ou o home com --global; sem hooks); ambiente do checkout: scripts/dev_install.sh
   update       pacote pip: PyPI e reinstala as skills; checkout git: recusa (git pull e scripts/dev_install.sh); --check sai 0, 10 ou 2
@@ -102,6 +103,7 @@ comandos (na ordem do fluxo):
     voicestudio      VoiceStudio (AGPL-3.0): voz local por API/MCP em :3900
     formats          biblioteca de 50 formatos de anúncio (Drive) e pedido para adaptar uma copy
     drama            drama ads Meta: anatomia, roteiro, checklists e variantes (spec @CEO_Vlad)
+    ads-engine       Meta Ads Acquisition Engine: specs, brief, matriz e clone (@adrianowhoscale)
     novelinha        série novelinha multi-episódio: scaffold, prompt, audit, export drama
     lazy-engine      Lazy Engine: skill de ads, sorteio e placar (determinístico)
     swap             troca o personagem de um vídeo por um avatar (agnóstico de fornecedor)
@@ -143,6 +145,28 @@ ambiente:
   SIMPLICIO_FFMPEG_URL/_SHA256  o mesmo ffmpeg (.tar.xz) baixado e conferido pelos backends remotos
   SV_WORKERS / SV_BROWSER_GPU  workers de captura (auto = núcleos-2) / raster de GPU no Chrome (1 = sem determinismo)
 custo por vídeo (medido e oficial): https://github.com/simpletibr/simplicio-videos/blob/v0.11.0/docs/custos.md · credenciais: https://github.com/simpletibr/simplicio-videos/blob/v0.11.0/docs/decisoes/ADR-0003-fluxo-100-script.md
+```
+
+## simplicio-video ads-engine
+
+```text
+usage: simplicio-video ads-engine [-h] ...
+
+Motor determinístico de aquisição Meta Ads: nove pilares, avatar/consciência, escada de valor, funis, pesquisa, ganchos, formatos, matriz angle→hook→format→offer, plano de clone e checklists. Não gasta, não posta, não chama modelo.
+
+positional arguments:
+  args        pillars|hooks|formats|funnels|ladder [--json] | init <dir|file> | validate <brief> | matrix
+              <brief> | clone-plan <winner.yaml> [--count N] | research-prompt <brief> | checklist <stage>
+
+options:
+  -h, --help  show this help message and exit
+
+exemplos:
+  simplicio-video ads-engine pillars --json
+  simplicio-video ads-engine init ./campanha/ --json
+  simplicio-video ads-engine validate campanha/ads-engine-brief.yaml --json
+  simplicio-video ads-engine matrix campanha/ads-engine-brief.yaml --json
+  simplicio-video ads-engine checklist pre-launch --json
 ```
 
 ## simplicio-video busca

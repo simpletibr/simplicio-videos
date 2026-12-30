@@ -109,14 +109,14 @@ Contagens geradas do código (`scripts/gen_reference.py`); onde um texto à mão
 
 | Fato | Valor |
 |---|---|
-| Tools MCP (`video.*`) | 41 |
+| Tools MCP (`video.*`) | 42 |
 | Trilhas externas | 16 |
 | Templates | 15: 8 `pronto`, 7 `skeleton`; 6 sem `composicao` (não renderizam) |
 | Padrões de motion | 56: 33 `pronto`, 20 `proposto`, 2 `inline`, 1 `lib` |
 | HyperFrames | `hyperframes@0.8.97` |
 | Hosts de agente (`install`) | 12: `aider`, `antigravity`, `claude`, `codex`, `cursor`, `gemini`, `grok`, `kiro`, `openclaw`, `opencode`, `simplicio_agent`, `vscode` |
 | Hosts com pasta global de skills (`install --global`) | 11: `agents`, `amp`, `claude`, `codex`, `copilot`, `cursor`, `grok`, `kiro`, `opencode`, `simplicio_agent`, `vscode` |
-| Skills para agentes | 14 |
+| Skills para agentes | 15 |
 <!-- END GENERATED -->
 
 ## Mapa (todas as pastas)
@@ -133,6 +133,7 @@ Contagens geradas do código (`scripts/gen_reference.py`); onde um texto à mão
 | `skills/deep-product/` | `SKILL.md`: vídeo deep para oferecer produto digital ou físico: demonstração real, mecanismo na versão honesta, condições só da coleta e roteiro 9:16 de 20 a 45 s | [SKILL.md](skills/deep-product/SKILL.md) |
 | `skills/awareness-level-funnels/` | `SKILL.md`: 4 funis, um por nível de consciência (unaware, problem aware, solution aware, most aware), aplicados a gancho, estrutura, ritmo, visual e CTA de cada vídeo ou variação, sem mandar todo mundo para o mesmo destino (fonte: perfil adrianowhoscale no X) | [SKILL.md](skills/awareness-level-funnels/SKILL.md) |
 | `skills/drama-ad/` | `SKILL.md`: drama ads Meta — 9 partes com tempo, 4 formatos, checklists, roteiro, notas por segundo e plano de variantes (`simplicio-video drama`, MCP `video.drama`; fonte: CEO_Vlad no X, 2026-12-26) | [SKILL.md](skills/drama-ad/SKILL.md) |
+| `skills/meta-ads-engine/` | `SKILL.md`: motor de aquisição Meta Ads — 9 pilares, brief, matriz angle→hook→format→offer, clone de vencedor e checklists (`simplicio-video ads-engine`, MCP `video.ads-engine`; fonte: @adrianowhoscale no X, 2026-12-29) | [SKILL.md](skills/meta-ads-engine/SKILL.md) |
 | `skills/lazy-engine/` | `SKILL.md`: ideias e roteiro de anúncio (MUP, empréstimo, banca, placar); `simplicio-video lazy-engine sorteio|placar` e `scripts/sorteio.py` / `scripts/placar.py` na pasta da skill | [SKILL.md](skills/lazy-engine/SKILL.md) |
 | `colab/` | `render.ipynb` (render do bundle na GPU, tempos por etapa) + README | [colab/README.md](colab/README.md) |
 | `tests/` | pytest: schema, validate, voice, compile (WJR byte a byte), `--help`, determinismo de hash (render de 1 s), fixture `fixtures/mini/` | — |
@@ -156,6 +157,7 @@ As pastas `ugc/`, `prospects/`, `modules/` e `scripts/kit_gpu/` (com `docs/venda
 Complementa a linha `src/simplicio_video/` da tabela acima (essa é à mão). Gerado da primeira frase da docstring de cada módulo de `src/simplicio_video/` (ficam de fora `data/` e os arquivos que não são Python em `engine/`). Não edite aqui: rode `make regen`.
 
 - `__init__.py`: simplicio-video: deterministic contract -> HyperFrames -> MP4 CLI (Simplicio Runtime plugin).
+- `ads_engine.py`: Meta Ads Acquisition Engine: deterministic specs from @adrianowhoscale (2026-12-29).
 - `aio.py`: asyncio helpers shared by `swap` and `voice`: concurrency only where the time is spent waiting (network, polling).
 - `busca.py`: Web search and page reading for the videos, through the `tinyfish` CLI (npm `@tiny-fish/cli`), with provenance and a spend cap.
 - `busca_ajuda.py`: Help text of `simplicio-video busca`, apart from `busca.py` so the CLI can print it without importing the module that calls the `tinyfish` binary (the engine -- render, contract, compiler, pipeline -- does not depend on `busca`).

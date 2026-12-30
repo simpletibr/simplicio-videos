@@ -1408,6 +1408,10 @@
     {
       "name": "lazy-engine",
       "path": "skills/lazy-engine/SKILL.md"
+    },
+    {
+      "name": "meta-ads-engine",
+      "path": "skills/meta-ads-engine/SKILL.md"
     }
   ],
   "mcp": {
@@ -1428,6 +1432,7 @@
       "video.opencut",
       "video.formats",
       "video.drama",
+      "video.ads-engine",
       "video.novelinha",
       "video.swap",
       "video.jobs",

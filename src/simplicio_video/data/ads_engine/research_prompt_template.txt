@@ -1,0 +1,20 @@
+Here are the #1 ads of {advertiser_count} advertisers in my niche, with their transcripts and the pages they send people to.
+
+My avatar: {avatar_resumo}
+
+My offer: {oferta_resumo}
+
+For each ad, tell me:
+- Who it is really talking to
+- The real marketing angle
+- The hook (first line / first 3 seconds)
+- The format
+- The offer
+
+Find the patterns:
+- Which angles, hooks and formats keep coming back?
+- Which angles nobody in this niche is using yet for my avatar?
+
+Write 10 hooks for my offer, based on the structures that are working, in my avatar's words.
+
+Give me 3 full scripts of 45 seconds, each one testing a different angle.

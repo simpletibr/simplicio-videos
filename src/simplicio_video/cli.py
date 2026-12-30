@@ -73,6 +73,7 @@ Fluxo completo:
   opencut      editor open-source OpenCut para acabamento manual (https://github.com/OpenCut-app/OpenCut)
   formats      biblioteca de 50 formatos de anúncio (Drive) e pedido para adaptar uma copy a um formato
   drama        drama ads Meta: anatomia em 9 partes, formatos, roteiro, checklists, notas por segundo e plano de variantes (sem modelo)
+  ads-engine   Meta Ads Acquisition Engine: pilares, brief, matriz de teste, clone e checklists (@adrianowhoscale; sem modelo)
   novelinha    série multi-episódio 9:16: scaffold, prompt verbatim, auditoria pré-montagem e export drama (sem modelo)
   lazy-engine  Lazy Engine: skill de ideias/roteiro de anúncio; sorteio e placar determinísticos (sem modelo)
   swap         troca o personagem de um vídeo por um avatar de referência (gemini, fal, wavespeed, kie, alibaba); gasta só com --autorizo --yes
@@ -511,6 +512,19 @@ def build_parser(only: str | None = None) -> argparse.ArgumentParser:
     p.add_argument("args", nargs=argparse.REMAINDER,
                    help="anatomy list|show <id> | formats list|show <id> | blueprints list|show <id> | template | validate <arq> | checklist submit|launch | notes validate <arq> | plan <arq> | playbook")
 
+    p = sub.add_parser("ads-engine", formatter_class=Fmt,
+                       help="Meta Ads Acquisition Engine: specs, brief, matriz e clone (@adrianowhoscale)",
+        description="Motor determinístico de aquisição Meta Ads: nove pilares, avatar/consciência, escada de valor, funis, "
+                    "pesquisa, ganchos, formatos, matriz angle→hook→format→offer, plano de clone e checklists. Não gasta, não posta, "
+                    "não chama modelo.",
+        epilog="exemplos:\n  simplicio-video ads-engine pillars --json\n  simplicio-video ads-engine init ./campanha/ --json\n"
+               "  simplicio-video ads-engine validate campanha/ads-engine-brief.yaml --json\n"
+               "  simplicio-video ads-engine matrix campanha/ads-engine-brief.yaml --json\n"
+               "  simplicio-video ads-engine checklist pre-launch --json")
+    p.add_argument("args", nargs=argparse.REMAINDER,
+                   help="pillars|hooks|formats|funnels|ladder [--json] | init <dir|file> | validate <brief> | matrix <brief> | "
+                        "clone-plan <winner.yaml> [--count N] | research-prompt <brief> | checklist <stage>")
+
     p = sub.add_parser("novelinha", formatter_class=Fmt, help="série novelinha multi-episódio: scaffold, prompt, audit, export drama",
         description="Série curta multi-episódio (continuidade visual): init cria ep01..epNN com novelinha.json, storyboard e checklist; "
                     "prompt injeta descricao_verbatim e lookbook; audit checa duração, still, vision score, efeitos e promessas falsas; "
@@ -827,6 +841,11 @@ def _carrega_drama() -> ModuleType:
     return drama
 
 
+def _carrega_ads_engine() -> ModuleType:
+    from . import ads_engine
+    return ads_engine
+
+
 def _carrega_lazy_engine() -> ModuleType:
     from . import lazy_engine
     return lazy_engine
@@ -1014,6 +1033,7 @@ COMANDOS: dict[str, Comando] = {c.nome: c for c in (
     Comando("voicestudio", _carrega_voicestudio, "run_voicestudio", json_em=("*",)),
     Comando("formats", _carrega_formats, "run_formats", "FormatError", json_em=("*",)),
     Comando("drama", _carrega_drama, "run_drama", "DramaError", json_em=("*",)),
+    Comando("ads-engine", _carrega_ads_engine, "run_ads_engine", "AdsEngineError", json_em=("*",)),
     Comando("novelinha", _carrega_novelinha, "run_novelinha", "NovelinhaError", json_em=("*",)),
     Comando("lazy-engine", _carrega_lazy_engine, "run_lazy_engine", "LazyEngineError", json_em=("*",)),
     Comando("swap", _carrega_swap, "run_swap", json_em=("*",)),
