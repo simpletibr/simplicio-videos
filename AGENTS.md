@@ -107,7 +107,7 @@ Contagens geradas do código (`scripts/gen_reference.py`); onde um texto à mão
 
 | Fato | Valor |
 |---|---|
-| Tools MCP (`video.*`) | 39 |
+| Tools MCP (`video.*`) | 40 |
 | Trilhas externas | 15 |
 | Templates | 15: 8 `pronto`, 7 `skeleton`; 6 sem `composicao` (não renderizam) |
 | Padrões de motion | 56: 33 `pronto`, 20 `proposto`, 2 `inline`, 1 `lib` |
@@ -184,6 +184,7 @@ Complementa a linha `src/simplicio_video/` da tabela acima (essa é à mão). Ge
 - `installer.py`: Single host-aware install planner of simplicio-video: copy the bundled skills INTO the agent host.
 - `jobs.py`: `simplicio-video jobs`: long tasks in the background, in a separate process, with no daemon and no network port.
 - `last30days.py`: last30days track: one agent skill that researches a topic over the last 30 days across Reddit, X, YouTube, Hacker News and others, ranked by engagement (https://github.com/mvanhorn/last30days-skill, MIT).
+- `lazy_engine.py`: Lazy Engine: bundled agent skill for ad ideas/scripts plus deterministic sorteio and placar (no LLM, no network).
 - `lockfile.py`: An exclusive file lock with a wait, for the installer: `install`, `uninstall` and `prune` hold it in the target folder, so two of them never read the same receipt and each writes its own. fcntl on POSIX, msvcrt on Windows.
 - `matchcut.py`: match-cut track: an agent skill for product films in the match-cut relay style (https://github.com/Sac-Y/match-cut, MIT).
 - `mcp_policy.py`: The argument policy of the MCP tools in one table: what each tool runs over MCP, what only the terminal does, and the words that say so.
@@ -192,6 +193,7 @@ Complementa a linha `src/simplicio_video/` da tabela acima (essa é à mão). Ge
 - `mediaio.py`: One way to find ffmpeg/ffprobe and one ffprobe call for the duration and the metadata of a media file.
 - `moneyprinter.py`: MoneyPrinterTurbo track: topic-to-short-video generator (LLM script, synthesized voice, stock footage) (https://github.com/harry0703/MoneyPrinterTurbo, MIT).
 - `montage.py`: Montage track: Agentic video production platform using OpenMontage (https://github.com/calesthio/OpenMontage).
+- `novelinha.py`: Multi-episode short drama series: scaffold, verbatim prompts, pre-assembly audit, drama export.
 - `opencut.py`: OpenCut track: open-source video editor for manual finishing (MIT).
 - `openverse.py`: Openverse: a local library of images and audio, searched on the public API and reviewed per request.
 - `openverse_contract.py`: Openverse assets in a contract: the offline gate behind `validate`, `render` and `openverse library verify`.

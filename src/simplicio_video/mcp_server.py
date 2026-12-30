@@ -373,6 +373,50 @@ def video_drama(grupo: str = "anatomy", acao: str = "list", id: str | None = Non
         return {"ok": False, "error": str(e)}
 
 
+DESC_video_novelinha = (
+    "Multi-episode short drama series (visual continuity): `prompt` builds a generation prompt with verbatim character descriptions "
+    "and lookbook; `audit` runs pre-assembly checks (durations, still/vision score, forbidden effects, false-promise language); "
+    "`to-drama` exports a drama script. `init` scaffolds episodes on disk and is terminal-only. Deterministic; no LLM."
+)
+
+
+def video_novelinha(
+    acao: str = "audit",
+    ep_dir: str = "",
+    corte_id: str = "",
+    corte_min: float = 4,
+    corte_max: float = 9,
+    ep_min: float = 75,
+    ep_max: float = 90,
+) -> dict:
+    """Novelinha series over MCP: prompt, audit, to-drama (read-only on existing episode data)."""
+    from . import novelinha as nv
+
+    if acao == "init":
+        return {"ok": False, "error": "novelinha init só no terminal: `simplicio-video novelinha init <dir>`"}
+    if not ep_dir:
+        return {"ok": False, "error": "informe ep_dir (pasta do episódio com novelinha.json)"}
+    try:
+        path = Path(ep_dir)
+        if acao == "prompt":
+            if not corte_id:
+                return {"ok": False, "error": "prompt precisa de corte_id"}
+            return {"ok": True, **nv.build_prompt(path, corte_id)}
+        if acao == "audit":
+            doc = nv.audit_episode(path, corte_min_s=corte_min, corte_max_s=corte_max, ep_min_s=ep_min, ep_max_s=ep_max)
+            return {"ok": doc["ok"], "result": doc}
+        if acao == "to-drama":
+            from . import drama as drama_mod
+
+            script = nv.to_drama_script(path)
+            formato = nv.load_episode(path).get("formato", "cartoon-drama")
+            v = drama_mod.validate_script(script, formato=formato)
+            return {"ok": v["ok"], "script": script, "validate": v}
+        return {"ok": False, "error": f"acao desconhecida: {acao} (prompt|audit|to-drama)"}
+    except nv.NovelinhaError as e:
+        return {"ok": False, "error": str(e)}
+
+
 DESC_video_formats = "Library of 50 ad formats from the Drive swipe file: list (objetivo), show (id), prompt (id + copia) to adapt a copy to a format."
 def video_formats(acao: str = "list", id: str | None = None, copia: str = "", objetivo: str | None = None) -> dict:
     """Biblioteca de formatos: list (todos ou de um objetivo), show (um formato) e prompt (pedido de adaptação)."""
@@ -1080,6 +1124,7 @@ TOOLS = [
     ("video.opencut", video_opencut, DESC_video_opencut),
     ("video.formats", video_formats, DESC_video_formats),
     ("video.drama", video_drama, DESC_video_drama),
+    ("video.novelinha", video_novelinha, DESC_video_novelinha),
     ("video.swap", video_swap, DESC_video_swap),
     ("video.jobs", video_jobs, DESC_video_jobs),
     ("video.social", video_social, DESC_video_social),

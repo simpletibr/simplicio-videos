@@ -24,13 +24,19 @@ Para quem é: quem produz anúncios e vídeos curtos com voz, legenda e cortes, 
 | Planejamento de redes | `social` | Pronto | Não posta. A publicação fica em outra camada |
 | Biblioteca Openverse | `openverse` | Pronto | Revisão por pedido. A licença é da fonte |
 | Pesquisa na web | `busca` | Pronto | Exige TinyFish e chave. Teto diário de chamadas |
+| Drama ads Meta (9 partes) | `drama` | Pronto (spec @CEO_Vlad) | Biblioteca determinística; sem LLM. MCP `video.drama` |
+| Série novelinha multi-episódio | `novelinha` | Pronto | Scaffold, prompt verbatim, auditoria pré-montagem, export para `drama`. MCP `video.novelinha` (leitura; `init` só no terminal) |
+| Marketing teardown | `teardown` | Pronto | Camadas Firecrawl Alexandria; `drama from-teardown`. MCP `video.teardown` |
+| Lazy Engine (ideias / placar) | `lazy-engine` | Pronto | Skill empacotada; `sorteio` e `placar` determinísticos. Só terminal |
+| QA de MP4 | `qc` | Pronto | `congelado` e `final` (congelamento, OCR de preço, loudness). MCP `video.qc` |
+| Receitas documentadas | `recipe` | Pronto | `shorts-social` e `creator-idioma`; não executa os passos |
 | Trilhas externas | `montage`, `opencut`, `clone`, `toonflow`, `moneyprinter`, `matchcut`, `instagram`, `social-research`, `last30days`, `edit`, `rea-video`, `video-to-skill` | Instalação sob demanda, versão fixada | A licença varia; veja a tabela de trilhas |
 | Skills e scripts de Instagram | `instagram` | Pronto no commit fixado; instala sob demanda. Os seis scripts rodaram de verdade; nenhum agente foi rodado com as skills | Local, sem chave, sem LLM. As heurísticas são em inglês e pontuam mal o português. Não posta |
 | Skills de agente para pesquisa em redes sociais | `social-research` | Pronto no commit fixado; instala sob demanda. As skills não foram rodadas com um agente aqui | As skills chamam o ScrapeCreators (pago, sua chave) a partir do agente; o motor só baixa, lista e lê. Não posta |
 | Skill de agente para pesquisa dos últimos 30 dias | `last30days` | Pronto no commit fixado; instala sob demanda. A skill não foi rodada com um agente aqui | A skill (rodada pelo agente) pede Python 3.12+, pode ler cookies do navegador para o X e chama terceiros pagos com as suas chaves; o motor só baixa e lê o SKILL.md. Não posta |
 | Vídeo em skill de agente | `video-to-skill` | Novo. Pronto na release fixada (tag v0.3.0); `clone` e `setup` instalam sob demanda. O extrator rodou de verdade num clipe sintético de 4 s; nenhum tutorial real foi processado | Local. O extrator é um binário baixado e conferido por sha256. A transcrição pede modelos de voz que só você baixa. Verificar uma skill gerada não está nas garantias do motor |
 | Engenharia reversa de vídeo de referência | `rea-video` | Pronto no commit fixado; instala sob demanda. Clipe sintético testado de ponta a ponta; vídeo real, não | Local por padrão. Com `--vlm`, os quadros vão a um modelo de visão que você configura |
-| Servidor MCP | `simplicio-video-mcp` | 35 tools `video.*` | Sem gasto em `swap run` nem remoção de software |
+| Servidor MCP | `simplicio-video-mcp` | Ver contagem na tabela gerada abaixo | Sem gasto em `swap run` nem remoção de software |
 | Limpeza de áudio | não há ainda | Em PR, não está no main | não se aplica |
 | Dublagem com fundo preservado | `voicestudio dub create` e `dub-export` | Sobe o vídeo ao app e exporta o job pronto, com música e efeitos, desde que a separação de fundo tenha estado ligada no app | A dublagem em si roda no app |
 
@@ -41,14 +47,14 @@ Contagens geradas do código (`scripts/gen_reference.py`); onde um texto à mão
 
 | Fato | Valor |
 |---|---|
-| Tools MCP (`video.*`) | 39 |
+| Tools MCP (`video.*`) | 40 |
 | Trilhas externas | 15 |
 | Templates | 15: 8 `pronto`, 7 `skeleton`; 6 sem `composicao` (não renderizam) |
 | Padrões de motion | 56: 33 `pronto`, 20 `proposto`, 2 `inline`, 1 `lib` |
 | HyperFrames | `hyperframes@0.8.97` |
 | Hosts de agente (`install`) | 12: `aider`, `antigravity`, `claude`, `codex`, `cursor`, `gemini`, `grok`, `kiro`, `openclaw`, `opencode`, `simplicio_agent`, `vscode` |
 | Hosts com pasta global de skills (`install --global`) | 11: `agents`, `amp`, `claude`, `codex`, `copilot`, `cursor`, `grok`, `kiro`, `opencode`, `simplicio_agent`, `vscode` |
-| Skills para agentes | 13 |
+| Skills para agentes | 14 |
 
 | Trilha | Tipo | Pin |
 |---|---|---|
@@ -84,7 +90,7 @@ Testado num venv limpo no macOS:
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e ".[mcp]"                    # o extra mcp só é preciso para o servidor MCP
-simplicio-video --version                  # simplicio-video 0.5.0
+simplicio-video --version                  # simplicio-video 0.9.0
 simplicio-video setup --yes --lang pt-BR   # cria o workspace; não faz login
 simplicio-video doctor                     # mostra o que falta; marca "fail" se o ffmpeg não responder
 ```
@@ -205,7 +211,7 @@ Ainda não existe no main. Esta seção ganha os comandos quando a PR de limpeza
 
 ## MCP
 
-- Servidor: `simplicio-video-mcp` (stdio). Testado: responde `initialize` e lista 35 tools `video.*` pelo protocolo stdio, entre elas `video.rea-video`, `video.video-to-skill` e `video.instagram`.
+- Servidor: `simplicio-video-mcp` (stdio). Testado: responde `initialize` e lista todas as tools `video.*` em [docs/reference/mcp-tools.md](docs/reference/mcp-tools.md) (contagem na tabela gerada abaixo), entre elas `video.rea-video`, `video.video-to-skill`, `video.novelinha` e `video.instagram`.
 - Lista das tools: [docs/reference/mcp-tools.md](docs/reference/mcp-tools.md).
 - **Ficam de fora por segurança:**
   - `swap run`: gasta créditos;

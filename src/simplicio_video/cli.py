@@ -73,6 +73,7 @@ Fluxo completo:
   opencut      editor open-source OpenCut para acabamento manual (https://github.com/OpenCut-app/OpenCut)
   formats      biblioteca de 50 formatos de anúncio (Drive) e pedido para adaptar uma copy a um formato
   drama        drama ads Meta: anatomia em 9 partes, formatos, roteiro, checklists, notas por segundo e plano de variantes (sem modelo)
+  novelinha    série multi-episódio 9:16: scaffold, prompt verbatim, auditoria pré-montagem e export drama (sem modelo)
   lazy-engine  Lazy Engine: skill de ideias/roteiro de anúncio; sorteio e placar determinísticos (sem modelo)
   swap         troca o personagem de um vídeo por um avatar de referência (gemini, fal, wavespeed, kie, alibaba); gasta só com --autorizo --yes
   jobs         tarefas em segundo plano (swap run, voice) num processo separado: submit, status, list, cancel, result
@@ -499,6 +500,17 @@ def build_parser(only: str | None = None) -> argparse.ArgumentParser:
     p.add_argument("args", nargs=argparse.REMAINDER,
                    help="anatomy list|show <id> | formats list|show <id> | blueprints list|show <id> | template | validate <arq> | checklist submit|launch | notes validate <arq> | plan <arq> | playbook")
 
+    p = sub.add_parser("novelinha", formatter_class=Fmt, help="série novelinha multi-episódio: scaffold, prompt, audit, export drama",
+        description="Série curta multi-episódio (continuidade visual): init cria ep01..epNN com novelinha.json, storyboard e checklist; "
+                    "prompt injeta descricao_verbatim e lookbook; audit checa duração, still, vision score, efeitos e promessas falsas; "
+                    "to-drama exporta roteiro compatível com `drama validate --formato cartoon-drama`. Sem modelo, sem rede.",
+        epilog="exemplos:\n  simplicio-video novelinha init serie/ --episodios 5 --titulo \"Minha série\" --json\n"
+               "  simplicio-video novelinha prompt serie/ep01 c01 --json\n"
+               "  simplicio-video novelinha audit serie/ep01 --json\n"
+               "  simplicio-video novelinha to-drama serie/ep01 -o roteiro.txt --json")
+    p.add_argument("args", nargs=argparse.REMAINDER,
+                   help="init <dir> | prompt <ep_dir> <corte_id> | audit <ep_dir> | to-drama <ep_dir> [--output FILE]")
+
     p = sub.add_parser("lazy-engine", formatter_class=Fmt, help="Lazy Engine: skill de ads, sorteio e placar (determinístico)",
         description="Skill empacotada lazy-engine (ideias e roteiro a partir de MUP e empréstimo de anúncios). "
                     "Expõe where (caminho da skill), sorteio (fato + headline + mundo + ponte, reprodutível com --seed) e "
@@ -809,6 +821,11 @@ def _carrega_lazy_engine() -> ModuleType:
     return lazy_engine
 
 
+def _carrega_novelinha() -> ModuleType:
+    from . import novelinha
+    return novelinha
+
+
 def _carrega_instagram() -> ModuleType:
     from . import instagram
     return instagram
@@ -979,6 +996,7 @@ COMANDOS: dict[str, Comando] = {c.nome: c for c in (
     Comando("voicestudio", _carrega_voicestudio, "run_voicestudio", json_em=("*",)),
     Comando("formats", _carrega_formats, "run_formats", "FormatError", json_em=("*",)),
     Comando("drama", _carrega_drama, "run_drama", "DramaError", json_em=("*",)),
+    Comando("novelinha", _carrega_novelinha, "run_novelinha", "NovelinhaError", json_em=("*",)),
     Comando("lazy-engine", _carrega_lazy_engine, "run_lazy_engine", "LazyEngineError", json_em=("*",)),
     Comando("swap", _carrega_swap, "run_swap", json_em=("*",)),
     Comando("jobs", _carrega_jobs, "run_jobs", json_em=("*",)),

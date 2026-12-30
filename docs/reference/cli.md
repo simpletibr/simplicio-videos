@@ -32,6 +32,7 @@ Fluxo completo:
   opencut      editor open-source OpenCut para acabamento manual (https://github.com/OpenCut-app/OpenCut)
   formats      biblioteca de 50 formatos de anúncio (Drive) e pedido para adaptar uma copy a um formato
   drama        drama ads Meta: anatomia em 9 partes, formatos, roteiro, checklists, notas por segundo e plano de variantes (sem modelo)
+  novelinha    série multi-episódio 9:16: scaffold, prompt verbatim, auditoria pré-montagem e export drama (sem modelo)
   lazy-engine  Lazy Engine: skill de ideias/roteiro de anúncio; sorteio e placar determinísticos (sem modelo)
   swap         troca o personagem de um vídeo por um avatar de referência (gemini, fal, wavespeed, kie, alibaba); gasta só com --autorizo --yes
   jobs         tarefas em segundo plano (swap run, voice) num processo separado: submit, status, list, cancel, result
@@ -49,7 +50,7 @@ Fluxo completo:
   recipe       receitas documentadas: shorts-social e creator-idioma (passos do CLI em ordem; não executa)
   openverse    biblioteca de imagens e áudio do Openverse revisada por pedido: search, get, library (list, show, review, export, credits); licença das fontes, não é parecer jurídico
   busca        pesquisa e leitura de páginas na internet pelo CLI tinyfish (TinyFish), com fonte e data por resultado e teto de chamadas por dia: consulta, pagina, status, log; a consulta é enviada a um terceiro
-  mcp          servidor MCP (stdio) com as tools video.init/validate/voice/render/run/list/clone/montage/edit/opencut/formats/drama/swap/jobs/social/openverse/voicestudio/busca/teardown/toonflow/moneyprinter/matchcut/instagram/social-research/last30days/rea-video/video-to-skill/shorts/media/tools/qc/finalize/stitch/realoficial/status/doctor/setup/install/update
+  mcp          servidor MCP (stdio) com as tools video.init/validate/voice/render/run/list/clone/montage/edit/opencut/formats/drama/novelinha/swap/jobs/social/openverse/voicestudio/busca/teardown/toonflow/moneyprinter/matchcut/instagram/social-research/last30days/rea-video/video-to-skill/shorts/media/tools/qc/finalize/stitch/realoficial/status/doctor/setup/install/update
   status       ferramentas (instaladas, versão, versão fixada) e, com CONTRATO, o estado do render (--json para o looping)
   install      copia as skills do simplicio-video para o host do agente (11 hosts; projeto, ou o home com --global; sem hooks); ambiente do checkout: scripts/dev_install.sh
   update       pacote pip: PyPI e reinstala as skills; checkout git: recusa (git pull e scripts/dev_install.sh); --check sai 0, 10 ou 2
@@ -99,6 +100,7 @@ comandos (na ordem do fluxo):
     voicestudio      VoiceStudio (AGPL-3.0): voz local por API/MCP em :3900
     formats          biblioteca de 50 formatos de anúncio (Drive) e pedido para adaptar uma copy
     drama            drama ads Meta: anatomia, roteiro, checklists e variantes (spec @CEO_Vlad)
+    novelinha        série novelinha multi-episódio: scaffold, prompt, audit, export drama
     lazy-engine      Lazy Engine: skill de ads, sorteio e placar (determinístico)
     swap             troca o personagem de um vídeo por um avatar (agnóstico de fornecedor)
     jobs             tarefas em segundo plano (swap run, voice) num processo separado
@@ -681,6 +683,26 @@ exemplos:
   simplicio-video montage tools list --runtime api --json
   simplicio-video montage envelope --json
   simplicio-video montage estimate NOME --input '{}' --json
+```
+
+## simplicio-video novelinha
+
+```text
+usage: simplicio-video novelinha [-h] ...
+
+Série curta multi-episódio (continuidade visual): init cria ep01..epNN com novelinha.json, storyboard e checklist; prompt injeta descricao_verbatim e lookbook; audit checa duração, still, vision score, efeitos e promessas falsas; to-drama exporta roteiro compatível com `drama validate --formato cartoon-drama`. Sem modelo, sem rede.
+
+positional arguments:
+  args        init <dir> | prompt <ep_dir> <corte_id> | audit <ep_dir> | to-drama <ep_dir> [--output FILE]
+
+options:
+  -h, --help  show this help message and exit
+
+exemplos:
+  simplicio-video novelinha init serie/ --episodios 5 --titulo "Minha série" --json
+  simplicio-video novelinha prompt serie/ep01 c01 --json
+  simplicio-video novelinha audit serie/ep01 --json
+  simplicio-video novelinha to-drama serie/ep01 -o roteiro.txt --json
 ```
 
 ## simplicio-video opencut
