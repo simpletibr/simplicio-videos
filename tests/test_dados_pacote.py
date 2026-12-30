@@ -148,7 +148,7 @@ def test_wheel_contem_schema_templates_e_motion(wheel):
 
 SKILLS_DO_WHEEL = ("simplicio-video", "simplicio-video-social", "simplicio-video-media", "simplicio-video-voicestudio",
                    "simplicio-video-muse", "simplicio-video-shorts", "simplicio-video-edit", "simplicio-video-trilhas",
-                   "deep-news", "deep-service", "deep-product", "awareness-level-funnels", "drama-ad")
+                   "deep-news", "deep-service", "deep-product", "awareness-level-funnels", "drama-ad", "lazy-engine")
 
 
 @pytest.mark.slow

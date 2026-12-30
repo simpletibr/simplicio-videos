@@ -126,10 +126,6 @@ simplicio-video media voice-track out/dub/cues.json -o out/dub/voz.wav --duratio
 simplicio-video media replace-audio assets/video.mp4 out/dub/voz.wav -o out/dub/dublado.mp4
 ```
 
-**Receita documentada:** `simplicio-video recipe creator-idioma FONTE -o out/dub [--idioma en] [--json]` lista mask + voicestudio + voice-track na ordem (creator em outro idioma).
-
-`media mask` apaga texto na caixa antes de queimar legenda nova: `simplicio-video media mask FONTE --box x,y,w,h -o out/dub/sem-texto.mp4` e revise com `media sheet`.
-
 `media voice-track` encaixa cada clipe no seu cue e acelera um clipe até `--max-stretch` (1,25 por padrão); o que passar disso é relatado, não esticado: encurte o texto ou os tempos. `replace-audio` troca a trilha inteira e perde música e efeitos. Se o vídeo tem fundo sonoro, use o job de dublagem do app: `simplicio-video voicestudio dub create assets/video.mp4 --source-lang en --json` cria o job no app (transcrever, traduzir e gerar a voz acontecem na tela do app), e `simplicio-video voicestudio dub-export --job ID --lang pt --bed-level 1.0 -o out/dub/dublado-fundo.mp4` exporta com o fundo original. Pelo MCP, `video.voicestudio(args="tts ... --out <pasta-absoluta>/out/dub/clips/0.wav ...")`.
 
 ### Receita (e): OpenMontage, pipelines, estimativa e ferramenta

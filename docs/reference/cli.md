@@ -32,6 +32,7 @@ Fluxo completo:
   opencut      editor open-source OpenCut para acabamento manual (https://github.com/OpenCut-app/OpenCut)
   formats      biblioteca de 50 formatos de anúncio (Drive) e pedido para adaptar uma copy a um formato
   drama        drama ads Meta: anatomia em 9 partes, formatos, roteiro, checklists, notas por segundo e plano de variantes (sem modelo)
+  lazy-engine  Lazy Engine: skill de ideias/roteiro de anúncio; sorteio e placar determinísticos (sem modelo)
   swap         troca o personagem de um vídeo por um avatar de referência (gemini, fal, wavespeed, kie, alibaba); gasta só com --autorizo --yes
   jobs         tarefas em segundo plano (swap run, voice) num processo separado: submit, status, list, cancel, result
   toonflow     Toonflow (MIT): estúdio open-source de séries e vídeos com IA; serve pede --lan ou --docker, status e mcp (https://github.com/HBAI-Ltd/Toonflow-app)
@@ -98,6 +99,7 @@ comandos (na ordem do fluxo):
     voicestudio      VoiceStudio (AGPL-3.0): voz local por API/MCP em :3900
     formats          biblioteca de 50 formatos de anúncio (Drive) e pedido para adaptar uma copy
     drama            drama ads Meta: anatomia, roteiro, checklists e variantes (spec @CEO_Vlad)
+    lazy-engine      Lazy Engine: skill de ads, sorteio e placar (determinístico)
     swap             troca o personagem de um vídeo por um avatar (agnóstico de fornecedor)
     jobs             tarefas em segundo plano (swap run, voice) num processo separado
     social           redes sociais sem postar: provedores, plano de postagem e receita de chamadas MCP
@@ -517,6 +519,26 @@ exemplos:
   simplicio-video last30days skill
   simplicio-video last30days where --skills
   simplicio-video last30days status
+```
+
+## simplicio-video lazy-engine
+
+```text
+usage: simplicio-video lazy-engine [-h] ...
+
+Skill empacotada lazy-engine (ideias e roteiro a partir de MUP e empréstimo de anúncios). Expõe where (caminho da skill), sorteio (fato + headline + mundo + ponte, reprodutível com --seed) e placar (rank/update/add em base/verdades.csv). Não chama modelo nem rede.
+
+positional arguments:
+  args        where | sorteio [--seed N] | placar rank|update|add ...
+
+options:
+  -h, --help  show this help message and exit
+
+exemplos:
+  simplicio-video lazy-engine where
+  simplicio-video lazy-engine sorteio --seed 42 --json
+  simplicio-video lazy-engine placar rank --json
+  simplicio-video lazy-engine placar update V01 --gasto 120 --vendas 4
 ```
 
 ## simplicio-video list

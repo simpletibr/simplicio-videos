@@ -73,6 +73,7 @@ Fluxo completo:
   opencut      editor open-source OpenCut para acabamento manual (https://github.com/OpenCut-app/OpenCut)
   formats      biblioteca de 50 formatos de anúncio (Drive) e pedido para adaptar uma copy a um formato
   drama        drama ads Meta: anatomia em 9 partes, formatos, roteiro, checklists, notas por segundo e plano de variantes (sem modelo)
+  lazy-engine  Lazy Engine: skill de ideias/roteiro de anúncio; sorteio e placar determinísticos (sem modelo)
   swap         troca o personagem de um vídeo por um avatar de referência (gemini, fal, wavespeed, kie, alibaba); gasta só com --autorizo --yes
   jobs         tarefas em segundo plano (swap run, voice) num processo separado: submit, status, list, cancel, result
   toonflow     Toonflow (MIT): estúdio open-source de séries e vídeos com IA; serve pede --lan ou --docker, status e mcp (https://github.com/HBAI-Ltd/Toonflow-app)
@@ -498,6 +499,14 @@ def build_parser(only: str | None = None) -> argparse.ArgumentParser:
     p.add_argument("args", nargs=argparse.REMAINDER,
                    help="anatomy list|show <id> | formats list|show <id> | blueprints list|show <id> | template | validate <arq> | checklist submit|launch | notes validate <arq> | plan <arq> | playbook")
 
+    p = sub.add_parser("lazy-engine", formatter_class=Fmt, help="Lazy Engine: skill de ads, sorteio e placar (determinístico)",
+        description="Skill empacotada lazy-engine (ideias e roteiro a partir de MUP e empréstimo de anúncios). "
+                    "Expõe where (caminho da skill), sorteio (fato + headline + mundo + ponte, reprodutível com --seed) e "
+                    "placar (rank/update/add em base/verdades.csv). Não chama modelo nem rede.",
+        epilog="exemplos:\n  simplicio-video lazy-engine where\n  simplicio-video lazy-engine sorteio --seed 42 --json\n"
+               "  simplicio-video lazy-engine placar rank --json\n  simplicio-video lazy-engine placar update V01 --gasto 120 --vendas 4")
+    p.add_argument("args", nargs=argparse.REMAINDER, help="where | sorteio [--seed N] | placar rank|update|add ...")
+
     p = sub.add_parser("swap", formatter_class=Fmt, help="troca o personagem de um vídeo por um avatar (agnóstico de fornecedor)",
         **_ajuda_longa(only, "swap", _carrega_swap))
     p.add_argument("args", nargs=argparse.REMAINDER, help="providers | estimate | run | status <manifesto>")
@@ -795,6 +804,11 @@ def _carrega_drama() -> ModuleType:
     return drama
 
 
+def _carrega_lazy_engine() -> ModuleType:
+    from . import lazy_engine
+    return lazy_engine
+
+
 def _carrega_instagram() -> ModuleType:
     from . import instagram
     return instagram
@@ -965,6 +979,7 @@ COMANDOS: dict[str, Comando] = {c.nome: c for c in (
     Comando("voicestudio", _carrega_voicestudio, "run_voicestudio", json_em=("*",)),
     Comando("formats", _carrega_formats, "run_formats", "FormatError", json_em=("*",)),
     Comando("drama", _carrega_drama, "run_drama", "DramaError", json_em=("*",)),
+    Comando("lazy-engine", _carrega_lazy_engine, "run_lazy_engine", "LazyEngineError", json_em=("*",)),
     Comando("swap", _carrega_swap, "run_swap", json_em=("*",)),
     Comando("jobs", _carrega_jobs, "run_jobs", json_em=("*",)),
     Comando("social", _carrega_social, "run_social", json_em=("*",)),
