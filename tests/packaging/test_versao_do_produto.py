@@ -102,7 +102,7 @@ def test_o_changelog_tem_a_secao_0_8_0_com_data_e_o_unreleased_vazio_acima():
     negrito de cada bullet; mais os nomes que identificam a trilha video-to-skill (o commit e a tag fixados, o extrator, a 32ª tool)."""
     assert "## 0.8.0 — 2026-11-06" in _changelog()
     titulos = re.findall(r"^## (.+)$", _changelog(), re.M)
-    assert titulos[:3] == ["Unreleased", "0.8.1 — 2026-11-09", "0.8.0 — 2026-11-06"], titulos[:4]  # o corte 0.8.1 entra entre os dois
+    assert titulos[:3] == ["Unreleased", "0.11.0 — 2026-12-29", "0.10.0 — 2026-12-28"], titulos[:4]
     unreleased, da_0_8_0 = _secao("Unreleased"), _secao("0.8.0 — ")
     prs = sorted(set(re.findall(r"#\d+", da_0_8_0)))
     manchetes = sorted(set(re.findall(r"^- \*\*(.+?)\*\*", da_0_8_0, re.M)))
@@ -143,7 +143,7 @@ def test_o_changelog_tem_a_secao_0_8_1_com_data_e_o_unreleased_acima_sem_repetir
     """O corte 0.8.1 leva o ciclo untangle e a onda U22 (#250 a #257). A seção é lida de si mesma, como a da 0.8.0: nenhum número de PR
     nem manchete em negrito dela se repete no Unreleased (as notas moram na seção do corte)."""
     titulos = re.findall(r"^## (.+)$", _changelog(), re.M)
-    assert titulos[:3] == ["Unreleased", "0.8.1 — 2026-11-09", "0.8.0 — 2026-11-06"], titulos[:4]
+    assert titulos[:3] == ["Unreleased", "0.11.0 — 2026-12-29", "0.10.0 — 2026-12-28"], titulos[:4]
     unreleased, da_0_8_1 = _secao("Unreleased"), _secao("0.8.1 — ")
     prs = sorted(set(re.findall(r"#\d+", da_0_8_1)))
     manchetes = sorted(set(re.findall(r"^- \*\*(.+?)\*\*", da_0_8_1, re.M)))

@@ -4,18 +4,25 @@ O que mudou em cada issue. `simplicio-video update --check` mostra o diff deste 
 
 ## Unreleased
 
-### Lazy Engine (skill + CLI determinístico)
+## 0.11.0 — 2026-12-29
+
+Consolida na `main` os PRs **#270** (lazy-engine), **#271** (novelinha e sincronia de README/referência) e **#272** (trilha externa ffmpeg-skill v5.6.0). Sobe o pacote para **0.11.0**. PyPI e tag `v0.11.0` ficam com o Wesley.
+
+### Lazy Engine (#270)
 - Skill **`lazy-engine`** empacotada em `data/skills/lazy-engine/` (referências, apoio, bases de exemplo, `base/verdades.csv` vazio, `base/pares/`), instalável com `simplicio-video install`.
-- **`simplicio-video lazy-engine`**: `where`, `sorteio` (seed reprodutível) e `placar` (`rank` / `update` / `add` em `base/verdades.csv`); scripts espelhados em `scripts/sorteio.py` e `scripts/placar.py` na pasta da skill.
+- **`simplicio-video lazy-engine`**: `where`, `sorteio` (seed reprodutível) e `placar` (`rank` / `update` / `add` em `base/verdades.csv`); scripts espelhados em `scripts/sorteio.py` e `scripts/placar.py` na pasta da skill. Só terminal; sem MCP.
 
-### Preparação 0.10.0 (seis frentes)
+### Novelinha (#271)
+- **`simplicio-video novelinha`**: scaffold multi-episódio (`init` só no terminal), `prompt` verbatim, `audit` pré-montagem e `export` para `drama`; JSON determinístico, sem LLM nem rede. MCP **`video.novelinha`** (lista fechada de leitura; `init` só no terminal).
+- README (EN/PT), `docs/reference/*`, `plugin.json` e blocos `fatos` gerados alinhados ao mapa de capacidades (inclui drama, novelinha, lazy-engine, qc, recipe, teardown).
 
-- **Teardown → drama / formats / contract**: `teardown script` e `teardown contract` leem `teardown.json` offline e geram roteiro drama 9:16 (`drama from-teardown`, `formats from-teardown`) e esqueleto de `contract.yaml` com hints; MCP `video.teardown` (`script`, `hints`), `video.drama` (`from-teardown`) e `video.formats` (`from-teardown`). Módulo `teardown_bridge.py`.
-- **Social.plan v2**: `social plan` aceita UTM (`--utm-*`), variações A/B (`--variacao`), cronograma (`--slot`) e grava `checklist_pre_postagem` (schema `simplicio.social-plan/v2` quando há campos extras). `social metrics` (read-only) lê plano/artefato local e devolve sinais para retroalimentar teardown; MCP `video.social` `metrics`.
-- **Receita shorts + legenda + social**: `simplicio-video recipe shorts-social` e `recipe creator-idioma` (`video_recipes.py`); skill de trilhas atualizada.
-- **QC unificado**: `simplicio-video qc run` (`simplicio.qc-run/v1`) agrupa congelado, QA final e opcional `cues.json`; MCP `video.qc` `run`.
-- **U22j (#249)**: `rede.urlopen_seguro` desativa proxy HTTP em hosts loopback (VoiceStudio local atrás de proxy corporativo).
-- **HyperFrames**: avaliado bump `0.8.97` → `0.10.79` (npm); **pin mantido** neste corte — sem re-render de regressão nesta PR; determinismo dos fixtures exige rodada dedicada antes de subir o pin.
+### ffmpeg-skill v5.6.0 (#272)
+- Trilha externa **[kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill)** (MIT), commit fixado `623946d` (tag v5.6.0): 19 workflows de produção de vídeo num executável Rust+FFmpeg local; pin de `SKILL.md` e `bin/ffmpeg-skill.js` por sha256.
+- **`simplicio-video ffmpeg-skill`**: `clone`, `setup` (só terminal; repassa ao upstream que instala skill em todos os agentes), `where`, `status`, `skill`, `contract --json`, `run` (lista fechada de verbos). MCP **`video.ffmpeg-skill`**: `status`, `where`, `skill`, `contract`, `run` com caminhos absolutos. Agora são **16** trilhas externas e **41** tools MCP `video.*`.
+
+## 0.10.0 — 2026-12-28
+
+- **Teardown → drama / formats / contract**, **social.plan v2**, receitas `recipe`, **QC** `run`, **U22j** e demais itens do corte 0.10.0 (**#269**). Ver commit `30f0500` e notas da release no repositório.
 
 ## 0.9.0 — 2026-12-27
 
