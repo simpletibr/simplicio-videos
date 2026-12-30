@@ -1,6 +1,6 @@
 """Pinned versions and install location for the external tracks: `montage` (OpenMontage), `opencut` (OpenCut),
 `clone` (Hypit), `toonflow` (Toonflow), `moneyprinter` (MoneyPrinterTurbo), `matchcut` (match-cut), `instagram` (instagram-agent-skill), `busca` (TinyFish CLI) and
-`voicestudio` (VoiceStudio), `rea-video` (rea-video), `video-to-skill` (video-to-skill) and `media fetch` (yt-dlp). `simplicio-video tools` lists the whole registry (text or --json).
+`voicestudio` (VoiceStudio), `rea-video` (rea-video), `video-to-skill` (video-to-skill), `ffmpeg-skill` (ffmpeg-skill) and `media fetch` (yt-dlp). `simplicio-video tools` lists the whole registry (text or --json).
 
 The engine drives: OpenMontage, OpenCut, Hypit, Toonflow, MoneyPrinterTurbo, VoiceStudio and yt-dlp, each pinned to a known
 version.
@@ -267,6 +267,17 @@ TOOLS: dict[str, Tool] = {
                                 "run in a terminal, never the engine. Verifying a generated skill runs video-derived commands: that is the "
                                 "agent's job under the upstream's OS sandbox, outside the engine's guarantees. Never followed by `update`: the "
                                 "binary and SKILL.md are pinned together"),
+    "ffmpeg_skill": Tool("ffmpeg_skill", "git", "https://github.com/kajisho5/ffmpeg-skill",
+                         "623946d0c95a5d528abe2e83484ea9c5a111e023", "MIT",
+                         "unifies 19 specialist video production agent skills in one local Rust+FFmpeg executable (`ffmpeg-skill edit`, "
+                         "`contract --json`, multi-take editing, review); the engine pins the commit and runs the binary only as a separate program",
+                         command="ffmpeg-skill", marker="skills/ffmpeg-skill/SKILL.md",
+                         clone_verb="clone", deps=("ffmpeg", "ffprobe", "node>=18"), integrity=("ffmpeg_skill", "PINNED_SHA256"),
+                         setup_probe=("doctor_trilhas", "setup_ffmpeg_skill"), mcp_read=McpRead("args", "status"),
+                         note="pin = tag v5.6.0 (commit 623946d), read on 2026-12-30. The npm package ships the same tree; `clone` is the "
+                              "source of truth for SKILL.md sha256. The upstream `setup` installs the skill into every agent on the machine: "
+                              "only the user runs it in a terminal. Speech models and optional FFmpeg fetch are upstream downloads, not "
+                              "started by the engine. Never posts or publishes"),
 }
 
 

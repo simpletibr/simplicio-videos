@@ -133,6 +133,12 @@ POLITICA: dict[str, dict[str, Verbo]] = {
         **_mcp("where", "status", "summary", "probe", "tiles", "stems", "review", "apply-review", "remake-plan", "decompose"),
     },
     "video.video-to-skill": _mcp("status", "where", "check", "skill", "extract", "frame-at", "clip", "compile", "merge"),
+    "video.ffmpeg-skill": {
+        **_mcp("where", "status", "skill", "contract", "run"),
+        "setup": Verbo("setup", False, "{tool} {nome} só pelo terminal: instala a skill em todos os agentes", "ffmpeg-skill setup"),
+        "clone": Verbo("clone", False, "baixar o ffmpeg-skill é código de terceiros vindo da rede", "ffmpeg-skill clone"),
+        "*": Verbo("*", False, "ffmpeg-skill pelo MCP aceita `where`, `status`, `skill`, `contract` e `run` com caminhos absolutos; clone e setup são só do terminal"),
+    },
     "video.shorts": _mcp("inspect", "plan", "cut", "run"),
     "video.media": _mcp("fetch", "probe", "audio", "sheet", "subs", "burn", "mask", "replace-audio", "voice-track"),
     "video.qc": _mcp("congelado", "final", "run"),

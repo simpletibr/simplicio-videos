@@ -9,7 +9,7 @@ Cada seção abaixo é a saída de `simplicio-video <comando> --help`. Os exempl
 ```text
 usage: simplicio-video [-h] [--version] [--json] COMANDO ...
 
-simplicio-video 0.9.0 — vídeo determinístico a partir de um contrato YAML (simplicio.video-contract/v1).
+simplicio-video 0.11.0 — vídeo determinístico a partir de um contrato YAML (simplicio.video-contract/v1).
 O LLM raciocina e escreve o contrato; o CLI executa. Mesma entrada => mesma saída.
 
 Fluxo completo:
@@ -44,13 +44,14 @@ Fluxo completo:
   last30days   last30days-skill (MIT): skill de agente que pesquisa um tema nos últimos 30 dias (Reddit, X, YouTube, HN e outros) por engajamento; o motor só baixa e lê o SKILL.md conferido (https://github.com/mvanhorn/last30days-skill)
   rea-video    rea-video (MIT): analisa um vídeo de referência shot a shot (real, IA, 3D, código) e planeja a remake; instala o commit fixado num venv próprio e repassa os comandos dele (https://github.com/JuneYaooo/rea-video)
   video-to-skill video-to-skill (MIT, Breno Epics): transforma um vídeo numa skill de agente instalável; extrator local fixado (vts-extract 0.3.0, sha256 por plataforma): clone, setup, check, extract, frame-at, clip, compile, merge, install; o `check --fix --yes` do upstream é seu (https://github.com/brenoepics/video-to-skill)
+  ffmpeg-skill ffmpeg-skill (MIT, kajisho5): 19 skills de produção de vídeo num executável Rust+FFmpeg local; clone, skill, contract --json, run (lista fechada); setup do upstream só no terminal (https://github.com/kajisho5/ffmpeg-skill)
   voicestudio  VoiceStudio (AGPL-3.0): app local de voz em :3900 (TTS, clonagem e transcrição) por API OpenAI-compatible e MCP; fora do render determinístico (https://github.com/debpalash/VoiceStudio)
   tools        lista as trilhas externas fixadas (versão, comando, se estão no cache de tools e o que produzem)
   social       redes sociais sem postar: provedores, social.plan v2 (cronograma, UTM, A/B), métricas read-only, receita MCP (nunca posta)
   recipe       receitas documentadas: shorts-social e creator-idioma (passos do CLI em ordem; não executa)
   openverse    biblioteca de imagens e áudio do Openverse revisada por pedido: search, get, library (list, show, review, export, credits); licença das fontes, não é parecer jurídico
   busca        pesquisa e leitura de páginas na internet pelo CLI tinyfish (TinyFish), com fonte e data por resultado e teto de chamadas por dia: consulta, pagina, status, log; a consulta é enviada a um terceiro
-  mcp          servidor MCP (stdio) com as tools video.init/validate/voice/render/run/list/clone/montage/edit/opencut/formats/drama/novelinha/swap/jobs/social/openverse/voicestudio/busca/teardown/toonflow/moneyprinter/matchcut/instagram/social-research/last30days/rea-video/video-to-skill/shorts/media/tools/qc/finalize/stitch/realoficial/status/doctor/setup/install/update
+  mcp          servidor MCP (stdio) com as tools video.init/validate/voice/render/run/list/clone/montage/edit/opencut/formats/drama/novelinha/swap/jobs/social/openverse/voicestudio/busca/teardown/toonflow/moneyprinter/matchcut/instagram/social-research/last30days/rea-video/video-to-skill/ffmpeg-skill/shorts/media/tools/qc/finalize/stitch/realoficial/status/doctor/setup/install/update
   status       ferramentas (instaladas, versão, versão fixada) e, com CONTRATO, o estado do render (--json para o looping)
   install      copia as skills do simplicio-video para o host do agente (11 hosts; projeto, ou o home com --global; sem hooks); ambiente do checkout: scripts/dev_install.sh
   update       pacote pip: PyPI e reinstala as skills; checkout git: recusa (git pull e scripts/dev_install.sh); --check sai 0, 10 ou 2
@@ -97,6 +98,7 @@ comandos (na ordem do fluxo):
     rea-video        rea-video (MIT): analisa um vídeo de referência shot a shot e planeja a remake
     video-to-skill   video-to-skill (MIT): transforma um vídeo numa skill de agente instalável (extrator local
                      fixado)
+    ffmpeg-skill     ffmpeg-skill (MIT): 19 workflows de vídeo num executável local; skill, contract e run
     voicestudio      VoiceStudio (AGPL-3.0): voz local por API/MCP em :3900
     formats          biblioteca de 50 formatos de anúncio (Drive) e pedido para adaptar uma copy
     drama            drama ads Meta: anatomia, roteiro, checklists e variantes (spec @CEO_Vlad)
@@ -140,7 +142,7 @@ ambiente:
   SIMPLICIO_FFMPEG_DIR  ffmpeg travado no render local (mesmo build em todo backend = mesmos bytes)
   SIMPLICIO_FFMPEG_URL/_SHA256  o mesmo ffmpeg (.tar.xz) baixado e conferido pelos backends remotos
   SV_WORKERS / SV_BROWSER_GPU  workers de captura (auto = núcleos-2) / raster de GPU no Chrome (1 = sem determinismo)
-custo por vídeo (medido e oficial): https://github.com/simpletibr/simplicio-videos/blob/v0.9.0/docs/custos.md · credenciais: https://github.com/simpletibr/simplicio-videos/blob/v0.9.0/docs/decisoes/ADR-0003-fluxo-100-script.md
+custo por vídeo (medido e oficial): https://github.com/simpletibr/simplicio-videos/blob/v0.11.0/docs/custos.md · credenciais: https://github.com/simpletibr/simplicio-videos/blob/v0.11.0/docs/decisoes/ADR-0003-fluxo-100-script.md
 ```
 
 ## simplicio-video busca
@@ -299,6 +301,27 @@ exemplos:
   simplicio-video edit setup
   simplicio-video edit render edit/edl.json -o out/final.raw.mp4
   simplicio-video edit grade --analyze fonte.mp4
+```
+
+## simplicio-video ffmpeg-skill
+
+```text
+usage: simplicio-video ffmpeg-skill [-h] ...
+
+Baixa o ffmpeg-skill (https://github.com/kajisho5/ffmpeg-skill, MIT, tag v5.6.0) no commit fixado em tools.py, devolve o SKILL.md e o `contract --json` conferindo commit e sha256, e repassa comandos ao binário local com lista fechada. O `setup` do upstream instala a skill em todos os agentes da máquina: só no terminal, digitado por você. Exige ffmpeg, ffprobe e Node >= 18 no PATH. O motor não posta nem publica.
+
+positional arguments:
+  args        clone [dir] | setup | where | status | skill | contract [--json] | run [--forcar] [--] ARGS
+
+options:
+  -h, --help  show this help message and exit
+
+exemplos:
+  simplicio-video ffmpeg-skill clone
+  simplicio-video ffmpeg-skill skill
+  simplicio-video ffmpeg-skill contract --json
+  simplicio-video ffmpeg-skill run prove "ffmpeg -i in.mp4 -f null -"
+  simplicio-video ffmpeg-skill status --json
 ```
 
 ## simplicio-video finalize
@@ -886,13 +909,13 @@ e os créditos vão para <saida>.CREDITS-openverse.md ao lado do MP4.
 backends (todos sem navegador, exceto colab):
   local      PADRÃO. Renderiza aqui (CPU; --gpu usa encoder de GPU do HyperFrames se houver).
              Referência de hash, sem custo (vídeo de 600 frames: 76,5 s em 8 núcleos).
-  -- opcionais, para clientes via créditos (custo e tempo medidos em https://github.com/simpletibr/simplicio-videos/blob/v0.9.0/docs/custos.md) --
+  -- opcionais, para clientes via créditos (custo e tempo medidos em https://github.com/simpletibr/simplicio-videos/blob/v0.11.0/docs/custos.md) --
   kaggle     bundle -> dataset privado Kaggle -> kernel (T4, internet) -> poll -> baixa o MP4.
              Precisa do CLI `kaggle`, KAGGLE_USERNAME + token (KAGGLE_API_TOKEN ou ~/.kaggle/access_token)
              e conta com telefone verificado (internet no kernel). --accelerator none = CPU (sem cota de GPU).
   colab-cli  Colab oficial por CLI (`pip install google-colab-cli`): new --gpu T4 -> upload -> exec ->
              download -> stop (sempre). Login Google uma vez (código colado no terminal).
-  colab      NÃO renderiza: gera <saida>.colab-bundle.zip para https://github.com/simpletibr/simplicio-videos/blob/v0.9.0/colab/render.ipynb no navegador (manual)
+  colab      NÃO renderiza: gera <saida>.colab-bundle.zip para https://github.com/simpletibr/simplicio-videos/blob/v0.11.0/colab/render.ipynb no navegador (manual)
 Remotos baixam final.mp4 e gravam o mesmo render.manifest.json (+ usage: backend, GPU, tempos) para créditos.
 --json: stdout só o objeto {ok, contrato, backend, preview, output, manifest}; erro vira
   {ok: false, error: {code, message}}. Códigos de erro (error.code): CONTRATO_NAO_ENCONTRADO,

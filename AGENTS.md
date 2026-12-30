@@ -29,6 +29,7 @@ Qualquer tarefa de áudio ou vídeo (legendar, traduzir texto da tela, dublar, t
 | Análise de vídeo de referência (real, IA, 3D ou código, com relatório e plano de remake): trilha `rea-video` | `simplicio-video rea-video clone\|setup\|where\|status` e os comandos do upstream (`decompose`, `review`, `apply-review`, `summary`, `remake-plan`); pelo MCP: `summary`, `probe`, `review`, `apply-review`, `remake-plan` (estes dois gravam na pasta de análise) e `tiles` (arquivo novo), mais `decompose` e `stems` como tarefa (`video.jobs`), sem `--vlm`; saídas só em caminho novo e absoluto | [rea-video, skill do upstream no commit fixado](https://github.com/JuneYaooo/rea-video/blob/36e02ddf1ffc287bd760d816c132027598f2e4c0/skills/rea-video/SKILL.md) |
 | Qual trilha externa atende cada pedido, e as receitas que as encadeiam (remake de referência, curto a partir de tema, cortes verticais, dublagem, OpenMontage, copy de Reels) | `simplicio-video status --json` (trilhas instaladas) e a tabela da skill | [`skills/simplicio-video-trilhas`](skills/simplicio-video-trilhas/SKILL.md) |
 | Transformar um vídeo em skill de agente: trilha `video-to-skill` | `simplicio-video video-to-skill clone\|setup\|where\|status\|check\|skill\|extract\|frame-at\|clip\|compile\|merge\|install`; pelo MCP (tool `video.video-to-skill`): `status`, `where`, `check`, `skill`, `frame-at`, `clip`, `compile`, `merge --dry-run` e `extract` como tarefa (`video.jobs`); `clone`, `setup`, `install`, URL e `check --fix --yes` só no terminal | [video-to-skill, skill do upstream no commit fixado](https://github.com/brenoepics/video-to-skill/blob/c1a1b905da6a252077ace0657e8ea49cb785e7c3/SKILL.md) |
+| Edição e produção de vídeo local (19 workflows num executável): trilha `ffmpeg-skill` | `simplicio-video ffmpeg-skill clone\|setup\|where\|status\|skill\|contract\|run`; pelo MCP (`video.ffmpeg-skill`): `status`, `where`, `skill`, `contract`, `run` (verbos e caminhos absolutos); `clone` e `setup` só no terminal | [ffmpeg-skill, skill do upstream na tag v5.6.0](https://github.com/kajisho5/ffmpeg-skill/blob/623946d0c95a5d528abe2e83484ea9c5a111e023/skills/ffmpeg-skill/SKILL.md) |
 
 ### Receita: vídeo de um creator em outro idioma (legenda, texto na tela e voz)
 
@@ -89,6 +90,7 @@ simplicio-video toonflow clone|serve|where|status|mcp   # Toonflow (MIT): estúd
 simplicio-video moneyprinter clone|setup|serve|where|status   # MoneyPrinterTurbo (MIT): tema vira vídeo curto; trilha externa de apoio, como toonflow e opencut; serve só em 127.0.0.1, --lan abre para a rede
 simplicio-video instagram clone|where|status|skills|skill NOME|run FERRAMENTA [--forcar] [-- args]   # instagram-agent-skill (MIT, Jake Schincariol): 13 skills de agente e 6 scripts locais (hookscore, beats, caption, humanize, detect, swipe), conferidos por sha256 antes de rodar; heurísticas em inglês; o comando não posta
 simplicio-video video-to-skill clone|setup|where|status|check|skill|extract|frame-at|clip|compile|merge|install   # video-to-skill (MIT, Breno Epics): vídeo vira skill de agente; extrator `vts-extract` 0.3.0 baixado da release fixada (sha256 conferido); o `check --fix --yes` do upstream é seu; `install` só no terminal, com --yes digitado; sandbox/verify fora das garantias do motor
+simplicio-video ffmpeg-skill clone|setup|where|status|skill|contract|run [--] ARGS   # ffmpeg-skill (MIT, kajisho5, v5.6.0): 19 workflows num binário Rust+FFmpeg; SKILL.md e launcher com sha256; `setup` do upstream instala em todos os agentes (só no terminal); não posta
 simplicio-video status [--json] [contrato]         # ferramentas instaladas, versões fixadas e estado do render
 simplicio-video install [--global] [--check|--dry-run] [--json]   # copia as skills para o host do agente (12 hosts do loop; projeto, ou o ~ com --global), com recibo de posse (sha256 de cada arquivo) e `left_alone`; só skills, sem hooks; nunca sobrescreve nem apaga o que o usuário editou ou já existia; pasta que ele cria nunca é link (a base `~/.claude` pode); --check sai 0 (em dia) ou 10 (pendente); --verify compara os arquivos e sai 1 se algo difere; --uninstall, --prune-project-copies (ADR-0020)
 simplicio-video update [--check|--dry-run] [--force]    # pip: PyPI e depois `install --global`; num checkout recusa (exit 2) e diz `git pull` e `bash scripts/dev_install.sh` (Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\dev_install.ps1`); --check sai 0, 10 ou 2
@@ -107,8 +109,8 @@ Contagens geradas do código (`scripts/gen_reference.py`); onde um texto à mão
 
 | Fato | Valor |
 |---|---|
-| Tools MCP (`video.*`) | 40 |
-| Trilhas externas | 15 |
+| Tools MCP (`video.*`) | 41 |
+| Trilhas externas | 16 |
 | Templates | 15: 8 `pronto`, 7 `skeleton`; 6 sem `composicao` (não renderizam) |
 | Padrões de motion | 56: 33 `pronto`, 20 `proposto`, 2 `inline`, 1 `lib` |
 | HyperFrames | `hyperframes@0.8.97` |
@@ -176,6 +178,7 @@ Complementa a linha `src/simplicio_video/` da tabela acima (essa é à mão). Ge
 - `edit.py`: Edit track: browser-use/video-use over any MP4/MOV (HyperFrames, OpenMontage or OpenCut output).
 - `engine/openvoice_convert.py`: Headless OpenVoice V2 tone-color conversion (runs in the OpenVoice Python env, not in simplicio-video's).
 - `engine/remote_render.py`: Headless render of a simplicio-video bundle on a remote GPU box (Kaggle kernel or Colab CLI session).
+- `ffmpeg_skill.py`: ffmpeg-skill track: 19 specialist video production workflows in one Rust+FFmpeg executable and agent skill (https://github.com/kajisho5/ffmpeg-skill, MIT, v5.6.0 / commit 623946d).
 - `finalize.py`: `simplicio-video finalize`: HD 1080x1920 profile (denoise+lanczos+sharpen, CRF16, loudnorm, faststart, manifest).
 - `formats.py`: Formatos de anúncio: a biblioteca de 50 exemplos (pasta "Swipe File - 50 Formatos", no Drive) e a montagem do pedido para adaptar uma copy a um formato.
 - `fsutil.py`: File and JSON helpers shared by the whole package: one sha256 of a file and one canonical JSON.
@@ -230,7 +233,7 @@ Complementa a linha `src/simplicio_video/` da tabela acima (essa é à mão). Ge
 - `teardown.py`: Marketing teardown of a brand, layer by layer (`simplicio-video teardown status|plan|run`).
 - `teardown_bridge.py`: Deterministic bridge from a saved `teardown.json` into drama scripts, format prompts and contract hints.
 - `terceiros.py`: What a third-party program receives, and the helpers the sandbox tracks share.
-- `tools.py`: Pinned versions and install location for the external tracks: `montage` (OpenMontage), `opencut` (OpenCut), `clone` (Hypit), `toonflow` (Toonflow), `moneyprinter` (MoneyPrinterTurbo), `matchcut` (match-cut), `instagram` (instagram-agent-skill), `busca` (TinyFish CLI) and `voicestudio` (VoiceStudio), `rea-video` (rea-video), `video-to-skill` (video-to-skill) and `media fetch` (yt-dlp).
+- `tools.py`: Pinned versions and install location for the external tracks: `montage` (OpenMontage), `opencut` (OpenCut), `clone` (Hypit), `toonflow` (Toonflow), `moneyprinter` (MoneyPrinterTurbo), `matchcut` (match-cut), `instagram` (instagram-agent-skill), `busca` (TinyFish CLI) and `voicestudio` (VoiceStudio), `rea-video` (rea-video), `video-to-skill` (video-to-skill), `ffmpeg-skill` (ffmpeg-skill) and `media fetch` (yt-dlp).
 - `tools_lock.py`: The lock file of the external tracks (issue #150): what `simplicio-video update` resolved for each one, in the data folder.
 - `tools_update.py`: `simplicio-video update` for the external tracks (issue #150): follow each track's upstream, or keep the registry pins (--pin).
 - `toonflow.py`: Toonflow track: open-source AI studio for short dramas, comic dramas and videos (https://github.com/HBAI-Ltd/Toonflow-app, MIT).

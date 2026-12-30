@@ -85,6 +85,7 @@ Fluxo completo:
   last30days   last30days-skill (MIT): skill de agente que pesquisa um tema nos últimos 30 dias (Reddit, X, YouTube, HN e outros) por engajamento; o motor só baixa e lê o SKILL.md conferido (https://github.com/mvanhorn/last30days-skill)
   rea-video    rea-video (MIT): analisa um vídeo de referência shot a shot (real, IA, 3D, código) e planeja a remake; instala o commit fixado num venv próprio e repassa os comandos dele (https://github.com/JuneYaooo/rea-video)
   video-to-skill video-to-skill (MIT, Breno Epics): transforma um vídeo numa skill de agente instalável; extrator local fixado (vts-extract 0.3.0, sha256 por plataforma): clone, setup, check, extract, frame-at, clip, compile, merge, install; o `check --fix --yes` do upstream é seu (https://github.com/brenoepics/video-to-skill)
+  ffmpeg-skill ffmpeg-skill (MIT, kajisho5): 19 skills de produção de vídeo num executável Rust+FFmpeg local; clone, skill, contract --json, run (lista fechada); setup do upstream só no terminal (https://github.com/kajisho5/ffmpeg-skill)
   voicestudio  VoiceStudio (AGPL-3.0): app local de voz em :3900 (TTS, clonagem e transcrição) por API OpenAI-compatible e MCP; fora do render determinístico (https://github.com/debpalash/VoiceStudio)
   tools        lista as trilhas externas fixadas (versão, comando, se estão no cache de tools e o que produzem)
   social       redes sociais sem postar: provedores, social.plan v2 (cronograma, UTM, A/B), métricas read-only, receita MCP (nunca posta)
@@ -468,6 +469,16 @@ def build_parser(only: str | None = None) -> argparse.ArgumentParser:
                "  simplicio-video video-to-skill install --package out/excel/excel-soma\n"
                "  simplicio-video video-to-skill status --json")
     p.add_argument("args", nargs=argparse.REMAINDER, help="clone [dir] | setup | where [--binary] | status | check [--print-downloads] | skill | extract | frame-at | clip | compile | merge | install")
+
+    p = sub.add_parser("ffmpeg-skill", formatter_class=Fmt, help="ffmpeg-skill (MIT): 19 workflows de vídeo num executável local; skill, contract e run",
+        description="Baixa o ffmpeg-skill (https://github.com/kajisho5/ffmpeg-skill, MIT, tag v5.6.0) no commit fixado em tools.py, "
+                    "devolve o SKILL.md e o `contract --json` conferindo commit e sha256, e repassa comandos ao binário local com lista fechada. "
+                    "O `setup` do upstream instala a skill em todos os agentes da máquina: só no terminal, digitado por você. "
+                    "Exige ffmpeg, ffprobe e Node >= 18 no PATH. O motor não posta nem publica.",
+        epilog="exemplos:\n  simplicio-video ffmpeg-skill clone\n  simplicio-video ffmpeg-skill skill\n"
+               "  simplicio-video ffmpeg-skill contract --json\n  simplicio-video ffmpeg-skill run prove \"ffmpeg -i in.mp4 -f null -\"\n"
+               "  simplicio-video ffmpeg-skill status --json")
+    p.add_argument("args", nargs=argparse.REMAINDER, help="clone [dir] | setup | where | status | skill | contract [--json] | run [--forcar] [--] ARGS")
 
     p = sub.add_parser("voicestudio", formatter_class=Fmt, help="VoiceStudio (AGPL-3.0): voz local por API/MCP em :3900",
         description="Fala com o VoiceStudio (https://github.com/debpalash/VoiceStudio, AGPL-3.0), app local de voz: TTS, "
@@ -935,6 +946,11 @@ def _carrega_video_to_skill() -> ModuleType:
     return video_to_skill
 
 
+def _carrega_ffmpeg_skill() -> ModuleType:
+    from . import ffmpeg_skill
+    return ffmpeg_skill
+
+
 def _carrega_voicestudio() -> ModuleType:
     from . import voicestudio
     return voicestudio
@@ -993,6 +1009,8 @@ COMANDOS: dict[str, Comando] = {c.nome: c for c in (
     Comando("rea-video", _carrega_rea_video, "run_rea_video", "ReaVideoError", ajuda="propria", ajuda_em="repassa"),
     Comando("video-to-skill", _carrega_video_to_skill, "run_video_to_skill", "VideoToSkillError", json_em=("where", "status"),
             ajuda="propria", ajuda_em="SUBCOMMANDS"),
+    Comando("ffmpeg-skill", _carrega_ffmpeg_skill, "run_ffmpeg_skill", "FfmpegSkillError",
+            json_em=("where", "status", "skill", "contract")),
     Comando("voicestudio", _carrega_voicestudio, "run_voicestudio", json_em=("*",)),
     Comando("formats", _carrega_formats, "run_formats", "FormatError", json_em=("*",)),
     Comando("drama", _carrega_drama, "run_drama", "DramaError", json_em=("*",)),
