@@ -206,6 +206,16 @@ TOOLS: dict[str, Tool] = {
                             "Python 3.12+, may read browser cookies for X and calls paid third parties (ScrapeCreators, "
                             "Perplexity and others) with the user's own keys; the engine never runs its scripts, never reads "
                             "browser cookies, never asks for or passes on a key, and never posts"),
+    "offer_miner": Tool("offer_miner", "git", "https://github.com/thallisribeiro/garimpo-de-ofertas",
+                        "47d1243d2fa2c773c3a459b330bfad9d91621118", "MIT",
+                        "zero-dependency Node.js offer miner for the Meta Ad Library: scores offers, market view, HTML landing "
+                        "templates and ad ideas; runs as a separate program, never imported",
+                        command="offer-miner", marker="package.json", clone_verb="clone",
+                        deps=(f"node>={'.'.join(map(str, (22, 13)))}",),
+                        mcp_read=McpRead("acao", "status"),
+                        note="mining hits the public Meta Ad Library (polite, no API key) and is terminal-only with --yes; "
+                             "demo mode uses invented offers. Optional Claude skills are prompts only. Upstream copyright "
+                             "Thallis Ribeiro, MIT License."),
     "voicestudio": Tool("voicestudio", "git", "https://github.com/debpalash/VoiceStudio",
                          "500933abefe07782ac0cfedf74820246fd64969f", "AGPL-3.0",
                          "local voice studio: cloned/designed voice profiles, TTS and transcription over a loopback "

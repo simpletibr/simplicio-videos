@@ -42,6 +42,7 @@ Fluxo completo:
   instagram    instagram-agent-skill (MIT): 13 skills de agente e 6 scripts locais para Reels, legenda e rascunho (hookscore, beats, caption, humanize, detect, swipe); heurísticas em inglês; só o clone usa a rede; o motor não posta (https://github.com/Jakeschincariol/instagram-agent-skill)
   social-research social-media-research-skills (MIT): 13 skills de agente de pesquisa em redes sociais (posts fora da curva, comentários, concorrentes, anúncios, tendências) via ScrapeCreators com a sua chave; o motor só baixa, lista e lê
   last30days   last30days-skill (MIT): skill de agente que pesquisa um tema nos últimos 30 dias (Reddit, X, YouTube, HN e outros) por engajamento; o motor só baixa e lê o SKILL.md conferido (https://github.com/mvanhorn/last30days-skill)
+  offer-miner  garimpo-de-ofertas (MIT): garimpo na Biblioteca de Anúncios da Meta, notas, mercado, páginas HTML e ideias de anúncio; demo offline ou mine com --yes (https://github.com/thallisribeiro/garimpo-de-ofertas)
   rea-video    rea-video (MIT): analisa um vídeo de referência shot a shot (real, IA, 3D, código) e planeja a remake; instala o commit fixado num venv próprio e repassa os comandos dele (https://github.com/JuneYaooo/rea-video)
   video-to-skill video-to-skill (MIT, Breno Epics): transforma um vídeo numa skill de agente instalável; extrator local fixado (vts-extract 0.3.0, sha256 por plataforma): clone, setup, check, extract, frame-at, clip, compile, merge, install; o `check --fix --yes` do upstream é seu (https://github.com/brenoepics/video-to-skill)
   ffmpeg-skill ffmpeg-skill (MIT, kajisho5): 19 skills de produção de vídeo num executável Rust+FFmpeg local; clone, skill, contract --json, run (lista fechada); setup do upstream só no terminal (https://github.com/kajisho5/ffmpeg-skill)
@@ -51,7 +52,7 @@ Fluxo completo:
   recipe       receitas documentadas: shorts-social e creator-idioma (passos do CLI em ordem; não executa)
   openverse    biblioteca de imagens e áudio do Openverse revisada por pedido: search, get, library (list, show, review, export, credits); licença das fontes, não é parecer jurídico
   busca        pesquisa e leitura de páginas na internet pelo CLI tinyfish (TinyFish), com fonte e data por resultado e teto de chamadas por dia: consulta, pagina, status, log; a consulta é enviada a um terceiro
-  mcp          servidor MCP (stdio) com as tools video.init/validate/voice/render/run/list/clone/montage/edit/opencut/formats/drama/novelinha/swap/jobs/social/openverse/voicestudio/busca/teardown/toonflow/moneyprinter/matchcut/instagram/social-research/last30days/rea-video/video-to-skill/ffmpeg-skill/shorts/media/tools/qc/finalize/stitch/realoficial/status/doctor/setup/install/update
+  mcp          servidor MCP (stdio) com as tools video.init/validate/voice/render/run/list/clone/montage/edit/opencut/formats/drama/novelinha/swap/jobs/social/openverse/voicestudio/busca/teardown/toonflow/moneyprinter/matchcut/instagram/social-research/last30days/offer-miner/rea-video/video-to-skill/ffmpeg-skill/shorts/media/tools/qc/finalize/stitch/realoficial/status/doctor/setup/install/update
   status       ferramentas (instaladas, versão, versão fixada) e, com CONTRATO, o estado do render (--json para o looping)
   install      copia as skills do simplicio-video para o host do agente (11 hosts; projeto, ou o home com --global; sem hooks); ambiente do checkout: scripts/dev_install.sh
   update       pacote pip: PyPI e reinstala as skills; checkout git: recusa (git pull e scripts/dev_install.sh); --check sai 0, 10 ou 2
@@ -95,6 +96,7 @@ comandos (na ordem do fluxo):
                      motor só baixa, lista e lê
     last30days       last30days-skill (MIT): skill de agente que pesquisa um tema nos últimos 30 dias; o motor
                      só baixa e lê
+    offer-miner      garimpo-de-ofertas (MIT): Meta Ad Library, notas e páginas; trilha Node externa
     rea-video        rea-video (MIT): analisa um vídeo de referência shot a shot e planeja a remake
     video-to-skill   video-to-skill (MIT): transforma um vídeo numa skill de agente instalável (extrator local
                      fixado)
@@ -726,6 +728,29 @@ exemplos:
   simplicio-video novelinha prompt serie/ep01 c01 --json
   simplicio-video novelinha audit serie/ep01 --json
   simplicio-video novelinha to-drama serie/ep01 -o roteiro.txt --json
+```
+
+## simplicio-video offer-miner
+
+```text
+usage: simplicio-video offer-miner [-h] ...
+
+Instala o garimpo-de-ofertas (MIT, https://github.com/thallisribeiro/garimpo-de-ofertas) no commit fixado e roda o programa Node sem dependências npm: painel local, demo com ofertas inventadas, garimpo com --yes, export/import de leitura profunda e skills opcionais de agente. Dados em OFFER_MINER_DATA_DIR. O garimpo na Meta é lento e sem login; os termos da Meta restringem coleta automática.
+
+positional arguments:
+  args        clone [dir] | where [--skills] | status | serve [--demo] | mine --yes [n] | read export|import |
+              skills | skill NAME
+
+options:
+  -h, --help  show this help message and exit
+
+exemplos:
+  simplicio-video offer-miner clone
+  simplicio-video offer-miner serve --demo --open
+  simplicio-video offer-miner mine --yes 20
+  simplicio-video offer-miner read export 10
+  simplicio-video offer-miner skills
+  simplicio-video offer-miner status --json
 ```
 
 ## simplicio-video opencut

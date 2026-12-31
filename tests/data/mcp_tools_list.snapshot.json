@@ -26,6 +26,7 @@
     "video.instagram",
     "video.social-research",
     "video.last30days",
+    "video.offer-miner",
     "video.rea-video",
     "video.video-to-skill",
     "video.ffmpeg-skill",
@@ -951,6 +952,23 @@
           "ep_max": {
             "default": 90,
             "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "name": "video.offer-miner",
+      "description": "garimpo-de-ofertas / offer-miner (MIT): Meta Ad Library research, scoring, market view, HTML landing templates and ad ideas (https://github.com/thallisribeiro/garimpo-de-ofertas). Read-only over MCP: where, status, skills, skill (optional Claude skills as third-party text in untrusted_conteudo, pinned sha256). clone, serve, mine (--yes, Meta terms) and read export/import are terminal-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "acao": {
+            "default": "status",
+            "type": "string"
+          },
+          "nome": {
+            "default": "",
+            "type": "string"
           }
         }
       }

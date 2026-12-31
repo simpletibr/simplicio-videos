@@ -34,7 +34,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from simplicio_video import (busca, catalog, drama, formats, instagram, jobs, social_research, last30days, matchcut, mcp_server, moneyprinter, openverse, paths, rea_video, scaffold,
+from simplicio_video import (busca, catalog, drama, formats, instagram, jobs, social_research, last30days, offer_miner, matchcut, mcp_server, moneyprinter, openverse, paths, rea_video, scaffold,
                              social, swap, teardown, toonflow, video_to_skill, voicestudio)
 
 LINUX = pytest.mark.skipif(sys.platform != "linux", reason="congelado no Linux (/tmp fora de /var, link simbólico, NUL e invisíveis)")
@@ -132,6 +132,7 @@ def armar(base: Path):
                               (instagram, ("skills_info", "skill_info", "where_info", "status_info", "run_tool")),
                               (social_research, ("skills_info", "skill_info", "where_info", "status_info")),
                               (last30days, ("skill_info", "where_info", "status_info")),
+                              (offer_miner, ("where_info", "status_info", "skills_list", "skill_info")),
                               (catalog, ("templates", "motion", "voices", "angles")),
                               (openverse, ("search", "library_list", "library_show", "review_sheet", "review"))):
             for nome in nomes:
@@ -326,6 +327,7 @@ T98 = 'skill recebe só `nome` (o nome de uma skill de `skills`); sem ferramenta
 T99 = 'baixar o instagram-agent-skill é código de terceiros vindo da rede: rode `simplicio-video instagram clone` no terminal; o MCP não faz isso'
 TSR_CLONE = 'baixar o social-media-research-skills é código de terceiros vindo da rede: rode `simplicio-video social-research clone` no terminal; o MCP não faz isso'
 TL30_CLONE = 'baixar o last30days-skill é código de terceiros vindo da rede: rode `simplicio-video last30days clone` no terminal; o MCP não faz isso'
+OM_CLONE = 'baixar o garimpo-de-ofertas é código de terceiros vindo da rede: rode `simplicio-video offer-miner clone` no terminal; o MCP não faz isso'
 TSR_NOME = '`nome` só vale com acao=skill (o nome de uma skill de `skills`)'
 T100 = "acao desconhecida: 'swipe' (skills|skill|where|status|run); clone, --out e --lexicon só no terminal"
 T101 = "acao desconhecida: 'nada' (skills|skill|where|status|run); clone, --out e --lexicon só no terminal"
@@ -1802,6 +1804,24 @@ CASOS = [
     ('last30days', {'acao': 'run'}, ERRO("acao desconhecida: 'run' (skill|where|status); clone só no terminal")),
     ('last30days', {'acao': 'skills'}, ERRO("acao desconhecida: 'skills' (skill|where|status); clone só no terminal")),
     # ----------------------------------------------------------------------------------------------------
+    # video.offer-miner
+    ('offer-miner', {}, {'_chamou': 'offer_miner.status_info', 'args': [], 'kw': {}, 'ok': True}),
+    ('offer-miner', {'acao': 'where'}, {'_chamou': 'offer_miner.where_info', 'args': [], 'kw': {}, 'ok': True}),
+    ('offer-miner', {'acao': 'status'}, {'_chamou': 'offer_miner.status_info', 'args': [], 'kw': {}, 'ok': True}),
+    ('offer-miner', {'acao': 'skills'}, {'ok': True, 'schema': 'simplicio.offer-miner-skills/v1',
+                                         'skills': {'_chamou': 'offer_miner.skills_list', 'args': [], 'kw': {}},
+                                         'aviso': offer_miner.AVISO_TERCEIROS}),
+    ('offer-miner', {'acao': 'skill', 'nome': 'ler-ofertas'}, {'_chamou': 'offer_miner.skill_info', 'args': ['ler-ofertas'], 'kw': {}, 'ok': True}),
+    ('offer-miner', {'acao': 'clone'}, ERRO(OM_CLONE)),
+    ('offer-miner', {'acao': 'serve'}, ERRO("unknown acao: 'serve' (where|status|skills|skill); clone/serve/mine/read are terminal-only")),
+    ('offer-miner', {'acao': 'mine'}, ERRO("unknown acao: 'mine' (where|status|skills|skill); clone/serve/mine/read are terminal-only")),
+    # ----------------------------------------------------------------------------------------------------
+    # video.novelinha (minimal coverage; full table lives in dedicated tests)
+    ('novelinha', {}, ERRO('informe ep_dir (pasta do episódio com novelinha.json)')),
+    # ----------------------------------------------------------------------------------------------------
+    # video.ffmpeg-skill (minimal coverage)
+    ('ffmpeg-skill', {'argv': ['where']}, PASSA),
+    # ----------------------------------------------------------------------------------------------------
     # video.rea-video
     ('rea-video', {'cmd': 'nao-e-subcomando', 'argv': ['x']}, ERRO("argumentos: cmd 'nao-e-subcomando' não é subcomando desta tool pelo MCP (use: clone, where, status, summary, probe, tiles, stems, review, apply-review, remake-plan, decompose)")),
     ('rea-video', {'cmd': 'where', 'argv': ['where']}, ERRO(T84)),
@@ -3174,7 +3194,7 @@ def test_every_mcp_tool_answers_each_call_of_the_table_exactly_as_before_the_pol
 
 def test_the_table_has_a_case_for_each_of_the_39_tools():
     nomes = [nome.removeprefix("video.") for nome, _, _ in mcp_server.TOOLS]
-    assert len(nomes) == 39
+    assert len(nomes) == 42
     assert {t for t, _, _ in CASOS} == set(nomes)
     assert all(sum(1 for t, _, _ in CASOS if t == nome) >= 1 for nome in nomes)
 
@@ -3250,11 +3270,14 @@ CMD_POR_TOOL = {
     "media": ("fetch", "probe", "audio", "sheet", "subs", "burn", "mask", "replace-audio", "voice-track"),
     "qc": ("congelado", "final"),
     "realoficial": ("saldo", "cotacao", "poll", "download", "swap"),
+    "offer-miner": ("where", "status", "skills", "skill"),
+    "ffmpeg-skill": ("where", "status", "skill", "contract", "run"),
 }
 SO_TERMINAL = {
     "clone": ("build", "studio", "auth", "runtime", "packages", "capture", "transcribe", "measure", "media fetch", "media prepare-fetch", "--watch"),
     "montage": ("setup", "open", "serve"), "opencut": ("dev",), "edit": ("transcribe-batch",), "toonflow": ("serve",),
-    "moneyprinter": ("setup", "serve"), "matchcut": ("setup", "clone"), "instagram": ("clone",), "social-research": ("clone",), "last30days": ("clone",), "install": ("--uninstall",),
+    "moneyprinter": ("setup", "serve"), "matchcut": ("setup", "clone"), "instagram": ("clone",), "social-research": ("clone",), "last30days": ("clone",),
+    "offer-miner": ("clone", "serve", "mine", "read"), "ffmpeg-skill": ("setup", "clone"), "install": ("--uninstall",),
     "update": ("instalar",),
 }
 COM_PASTA = ("montage", "opencut", "toonflow", "moneyprinter", "rea-video")  # mcp=True, mas `clone <dir>` é só do terminal

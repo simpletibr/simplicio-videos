@@ -30,10 +30,11 @@ Para quem é: quem produz anúncios e vídeos curtos com voz, legenda e cortes, 
 | Lazy Engine (ideias / placar) | `lazy-engine` | Pronto | Skill empacotada; `sorteio` e `placar` determinísticos. Só terminal |
 | QA de MP4 | `qc` | Pronto | `congelado` e `final` (congelamento, OCR de preço, loudness). MCP `video.qc` |
 | Receitas documentadas | `recipe` | Pronto | `shorts-social` e `creator-idioma`; não executa os passos |
-| Trilhas externas | `montage`, `opencut`, `clone`, `toonflow`, `moneyprinter`, `matchcut`, `instagram`, `social-research`, `last30days`, `edit`, `rea-video`, `video-to-skill`, `ffmpeg-skill` | Instalação sob demanda, versão fixada | A licença varia; veja a tabela de trilhas |
+| Trilhas externas | `montage`, `opencut`, `clone`, `toonflow`, `moneyprinter`, `matchcut`, `instagram`, `social-research`, `last30days`, `offer-miner`, `edit`, `rea-video`, `video-to-skill`, `ffmpeg-skill` | Instalação sob demanda, versão fixada | A licença varia; veja a tabela de trilhas |
 | Skills e scripts de Instagram | `instagram` | Pronto no commit fixado; instala sob demanda. Os seis scripts rodaram de verdade; nenhum agente foi rodado com as skills | Local, sem chave, sem LLM. As heurísticas são em inglês e pontuam mal o português. Não posta |
 | Skills de agente para pesquisa em redes sociais | `social-research` | Pronto no commit fixado; instala sob demanda. As skills não foram rodadas com um agente aqui | As skills chamam o ScrapeCreators (pago, sua chave) a partir do agente; o motor só baixa, lista e lê. Não posta |
 | Skill de agente para pesquisa dos últimos 30 dias | `last30days` | Pronto no commit fixado; instala sob demanda. A skill não foi rodada com um agente aqui | A skill (rodada pelo agente) pede Python 3.12+, pode ler cookies do navegador para o X e chama terceiros pagos com as suas chaves; o motor só baixa e lê o SKILL.md. Não posta |
+| Garimpo de ofertas (Meta Ad Library) | `offer-miner` | Pronto no commit fixado; instala sob demanda | Node.js ≥22.13, sem dependências npm. `serve --demo` é offline; `mine` só com `--yes`. Skills opcionais do Claude são só prompts |
 | Vídeo em skill de agente | `video-to-skill` | Novo. Pronto na release fixada (tag v0.3.0); `clone` e `setup` instalam sob demanda. O extrator rodou de verdade num clipe sintético de 4 s; nenhum tutorial real foi processado | Local. O extrator é um binário baixado e conferido por sha256. A transcrição pede modelos de voz que só você baixa. Verificar uma skill gerada não está nas garantias do motor |
 | Engenharia reversa de vídeo de referência | `rea-video` | Pronto no commit fixado; instala sob demanda. Clipe sintético testado de ponta a ponta; vídeo real, não | Local por padrão. Com `--vlm`, os quadros vão a um modelo de visão que você configura |
 | Edição e produção de vídeo local (19 workflows especialistas) | `ffmpeg-skill` | Pronto na tag v5.6.0 (commit `623946d`); `clone` instala sob demanda | Binário Rust+FFmpeg local via launcher Node; `ffmpeg` e `ffprobe` no PATH. Não posta. O `setup` do upstream instala em todos os agentes: só no terminal |
@@ -48,8 +49,8 @@ Contagens geradas do código (`scripts/gen_reference.py`); onde um texto à mão
 
 | Fato | Valor |
 |---|---|
-| Tools MCP (`video.*`) | 41 |
-| Trilhas externas | 16 |
+| Tools MCP (`video.*`) | 42 |
+| Trilhas externas | 17 |
 | Templates | 15: 8 `pronto`, 7 `skeleton`; 6 sem `composicao` (não renderizam) |
 | Padrões de motion | 56: 33 `pronto`, 20 `proposto`, 2 `inline`, 1 `lib` |
 | HyperFrames | `hyperframes@0.8.97` |
@@ -68,6 +69,7 @@ Contagens geradas do código (`scripts/gen_reference.py`); onde um texto à mão
 | `instagram` | git | `d03c56b` |
 | `social_research` | git | `64ba7b4` |
 | `last30days` | git | `d95277f` |
+| `offer_miner` | git | `47d1243` |
 | `voicestudio` | git | `500933a` |
 | `video-use` | git | `b877063` |
 | `tinyfish` | npm | `0.59.0` |
@@ -254,6 +256,7 @@ Qual trilha responde a cada pedido (tabela pedido, trilha, comando, tool MCP e l
 | [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | MIT | `instagram` | `skills`, `skill NOME`, `where`, `status`, `run` |
 | [social-media-research-skills](https://github.com/wesleysimplicio/social-media-research-skills) | MIT | `social-research` | `skills`, `skill NOME`, `where`, `status` |
 | [last30days-skill](https://github.com/mvanhorn/last30days-skill) | MIT | `last30days` | `skill`, `where`, `status` |
+| [garimpo-de-ofertas](https://github.com/thallisribeiro/garimpo-de-ofertas) | MIT | `offer-miner` | `where`, `status`, `skills`, `skill` |
 | [VoiceStudio](https://github.com/debpalash/VoiceStudio) | AGPL-3.0 (só HTTP local) | `voicestudio` | todos os subcomandos; saídas absolutas e novas |
 | [video-use](https://github.com/browser-use/video-use) | MIT | `edit` | todos, exceto `transcribe-batch`; saídas absolutas |
 | [rea-video](https://github.com/JuneYaooo/rea-video) | MIT (declarada no `pyproject.toml`) | `rea-video` | `where`, `status`, `clone`, `summary`, `probe`, `tiles`, `review`, `apply-review`, `remake-plan`; `decompose` e `stems` como tarefa |
@@ -367,6 +370,18 @@ Uma skill de agente que pesquisa o que se disse de um tema nos últimos 30 dias 
 - **MCP (só leitura):** `video.last30days` com `acao` = `skill`, `where` ou `status`. O `clone` é só do terminal.
 - **A skill em si:** rodada pelo Claude Code (`/plugin install last30days` ou a pasta que `simplicio-video last30days where --skills` mostra), pede Python 3.12+, pode ler os cookies do seu navegador para o X e chama terceiros pagos (ScrapeCreators, Perplexity e outros) com as suas chaves. Isso acontece no seu agente, não no motor.
 - **Exemplo:** `simplicio-video last30days skill`
+
+### garimpo-de-ofertas (`offer-miner`)
+
+[thallisribeiro/garimpo-de-ofertas](https://github.com/thallisribeiro/garimpo-de-ofertas) · MIT · nome em português: **Garimpo de Ofertas**
+
+Programa Node.js sem dependências npm (≥22.13) que garimpa ofertas ativas na Biblioteca de Anúncios pública da Meta (devagar, sem login), dá nota pelo seu perfil, resume o mercado, gera páginas HTML de venda a partir de sete modelos e sugere três ideias de anúncio com roteiro. Os dados ficam em `OFFER_MINER_DATA_DIR` (padrão `~/.simplicio-video/offer-miner-data`).
+
+- **Comando:** `offer-miner clone [pasta]`, `where [--skills]`, `status [--json]`, `serve [--demo] [--open] [--port N]`, `mine --yes [buscas]`, `read export [n]` | `read import [arquivo]`, `skills`, `skill NOME`.
+- **Legal / segurança:** os termos da Meta restringem coleta automática; o garimpo exige `--yes` explícito. Estude ângulos e estrutura; não copie texto, imagem ou marca de anúncios alheios. Os modelos escondem prova social quando você não preenche prova real.
+- **Checkout:** `OFFER_MINER_DIR` ou `SIMPLICIO_TOOLS_DIR/offer_miner`.
+- **MCP (só leitura):** `video.offer-miner` com `acao` = `where`, `status`, `skills` ou `skill` (com `nome`). `clone`, `serve`, `mine` e `read` são só do terminal.
+- **Exemplo:** `simplicio-video offer-miner serve --demo --open`
 
 ### VoiceStudio (`voicestudio`)
 
