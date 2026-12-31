@@ -83,6 +83,7 @@ Fluxo completo:
   instagram    instagram-agent-skill (MIT): 13 skills de agente e 6 scripts locais para Reels, legenda e rascunho (hookscore, beats, caption, humanize, detect, swipe); heurísticas em inglês; só o clone usa a rede; o motor não posta (https://github.com/Jakeschincariol/instagram-agent-skill)
   social-research social-media-research-skills (MIT): 13 skills de agente de pesquisa em redes sociais (posts fora da curva, comentários, concorrentes, anúncios, tendências) via ScrapeCreators com a sua chave; o motor só baixa, lista e lê
   last30days   last30days-skill (MIT): skill de agente que pesquisa um tema nos últimos 30 dias (Reddit, X, YouTube, HN e outros) por engajamento; o motor só baixa e lê o SKILL.md conferido (https://github.com/mvanhorn/last30days-skill)
+  offer-miner  garimpo-de-ofertas (MIT): garimpo na Biblioteca de Anúncios da Meta, notas, mercado, páginas HTML e ideias de anúncio; demo offline ou mine com --yes (https://github.com/thallisribeiro/garimpo-de-ofertas)
   rea-video    rea-video (MIT): analisa um vídeo de referência shot a shot (real, IA, 3D, código) e planeja a remake; instala o commit fixado num venv próprio e repassa os comandos dele (https://github.com/JuneYaooo/rea-video)
   video-to-skill video-to-skill (MIT, Breno Epics): transforma um vídeo numa skill de agente instalável; extrator local fixado (vts-extract 0.3.0, sha256 por plataforma): clone, setup, check, extract, frame-at, clip, compile, merge, install; o `check --fix --yes` do upstream é seu (https://github.com/brenoepics/video-to-skill)
   ffmpeg-skill ffmpeg-skill (MIT, kajisho5): 19 skills de produção de vídeo num executável Rust+FFmpeg local; clone, skill, contract --json, run (lista fechada); setup do upstream só no terminal (https://github.com/kajisho5/ffmpeg-skill)
@@ -439,6 +440,18 @@ def build_parser(only: str | None = None) -> argparse.ArgumentParser:
         epilog="exemplos:\n  simplicio-video last30days clone\n  simplicio-video last30days skill\n"
                "  simplicio-video last30days where --skills\n  simplicio-video last30days status")
     p.add_argument("args", nargs=argparse.REMAINDER, help="clone [dir] | where [--skills] | status | skill")
+
+    p = sub.add_parser("offer-miner", formatter_class=Fmt,
+        help="garimpo-de-ofertas (MIT): Meta Ad Library, notas e páginas; trilha Node externa",
+        description="Instala o garimpo-de-ofertas (MIT, https://github.com/thallisribeiro/garimpo-de-ofertas) no commit fixado "
+                    "e roda o programa Node sem dependências npm: painel local, demo com ofertas inventadas, garimpo com --yes, "
+                    "export/import de leitura profunda e skills opcionais de agente. Dados em OFFER_MINER_DATA_DIR. "
+                    "O garimpo na Meta é lento e sem login; os termos da Meta restringem coleta automática.",
+        epilog="exemplos:\n  simplicio-video offer-miner clone\n  simplicio-video offer-miner serve --demo --open\n"
+               "  simplicio-video offer-miner mine --yes 20\n  simplicio-video offer-miner read export 10\n"
+               "  simplicio-video offer-miner skills\n  simplicio-video offer-miner status --json")
+    p.add_argument("args", nargs=argparse.REMAINDER,
+                   help="clone [dir] | where [--skills] | status | serve [--demo] | mine --yes [n] | read export|import | skills | skill NAME")
 
     p = sub.add_parser("rea-video", formatter_class=Fmt, help="rea-video (MIT): analisa um vídeo de referência shot a shot e planeja a remake",
         description="Instala o rea-video (https://github.com/JuneYaooo/rea-video, MIT) no commit fixado em tools.py, num venv próprio, "
@@ -852,6 +865,11 @@ def _carrega_last30days() -> ModuleType:
     return last30days
 
 
+def _carrega_offer_miner() -> ModuleType:
+    from . import offer_miner
+    return offer_miner
+
+
 def _carrega_jobs() -> ModuleType:
     from . import jobs
     return jobs
@@ -1006,6 +1024,8 @@ COMANDOS: dict[str, Comando] = {c.nome: c for c in (
     Comando("social-research", _carrega_social_research, "run_social_research", "SocialResearchError",
             json_em=("where", "status", "skills", "skill")),
     Comando("last30days", _carrega_last30days, "run_last30days", "Last30DaysError", json_em=("where", "status", "skill")),
+    Comando("offer-miner", _carrega_offer_miner, "run_offer_miner", "OfferMinerError",
+            json_em=("where", "status", "skills", "skill")),
     Comando("rea-video", _carrega_rea_video, "run_rea_video", "ReaVideoError", ajuda="propria", ajuda_em="repassa"),
     Comando("video-to-skill", _carrega_video_to_skill, "run_video_to_skill", "VideoToSkillError", json_em=("where", "status"),
             ajuda="propria", ajuda_em="SUBCOMMANDS"),

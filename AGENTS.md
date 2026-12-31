@@ -28,6 +28,7 @@ Qualquer tarefa de áudio ou vídeo (legendar, traduzir texto da tela, dublar, t
 | Redes sociais (plano, sem postar) | `simplicio-video social` | [`skills/simplicio-video-social`](skills/simplicio-video-social/SKILL.md) |
 | Análise de vídeo de referência (real, IA, 3D ou código, com relatório e plano de remake): trilha `rea-video` | `simplicio-video rea-video clone\|setup\|where\|status` e os comandos do upstream (`decompose`, `review`, `apply-review`, `summary`, `remake-plan`); pelo MCP: `summary`, `probe`, `review`, `apply-review`, `remake-plan` (estes dois gravam na pasta de análise) e `tiles` (arquivo novo), mais `decompose` e `stems` como tarefa (`video.jobs`), sem `--vlm`; saídas só em caminho novo e absoluto | [rea-video, skill do upstream no commit fixado](https://github.com/JuneYaooo/rea-video/blob/36e02ddf1ffc287bd760d816c132027598f2e4c0/skills/rea-video/SKILL.md) |
 | Qual trilha externa atende cada pedido, e as receitas que as encadeiam (remake de referência, curto a partir de tema, cortes verticais, dublagem, OpenMontage, copy de Reels) | `simplicio-video status --json` (trilhas instaladas) e a tabela da skill | [`skills/simplicio-video-trilhas`](skills/simplicio-video-trilhas/SKILL.md) |
+| Garimpo de ofertas na Meta Ad Library (notas, mercado, páginas HTML, ideias de anúncio): trilha `offer-miner` | `simplicio-video offer-miner clone\|where\|status\|serve\|mine\|read`; pelo MCP: `where`, `status`, `skills`, `skill` | [garimpo-de-ofertas, upstream no commit fixado](https://github.com/thallisribeiro/garimpo-de-ofertas/blob/47d1243d2fa2c773c3a459b330bfad9d91621118/README.md) |
 | Transformar um vídeo em skill de agente: trilha `video-to-skill` | `simplicio-video video-to-skill clone\|setup\|where\|status\|check\|skill\|extract\|frame-at\|clip\|compile\|merge\|install`; pelo MCP (tool `video.video-to-skill`): `status`, `where`, `check`, `skill`, `frame-at`, `clip`, `compile`, `merge --dry-run` e `extract` como tarefa (`video.jobs`); `clone`, `setup`, `install`, URL e `check --fix --yes` só no terminal | [video-to-skill, skill do upstream no commit fixado](https://github.com/brenoepics/video-to-skill/blob/c1a1b905da6a252077ace0657e8ea49cb785e7c3/SKILL.md) |
 | Edição e produção de vídeo local (19 workflows num executável): trilha `ffmpeg-skill` | `simplicio-video ffmpeg-skill clone\|setup\|where\|status\|skill\|contract\|run`; pelo MCP (`video.ffmpeg-skill`): `status`, `where`, `skill`, `contract`, `run` (verbos e caminhos absolutos); `clone` e `setup` só no terminal | [ffmpeg-skill, skill do upstream na tag v5.6.0](https://github.com/kajisho5/ffmpeg-skill/blob/623946d0c95a5d528abe2e83484ea9c5a111e023/skills/ffmpeg-skill/SKILL.md) |
 
@@ -88,6 +89,7 @@ simplicio-video openverse search|get|library list|show|review|export|credits|ver
 simplicio-video busca consulta|pagina|status|log    # pesquisa e leitura de páginas na internet pelo CLI `tinyfish` (TinyFish): fonte e data por resultado (`busca.registro.jsonl`), teto de chamadas por dia, cache; a consulta é enviada a um terceiro (sem dado pessoal nem segredo); sem agent, browser nem monitor
 simplicio-video toonflow clone|serve|where|status|mcp   # Toonflow (MIT): estúdio de séries e vídeos com IA; serve exige --lan (escuta em 0.0.0.0:3000 sem login) ou --docker (127.0.0.1:3000, não combina com mcp); status e mcp (bloco stdio, nunca o token) também pelo MCP
 simplicio-video moneyprinter clone|setup|serve|where|status   # MoneyPrinterTurbo (MIT): tema vira vídeo curto; trilha externa de apoio, como toonflow e opencut; serve só em 127.0.0.1, --lan abre para a rede
+simplicio-video offer-miner clone|where|status|serve|mine|read|skills|skill  # garimpo-de-ofertas (MIT): Meta Ad Library, notas e páginas; serve --demo offline; mine só com --yes (https://github.com/thallisribeiro/garimpo-de-ofertas)
 simplicio-video instagram clone|where|status|skills|skill NOME|run FERRAMENTA [--forcar] [-- args]   # instagram-agent-skill (MIT, Jake Schincariol): 13 skills de agente e 6 scripts locais (hookscore, beats, caption, humanize, detect, swipe), conferidos por sha256 antes de rodar; heurísticas em inglês; o comando não posta
 simplicio-video video-to-skill clone|setup|where|status|check|skill|extract|frame-at|clip|compile|merge|install   # video-to-skill (MIT, Breno Epics): vídeo vira skill de agente; extrator `vts-extract` 0.3.0 baixado da release fixada (sha256 conferido); o `check --fix --yes` do upstream é seu; `install` só no terminal, com --yes digitado; sandbox/verify fora das garantias do motor
 simplicio-video ffmpeg-skill clone|setup|where|status|skill|contract|run [--] ARGS   # ffmpeg-skill (MIT, kajisho5, v5.6.0): 19 workflows num binário Rust+FFmpeg; SKILL.md e launcher com sha256; `setup` do upstream instala em todos os agentes (só no terminal); não posta
@@ -109,8 +111,8 @@ Contagens geradas do código (`scripts/gen_reference.py`); onde um texto à mão
 
 | Fato | Valor |
 |---|---|
-| Tools MCP (`video.*`) | 41 |
-| Trilhas externas | 16 |
+| Tools MCP (`video.*`) | 42 |
+| Trilhas externas | 17 |
 | Templates | 15: 8 `pronto`, 7 `skeleton`; 6 sem `composicao` (não renderizam) |
 | Padrões de motion | 56: 33 `pronto`, 20 `proposto`, 2 `inline`, 1 `lib` |
 | HyperFrames | `hyperframes@0.8.97` |
@@ -197,6 +199,7 @@ Complementa a linha `src/simplicio_video/` da tabela acima (essa é à mão). Ge
 - `moneyprinter.py`: MoneyPrinterTurbo track: topic-to-short-video generator (LLM script, synthesized voice, stock footage) (https://github.com/harry0703/MoneyPrinterTurbo, MIT).
 - `montage.py`: Montage track: Agentic video production platform using OpenMontage (https://github.com/calesthio/OpenMontage).
 - `novelinha.py`: Multi-episode short drama series: scaffold, verbatim prompts, pre-assembly audit, drama export.
+- `offer_miner.py`: Offer miner track (garimpo-de-ofertas): Meta Ad Library offer research, scoring and landing-page kit (https://github.com/thallisribeiro/garimpo-de-ofertas, MIT).
 - `opencut.py`: OpenCut track: open-source video editor for manual finishing (MIT).
 - `openverse.py`: Openverse: a local library of images and audio, searched on the public API and reviewed per request.
 - `openverse_contract.py`: Openverse assets in a contract: the offline gate behind `validate`, `render` and `openverse library verify`.

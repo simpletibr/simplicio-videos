@@ -795,6 +795,45 @@ def video_last30days(acao: str = "status") -> dict:
         return {"ok": False, "error": f"{type(e).__name__}: {e}"}
 
 
+DESC_video_offer_miner = (
+    "garimpo-de-ofertas / offer-miner (MIT): Meta Ad Library research, scoring, market view, HTML landing templates and ad ideas "
+    "(https://github.com/thallisribeiro/garimpo-de-ofertas). Read-only over MCP: where, status, skills, skill (optional Claude "
+    "skills as third-party text in untrusted_conteudo, pinned sha256). clone, serve, mine (--yes, Meta terms) and read "
+    "export/import are terminal-only."
+)
+
+
+def video_offer_miner(acao: str = "status", nome: str = "") -> dict:
+    """offer-miner over MCP: where, status, skills and skill (read-only). clone, serve, mine and read are terminal-only."""
+    try:
+        from . import offer_miner
+    except Exception as e:  # noqa: BLE001
+        return {"ok": False, "error": f"offer_miner module failed to load: {type(e).__name__}: {e}"}
+    try:
+        if acao == "where":
+            return {"ok": True, **offer_miner.where_info()}
+        if acao == "status":
+            return {"ok": True, **offer_miner.status_info()}
+        if acao == "skills":
+            return {
+                "ok": True,
+                "schema": "simplicio.offer-miner-skills/v1",
+                "skills": offer_miner.skills_list(),
+                "aviso": offer_miner.AVISO_TERCEIROS,
+            }
+        if acao == "skill":
+            if not nome.strip():
+                return {"ok": False, "error": "skill needs `nome` (see skills list)."}
+            return {"ok": True, **offer_miner.skill_info(nome.strip())}
+        if acao == "clone":
+            return _recusa("video.offer-miner", "clone")
+        return {"ok": False, "error": f"unknown acao: {str(acao)[:40]!r} (where|status|skills|skill); clone/serve/mine/read are terminal-only"}
+    except offer_miner.OfferMinerError as e:
+        return {"ok": False, "error": str(e)}
+    except Exception as e:  # noqa: BLE001
+        return {"ok": False, "error": f"{type(e).__name__}: {e}"}
+
+
 DESC_video_rea_video ="rea-video (MIT): reverse-engineers a reference video shot by shot and plans a remake (https://github.com/JuneYaooo/rea-video). Over MCP, with absolute paths and a closed list of flags per command: where, status, clone (default folder); summary, probe, tiles (-o required, a new file), review, apply-review, remake-plan (these two write beside an existing analysis folder); decompose and stems run as background jobs (job id back; follow it with video.jobs status/result), decompose always without the vision model. review and apply-review let YOU act as the vision model, so no frame goes to a third party. --vlm, --env-file, setup, remake-run (bills), capsule-draft (runs code of a folder), prefs, correct and memory are terminal only. Children run with no stdin in a private empty folder." + _linha_cmd(_CMD_REA_VIDEO)
 @_erro_de_argumentos
 def video_rea_video(args: str = "", argv: list[str] | None = None, cmd: Literal[_CMD_REA_VIDEO] | None = None) -> dict:
@@ -1163,6 +1202,7 @@ TOOLS = [
     ("video.instagram", video_instagram, DESC_video_instagram),
     ("video.social-research", video_social_research, DESC_video_social_research),
     ("video.last30days", video_last30days, DESC_video_last30days),
+    ("video.offer-miner", video_offer_miner, DESC_video_offer_miner),
     ("video.rea-video", video_rea_video, DESC_video_rea_video),
     ("video.video-to-skill", video_video_to_skill, DESC_video_video_to_skill),
     ("video.ffmpeg-skill", video_ffmpeg_skill, DESC_video_ffmpeg_skill),

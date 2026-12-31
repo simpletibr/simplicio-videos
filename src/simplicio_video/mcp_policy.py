@@ -127,6 +127,13 @@ POLITICA: dict[str, dict[str, Verbo]] = {
     "video.last30days": {
         "clone": Verbo("clone", False, "baixar o last30days-skill é código de terceiros vindo da rede", "last30days clone"),
     },
+    "video.offer-miner": {
+        "clone": Verbo("clone", False, "baixar o garimpo-de-ofertas é código de terceiros vindo da rede", "offer-miner clone"),
+        "serve": Verbo("serve", False, "o painel local não termina; rode `simplicio-video offer-miner serve --demo` no terminal"),
+        "mine": Verbo("mine", False, "garimpar na Meta exige --yes e aceita os termos; rode `simplicio-video offer-miner mine --yes` no terminal"),
+        "read": Verbo("read", False, "leitura profunda (export/import) é só do terminal: `simplicio-video offer-miner read export|import`"),
+        **_mcp("where", "status", "skills", "skill"),
+    },
     "video.voicestudio": _mcp("status", "voices", "languages", "personalities", "tts", "transcribe", "clone", "describe", "design", "dub", "dub-export", "mcp"),
     "video.rea-video": {
         "clone": Verbo("clone", True, _CLONE_NA_PASTA_PADRAO),

@@ -16,7 +16,7 @@ from simplicio_video.cli import main
 from helpers import run_main
 
 FIXTURE = Path(__file__).parent / "fixtures" / "mini" / "contract.yaml"
-TOOL_NAMES = {"openmontage", "opencut", "hypit", "toonflow", "moneyprinter", "matchcut", "instagram", "social_research", "last30days", "voicestudio",
+TOOL_NAMES = {"openmontage", "opencut", "hypit", "toonflow", "moneyprinter", "matchcut", "instagram", "social_research", "last30days", "offer_miner", "ffmpeg_skill", "voicestudio",
               "video-use", "tinyfish", "yt-dlp", "rea_video", "video_to_skill", "ffmpeg", "node"}
 
 
